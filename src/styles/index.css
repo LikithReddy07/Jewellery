@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Metal (design 1.2). Gold is a gradient, never flat yellow. */
+    --gold-metal: linear-gradient(100deg, #7a5a22 0%, #c9a14a 35%, #f3de9a 50%, #b8893b 72%, #7a5a22 100%); /* line art, frames, hairlines */
+    --gold-text: linear-gradient(180deg, #f3de9a 0%, #e9cd84 38%, #c9a14a 70%, #b8893b 100%); /* display text on dark */
+    --gold-button: linear-gradient(100deg, #b8893b 0%, #e2c27a 35%, #f3de9a 50%, #c9a14a 75%, #b8893b 100%); /* fills under noir labels */
+
+    /* Static grain in 240px tiles (design 1.6), painted with each surface's background.
+       Light specks for dark grounds, dark specks for ivory. Keep the alpha under ~5% luminance. */
+    --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.96 0 0 0 0 0.86 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.10 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+    /* Type stacks (design 1.4). */
+    --font-display: "Temple Display", "Bodoni 72", Didot, Georgia, serif;
+    --font-sans: "Temple Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+
+    /* Shell heights (design 1.7), used by every height calculation and sticky offset. */
+    --notice-h: 32px;
+    --header-h: calc(60px + env(safe-area-inset-top));
+    --tabbar-h: calc(64px + env(safe-area-inset-bottom));
+
+    /* Grid (design 1.7): phone below 390px. */
+    --margin: 16px;
+    --gutter: 12px;
+
+    /* Focus ring colour (design 1.8). Section roots set it through data-surface. */
+    --focus: #f3de9a;
+  }
+
+  /* Written into <html> by the pages step and by DemoNotice when the notice is off. */
+  :root[data-demo-notice="off"] {
+    --notice-h: 0px;
+  }
+
+  @media (min-width: 390px) {
+    :root {
+      --margin: 20px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --margin: 32px;
+      --gutter: 20px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --header-h: calc(76px + env(safe-area-inset-top));
+      --tabbar-h: 0px;
+      --margin: clamp(40px, 5vw, 80px);
+      --gutter: 24px;
+    }
+  }
+
+  /* The page base is noir, and the CSS is render-blocking, so there is no white flash. */
+  html {
+    background: #0d0a08;
+    color: #f7f1e6;
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply text-body;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Focus ring (design 1.8): keyboard only, never removed from an interactive element. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  [data-surface="dark"] {
+    --focus: #f3de9a;
+  }
+  [data-surface="light"] {
+    --focus: #7a5a22;
+  }
+}
+
+@layer components {
+  /* Type (design 1.4). One class per token, carrying its family, case and figures. */
+  .t-display-xl {
+    @apply font-display text-display-xl;
+  }
+  .t-display {
+    @apply font-display text-display;
+  }
+  .t-title {
+    @apply font-display text-title;
+  }
+  .t-heading {
+    @apply font-display text-heading;
+  }
+  .t-card {
+    @apply font-display text-card;
+  }
+  .t-numeral {
+    @apply font-display text-numeral tabular-nums;
+  }
+  .t-lead {
+    @apply font-sans text-lead;
+  }
+  .t-body {
+    @apply font-sans text-body;
+  }
+  .t-small {
+    @apply font-sans text-small;
+  }
+  .t-label {
+    @apply font-sans text-label uppercase;
+  }
+  .t-price {
+    @apply font-sans text-price tabular-nums;
+  }
+  .t-button {
+    @apply font-sans text-button uppercase;
+  }
+
+  /* Surfaces (design 1.6). The grain is part of the background, so nothing blends per frame.
+     Each also sets the focus colour, as a backstop for a section root without data-surface. */
+  .surface-noir {
+    --focus: #f3de9a;
+    background-color: #0d0a08;
+    background-image: var(--grain-light);
+    background-size: 240px 240px;
+    color: #f7f1e6;
+  }
+  .surface-kumkum {
+    --focus: #f3de9a;
+    background-color: #3a0b14;
+    background-image: var(--grain-light);
+    background-size: 240px 240px;
+    color: #f7f1e6;
+  }
+  .surface-ivory {
+    --focus: #7a5a22;
+    background-color: #f7f1e6;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+    color: #1a1410;
+  }
+
+  /* The content column (design 1.7, review finding 16): at most 1280px of content, with side
+     margins that never put text under a landscape notch. Same width as width-based rules
+     when the insets are 0. */
+  .wrap {
+    box-sizing: content-box;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: max(var(--margin), env(safe-area-inset-left)) max(var(--margin), env(safe-area-inset-right));
+  }
+
+  /* The arch-top frame (design 1.7): a true semicircle on any 4:5 box. The percentages scale
+     with transforms, so the card-to-page animation keeps the shape. */
+  .arch {
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  }
+
+  /* Gold display type (design 1.2, 1.4): dark surfaces only, 24px and up. The padding stops
+     background-clip from cutting descenders at tight line heights. */
+  .gold-text {
+    background-image: var(--gold-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-block: 0.06em 0.14em;
+  }
+  @media (forced-colors: active) {
+    .gold-text {
+      background: none;
+      color: CanvasText;
+    }
+  }
+
+  /* Bodoni Moda has no ₹ glyph, so <Price display> sets it in the sans (design 1.4). */
+  .rupee {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.56em;
+    vertical-align: 0.42em;
+    margin-right: 0.06em;
+  }
+}
+
+/* The no-JS line written by the pages step (design 5.2). Outside the layers, because the class
+   only appears in generated HTML, which Tailwind does not scan. */
+.noscript {
+  margin: 0;
+  padding-block: 20px;
+  padding-inline: max(var(--margin), env(safe-area-inset-left)) max(var(--margin), env(safe-area-inset-right));
+  text-align: center;
+  font: 500 14px/1.45 var(--font-sans);
+  color: #cdbfa9;
+}
+.noscript a {
+  color: #d9b866;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Safety net for CSS loops and transitions under reduced motion (design 7.1), as in special. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
