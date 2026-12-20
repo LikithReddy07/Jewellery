@@ -6,6 +6,7 @@ import { formatIssues, validateContent } from "../../src/config/validate.ts";
 import { plural } from "../../src/lib/copy.ts";
 import { readContent } from "./content-files.ts";
 import { fillMarker, headBlock } from "./html.ts";
+import { addBuildTags, writePages } from "./pages.ts";
 
 // The site plugin (design 4.6). `kanaka:content` reads and validates content/ once per build, and
 // on every content or photo change in dev, then serves the result as two virtual modules:
@@ -13,6 +14,8 @@ import { fillMarker, headBlock } from "./html.ts";
 // - virtual:catalog-issues, the warnings for the DEV pill (always [] in a build, so no issue text ships).
 // Errors fail `vite build` with the full list. In dev the server always starts, and loading the
 // catalog throws the same list instead, so Vite shows it in its error overlay.
+// `kanaka:pages` (build only) adds the CSP and font preloads to index.html, then writes every
+// route's HTML file, 404.html, the link-preview images, sitemap.xml and robots.txt (design 5).
 
 export interface KanakaSiteOptions {
   /** The repository root, which holds content/. */
@@ -135,5 +138,39 @@ export function kanakaSite(options: KanakaSiteOptions): Plugin[] {
     },
   };
 
-  return [content];
+  const pages: Plugin = {
+    name: "kanaka:pages",
+    apply: "build",
+
+    // After Vite has added the entry script and CSS, so the CSP can go before all of them (design 5.7).
+    transformIndexHtml: {
+      order: "post",
+      handler(page, ctx) {
+        // Fail closed: a page without the CSP must never be written.
+        if (!ctx.bundle) throw new Error("The CSP and font preloads need the bundle, which only vite build provides.");
+        return addBuildTags(page, config.base, ctx.bundle);
+      },
+    },
+
+    // Runs once Vite has written dist/. Any throw fails `vite build` with a non-zero exit (design 5.8).
+    writeBundle: {
+      sequential: true,
+      order: "post",
+      async handler(output, bundle) {
+        // buildStart has already failed the build when the content has errors.
+        if (!catalog) throw new Error("The pages step has no catalog to write.");
+        await writePages({
+          catalog,
+          dist: output.dir ?? path.resolve(config.root, config.build.outDir),
+          assetBase: config.base,
+          publicDir: config.publicDir,
+          ogBase: path.join(options.root, "content", "brand", "og-base.png"),
+          bundle,
+          keepManifest: process.env.KANAKA_KEEP_MANIFEST === "1",
+        });
+      },
+    },
+  };
+
+  return [content, pages];
 }

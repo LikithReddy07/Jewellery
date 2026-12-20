@@ -1,5 +1,6 @@
 import type { Catalog, Photo } from "./content.types.ts";
 import { copy, plural } from "../lib/copy.ts";
+import { SIZES } from "../lib/images.ts";
 import { lookOffer } from "../lib/looks.ts";
 import { groupINR } from "../lib/money.ts";
 
@@ -17,8 +18,10 @@ export interface RouteMeta {
   title: string;
   /** At most 160 characters. */
   description: string;
-  /** The image under dist/og/, and its alt text. */
-  ogImage: { file: string; alt: string };
+  /** The image under dist/og/, its alt text, and the photo the build composites into it (design 5.4). */
+  ogImage: { file: string; alt: string; photo: Photo };
+  /** The photo the page opens with and the sizes its <img> uses, which the route file preloads (design 5.5). null when the page opens without one. */
+  lcpImage: { photo: Photo; sizes: string } | null;
   robots: string;
   /** siteUrl + path, with no query string. null on the 404 page. */
   canonical: string | null;
@@ -64,17 +67,19 @@ export function routeMeta(route: Route, catalog: Catalog): RouteMeta {
   const pieces = (n: number) => plural(n, ...copy.pieces.count);
   const defaultRobots = site.seo.indexable ? "index, follow" : "noindex, follow";
 
+  /** `options.lcp` is set when the page opens with `photo`: the sizes its <img> renders with. */
   const meta = (
     title: string,
     description: string,
     photo: Photo,
     file: string,
-    options: { robots?: string; inSitemap?: boolean } = {},
+    options: { robots?: string; inSitemap?: boolean; lcp?: string } = {},
   ): RouteMeta => ({
     path: route.path,
     title,
     description: clampDescription(description),
-    ogImage: { file, alt: `${photo.alt} · ${brand}` },
+    ogImage: { file, alt: `${photo.alt} · ${brand}`, photo },
+    lcpImage: options.lcp === undefined ? null : { photo, sizes: options.lcp },
     robots: options.robots ?? defaultRobots,
     canonical: route.kind === "404" ? null : `${site.siteUrl}${route.path}`,
     inSitemap: options.inSitemap ?? true,
@@ -88,7 +93,7 @@ export function routeMeta(route: Route, catalog: Catalog): RouteMeta {
 
   switch (route.kind) {
     case "home":
-      return meta(`${brand} · ${site.seo.homeTitle}`, site.brand.description, hero, "home.jpg");
+      return meta(`${brand} · ${site.seo.homeTitle}`, site.brand.description, hero, "home.jpg", { lcp: SIZES.hero });
     case "collections": {
       const count = plural(catalog.collections.length, ...copy.collections.count);
       const min = Math.min(...catalog.pieces.map((p) => p.rent));
@@ -104,7 +109,7 @@ export function routeMeta(route: Route, catalog: Catalog): RouteMeta {
       if (!c) return notFound();
       const tail =
         c.minRent === null ? copy.collection.empty : `${pieces(c.pieceCodes.length)} to rent from ₹${groupINR(c.minRent)} for ${days}.`;
-      return meta(`${c.name} · ${brand}`, `${c.story} ${tail}`, c.cover, `c-${c.slug}.jpg`);
+      return meta(`${c.name} · ${brand}`, `${c.story} ${tail}`, c.cover, `c-${c.slug}.jpg`, { lcp: SIZES.headerCover });
     }
     case "occasions":
       return meta(
@@ -116,7 +121,7 @@ export function routeMeta(route: Route, catalog: Catalog): RouteMeta {
     case "occasion": {
       const o = catalog.occasions.find((x) => x.slug === route.slug);
       if (!o) return notFound();
-      return meta(`${o.name} jewellery on rent · ${brand}`, o.blurb, o.image, `o-${o.slug}.jpg`);
+      return meta(`${o.name} jewellery on rent · ${brand}`, o.blurb, o.image, `o-${o.slug}.jpg`, { lcp: SIZES.headerCover });
     }
     case "looks":
       return meta(`Complete looks · ${brand}`, "Full sets chosen to go together, booked in one go.", hero, "home.jpg");
@@ -125,7 +130,9 @@ export function routeMeta(route: Route, catalog: Catalog): RouteMeta {
       if (!l) return notFound();
       const offer = lookOffer(l, catalog);
       const price = offer.kind === "set" ? `, ₹${groupINR(offer.setRent)} for the set` : "";
-      return meta(`${l.name} · ${brand}`, `${l.story} ${pieces(l.pieces.length)}${price}.`, l.cover, `l-${l.slug}.jpg`);
+      return meta(`${l.name} · ${brand}`, `${l.story} ${pieces(l.pieces.length)}${price}.`, l.cover, `l-${l.slug}.jpg`, {
+        lcp: SIZES.headerCover,
+      });
     }
     case "piece": {
       const p = catalog.pieces.find((x) => x.slug === route.slug);
@@ -135,6 +142,7 @@ export function routeMeta(route: Route, catalog: Catalog): RouteMeta {
         `Rent for ₹${groupINR(p.rent)} for ${days}. Refundable deposit ₹${groupINR(p.deposit)}. ${p.description}`,
         p.photos[0],
         `p-${p.slug}.jpg`,
+        { lcp: SIZES.pieceMain },
       );
     }
     case "bag":

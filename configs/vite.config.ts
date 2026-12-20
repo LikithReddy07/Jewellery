@@ -8,6 +8,7 @@ export default defineConfig({
   plugins: [react(), ...kanakaSite({ root: resolve(__dirname, ".."), site })],
   base: site.base,
   build: {
+    manifest: true, // read by the pages step for per-route modulepreload, then deleted
     rollupOptions: {
       input: {
         main: resolve(__dirname, "./../index.html"),

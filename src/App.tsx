@@ -3,9 +3,12 @@ import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { site } from "./config/catalog";
 import { CalmMotionContext, usePrefersReducedMotion } from "./lib/motion";
-import HomePage from "./pages/HomePage";
-import NotFoundPage from "./pages/NotFoundPage";
 import type { PreviewParams } from "./state/preview-params";
+
+// Every page is its own lazy chunk (design 3.2). Each route's HTML file modulepreloads its page's
+// chunk (configs/plugins/pages.ts), so it arrives with the entry instead of after it.
+const HomePage = lazy(() => import("./pages/HomePage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 // DEV-only panel (design 3.5). In production the expression is `null`, so no chunk is emitted.
 const LazyDevPanel = import.meta.env.DEV ? lazy(() => import("./dev/DevPanel")) : null;
@@ -30,10 +33,12 @@ function App({ preview }: AppProps) {
         <CalmMotionContext.Provider value={calm}>
           <BrowserRouter basename={basename}>
             <main id="main" tabIndex={-1}>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
+              <Suspense fallback={null}>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </Suspense>
             </main>
             {LazyDevPanel && (
               <Suspense fallback={null}>

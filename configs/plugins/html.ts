@@ -38,6 +38,11 @@ export function html(strings: TemplateStringsArray, ...values: Interpolation[]):
   return new SafeHtml(out);
 }
 
+/** Tags on their own lines, indented to sit inside <head>. */
+export function joinHtml(parts: readonly SafeHtml[], separator = "\n    "): SafeHtml {
+  return new SafeHtml(parts.map((p) => p.value).join(separator));
+}
+
 /**
  * The route's head block (design 5.2), in order: title, description, canonical (not on 404), robots,
  * then the Open Graph and Twitter tags. URLs are built from the validated siteUrl and still escaped.
@@ -66,15 +71,35 @@ export function headBlock(meta: RouteMeta, site: Site): SafeHtml {
     html`<meta name="twitter:description" content="${meta.description}" />`,
     html`<meta name="twitter:image" content="${image}" />`,
   ];
-  return new SafeHtml(tags.map((t) => t.value).join("\n    "));
+  return joinHtml(tags);
+}
+
+/** Where `<!--kn:{name}-->` … `<!--/kn:{name}-->` sit in the page, or null when either marker is missing. */
+function findMarker(page: string, name: string): { start: number; inner: number; close: number; end: number } | null {
+  const open = `<!--kn:${name}-->`;
+  const closeTag = `<!--/kn:${name}-->`;
+  const start = page.indexOf(open);
+  if (start < 0) return null;
+  const close = page.indexOf(closeTag, start + open.length);
+  if (close < 0) return null;
+  return { start, inner: start + open.length, close, end: close + closeTag.length };
 }
 
 /** Replaces the content between `<!--kn:{name}-->` and `<!--/kn:{name}-->`, keeping the markers for the pages step. */
 export function fillMarker(page: string, name: string, content: SafeHtml): string | null {
-  const open = `<!--kn:${name}-->`;
-  const close = `<!--/kn:${name}-->`;
-  const start = page.indexOf(open);
-  const end = page.indexOf(close, start + open.length);
-  if (start < 0 || end < 0) return null;
-  return page.slice(0, start + open.length) + content.value + page.slice(end);
+  const at = findMarker(page, name);
+  if (!at) return null;
+  return page.slice(0, at.inner) + content.value + page.slice(at.close);
+}
+
+/** Replaces a marker pair and everything between them with `content`, as the route files are written (design 5.1). */
+export function replaceMarker(page: string, name: string, content: SafeHtml): string | null {
+  const at = findMarker(page, name);
+  if (!at) return null;
+  return page.slice(0, at.start) + content.value + page.slice(at.end);
+}
+
+/** True when the page still has the marker pair. */
+export function hasMarker(page: string, name: string): boolean {
+  return findMarker(page, name) !== null;
 }
