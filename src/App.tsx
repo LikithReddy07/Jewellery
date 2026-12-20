@@ -1,21 +1,44 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Route, Routes, type Location } from "react-router";
+import { AppShell } from "./components/layout/AppShell";
+import { GoldDefs } from "./components/motifs/GoldDefs";
 import { site } from "./config/catalog";
 import { CalmMotionContext, usePrefersReducedMotion } from "./lib/motion";
+import { PAGE_ROUTES, routeLoaders, type PageKey } from "./lib/prefetch";
+import { BagProvider } from "./state/BagProvider";
 import type { PreviewParams } from "./state/preview-params";
+import { UiProvider } from "./state/UiProvider";
 
-// Every page is its own lazy chunk (design 3.2). Each route's HTML file modulepreloads its page's
-// chunk (configs/plugins/pages.ts), so it arrives with the entry instead of after it.
-const HomePage = lazy(() => import("./pages/HomePage"));
-const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+// Every page is its own lazy chunk (design 3.2), loaded through the same functions the prefetches
+// use (src/lib/prefetch.ts). Each route's HTML file modulepreloads its page's chunk
+// (configs/plugins/pages.ts), so it arrives with the entry instead of after it.
+const pages = Object.fromEntries(Object.entries(routeLoaders).map(([key, load]) => [key, lazy(load)])) as Record<
+  PageKey,
+  ReturnType<typeof lazy>
+>;
+const NotFound = pages.notFound;
 
 // DEV-only panel (design 3.5). In production the expression is `null`, so no chunk is emitted.
 const LazyDevPanel = import.meta.env.DEV ? lazy(() => import("./dev/DevPanel")) : null;
 
-// "/jewellery/" from configs/site.json, through the catalog (design 3.2). The router wants it
-// without the trailing slash, and "/" for a root base (a custom domain).
-const basename = site.base.replace(/\/+$/, "") || "/";
+// "/jewellery/" from configs/site.json, through the catalog (design 3.2), with its trailing slash:
+// React Router links the app's "/" to the basename as written, so "/jewellery" without the slash
+// would give home links and history entries a URL that isn't the route's own.
+const basename = site.base;
+
+/** The routes of design 2.1 for one location. PageTransition pins each page to its own. */
+function routes(location: Location) {
+  return (
+    <Routes location={location}>
+      {PAGE_ROUTES.map(({ path, page }) => {
+        const Page = pages[page];
+        return <Route key={path} path={path} element={<Page />} />;
+      })}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
 
 interface AppProps {
   preview: PreviewParams | null;
@@ -26,25 +49,32 @@ function App({ preview }: AppProps) {
   const forced = preview?.motion ?? null;
   const calm = forced === "reduce" ? true : forced === "full" ? false : prefersReduced;
 
+  // CSS loops (skeleton sheen, button sheen) follow the same calm switch as the components.
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute("data-motion", calm ? "calm" : "full");
+  }, [calm]);
+
   return (
     <MotionConfig reducedMotion={forced === "reduce" ? "always" : forced === "full" ? "never" : "user"}>
       {/* strict: only m.* components, so the full motion bundle can never sneak in. */}
       <LazyMotion features={domAnimation} strict>
         <CalmMotionContext.Provider value={calm}>
           <BrowserRouter basename={basename}>
-            <main id="main" tabIndex={-1}>
-              <Suspense fallback={null}>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </Suspense>
-            </main>
-            {LazyDevPanel && (
-              <Suspense fallback={null}>
-                <LazyDevPanel preview={preview} />
-              </Suspense>
-            )}
+            <UiProvider>
+              <BagProvider>
+                <GoldDefs />
+                <AppShell
+                  routes={routes}
+                  dev={
+                    LazyDevPanel && (
+                      <Suspense fallback={null}>
+                        <LazyDevPanel preview={preview} />
+                      </Suspense>
+                    )
+                  }
+                />
+              </BagProvider>
+            </UiProvider>
           </BrowserRouter>
         </CalmMotionContext.Provider>
       </LazyMotion>

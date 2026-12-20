@@ -2,8 +2,8 @@
 // the business edits lives in content/site.json instead. Pure: meta.ts and the build use it too.
 //
 // Counted strings are [one, other] pairs for plural(), so no string ever says "piece(s)". `{n}` in
-// either form is the count; other {placeholders} are filled with fill(). The bag, booking-form and
-// shared-picks strings are added with the bag (build increment 8).
+// either form is the count; other {placeholders} are filled with fill(). The bag strings the shell
+// needs are here; the booking-form and shared-picks strings are added with the bag (build increment 8).
 
 /** plural(1, "1 piece", "{n} pieces") → "1 piece"; plural(0, …) → "0 pieces". */
 export const plural = (n: number, one: string, other: string): string => (n === 1 ? one : other).replace(/\{n\}/g, String(n));
@@ -97,6 +97,10 @@ export const copy = {
     ask: "Ask about this piece",
     book: "Book on WhatsApp",
     bookedOut: "Booked out for now. Ask us when it's free.",
+    /** The ruby badge on a booked-out card. */
+    bookedOutBadge: "Booked out",
+    /** The occasion chips on a piece page. */
+    suits: "Suits",
     completeLook: "Complete the look",
     more: "More from {collection}",
     rentLine: ["₹{rent} for 1 day", "₹{rent} for {n} days"],
@@ -105,6 +109,18 @@ export const copy = {
     extraLine: "+₹{extra} for each extra day",
     depositLine: "Refundable deposit ₹{deposit}",
   },
+  bag: {
+    title: "Your bag",
+    empty: { title: "Your bag is waiting", body: "Start with the function and we'll suggest the rest." },
+    full: "Your bag holds up to 20 pieces. Send this booking first, or remove a piece.",
+    count: ["1 piece in your bag", "{n} pieces in your bag"],
+    /** The Bag button's accessible name. */
+    buttonName: ["Bag, 1 piece", "Bag, {n} pieces"],
+    /** A remove button's accessible name. */
+    remove: "Remove {name}",
+  },
+  /** The polite live region in the shell (design 6.9). {count} is bag.count. */
+  live: { added: "Added {name}. {count}.", removed: "Removed {name}. {count}." },
   saved: {
     empty: { title: "Nothing saved yet", body: "Tap the heart on any piece to keep it here for later." },
     full: "You can save up to 100 pieces. Remove one first.",
@@ -133,6 +149,49 @@ export const copy = {
     linkCopied: "Link copied",
     opening: "Opening WhatsApp… If nothing happens, copy the message instead.",
     addedMany: ["Added 1 piece", "Added {n} pieces"],
+  },
+  /** The header, menu sheet and tab bar (design 1.10 Shell, 10.2). */
+  shell: {
+    skip: "Skip to content",
+    mainNav: "Main",
+    tabsNav: "Tabs",
+    menu: "Menu",
+    closeMenu: "Close menu",
+    /** The laptop disclosure for How it works, FAQ and Visit between 1024 and 1179px (review finding 6). */
+    more: "More",
+    chat: "Chat",
+    chatOnWhatsApp: "Chat on WhatsApp",
+    allCollections: "All collections",
+    home: "{brand} home",
+  },
+  footer: {
+    shop: "Shop",
+    help: "Help",
+    contact: "Contact",
+    areas: "{city} · {areas}",
+    /** Shown while contact.instagram is the placeholder, so the site never links to a stranger. */
+    instagramSoon: "Instagram: coming soon",
+    copyright: "© 2026 {brand}",
+    credits: "Demo photos from Unsplash. Credits are in the project repository.",
+  },
+  actions: {
+    goHome: "Go home",
+    shopByOccasion: "Shop by occasion",
+    seeCollections: "See collections",
+  },
+  /** Page headings and links named in design 1.10. */
+  pages: {
+    collectionsSub: "Every piece is one-gram gold, cleaned and sealed, and rented by the function.",
+    seeCollection: "See the collection",
+    otherCollections: "Other collections",
+    occasionsTitle: "Every function, a different look",
+    looksFor: "Looks for {occasion}",
+    piecesFor: "Pieces for {occasion}",
+    faqTitle: "Questions",
+    visitTitle: "Visit the studio",
+    openInMaps: "Open in Maps",
+    trialVisit: "Book a trial visit",
+    depositsLink: "How deposits work",
   },
   /** From 768px. */
   demoNotice: "Demo catalogue · Photos, prices and policies are placeholders.",

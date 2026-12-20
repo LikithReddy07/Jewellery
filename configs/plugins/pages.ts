@@ -32,29 +32,26 @@ const FONTS = {
   displayItalic: "bodoni-moda-latin-opsz-italic.woff2",
 } as const;
 
-const HOME_PAGE = "src/pages/HomePage.tsx";
-const NOT_FOUND_PAGE = "src/pages/NotFoundPage.tsx";
-
 /**
- * The lazy page module src/App.tsx renders for each kind of route. The route file modulepreloads
- * its chunk, so it downloads with the entry instead of after it (design 5.5). A kind that has no
- * page of its own yet falls through to the catch-all route, which renders NotFoundPage.
+ * The lazy page module src/App.tsx renders for each kind of route (src/lib/prefetch.ts). The route
+ * file modulepreloads its chunk and that chunk's static imports, so they download with the entry
+ * instead of after it (design 5.5). A module that isn't a chunk of its own fails the build.
  */
 const PAGE_MODULE: Record<Route["kind"], string> = {
-  home: HOME_PAGE,
-  collections: NOT_FOUND_PAGE,
-  collection: NOT_FOUND_PAGE,
-  occasions: NOT_FOUND_PAGE,
-  occasion: NOT_FOUND_PAGE,
-  looks: NOT_FOUND_PAGE,
-  look: NOT_FOUND_PAGE,
-  piece: NOT_FOUND_PAGE,
-  bag: NOT_FOUND_PAGE,
-  saved: NOT_FOUND_PAGE,
-  "how-it-works": NOT_FOUND_PAGE,
-  faq: NOT_FOUND_PAGE,
-  visit: NOT_FOUND_PAGE,
-  "404": NOT_FOUND_PAGE,
+  home: "src/pages/HomePage.tsx",
+  collections: "src/pages/CollectionsPage.tsx",
+  collection: "src/pages/CollectionPage.tsx",
+  occasions: "src/pages/OccasionsPage.tsx",
+  occasion: "src/pages/OccasionPage.tsx",
+  looks: "src/pages/LooksPage.tsx",
+  look: "src/pages/LookPage.tsx",
+  piece: "src/pages/PiecePage.tsx",
+  bag: "src/pages/BagPage.tsx",
+  saved: "src/pages/SavedPage.tsx",
+  "how-it-works": "src/pages/HowItWorksPage.tsx",
+  faq: "src/pages/FaqPage.tsx",
+  visit: "src/pages/VisitPage.tsx",
+  "404": "src/pages/NotFoundPage.tsx",
 };
 
 /** `parts` resolved under `dist`, which must already be absolute. Throws unless the result is inside it (design 5.1). */

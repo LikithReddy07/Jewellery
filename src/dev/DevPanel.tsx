@@ -1,14 +1,19 @@
 import { useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import issues from "virtual:catalog-issues";
+import { catalog } from "../config/catalog";
+import { removeKey, storageNotes } from "../lib/storage";
 import type { PreviewParams } from "../state/preview-params";
 
 // DEV-only pill (design 3.5). Inline styles only: Tailwind scans src/, so classes used only here
 // would otherwise land in the production CSS. Reached only through a DEV-gated lazy import.
 // It lists the content warnings from the build plugin (placeholders, demo entries, the link-preview
-// base, photo sizes, copy-versus-config checks), ignored params and the motion switch. Route links,
-// the `today` input and "Clear storage" arrive with the features they serve.
+// base, photo sizes, copy-versus-config checks), storage problems and ignored params, and has
+// route links, the motion switch, a `today` input and "Clear storage". It renders in
+// #overlay-root, so it stays usable while an overlay makes #root inert.
 
 const SENTINEL = "__kanaka_dev_panel__";
+const STORED = { local: ["jw.bag.v1", "jw.saved.v1"], session: ["jw.scroll.v1", "jw.reloaded"] } as const;
 
 function hrefWith(changes: Record<string, string | null>): string {
   const q = new URLSearchParams(window.location.search);
@@ -55,6 +60,7 @@ const panel: CSSProperties = {
 };
 const heading: CSSProperties = { margin: "12px 0 6px", font: `600 11px/1.3 ${font}`, letterSpacing: "0.08em", textTransform: "uppercase", color: "#aaa" };
 const link: CSSProperties = { display: "inline-block", margin: "0 6px 4px 0", padding: "2px 8px", borderRadius: 10, background: "rgba(255,255,255,0.08)", color: "#fff", textDecoration: "none" };
+const control: CSSProperties = { font: `12px ${font}`, padding: "2px 6px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.25)", background: "#222", color: "#fff" };
 
 interface DevPanelProps {
   preview: PreviewParams | null;
@@ -62,12 +68,32 @@ interface DevPanelProps {
 
 export default function DevPanel({ preview }: DevPanelProps) {
   const [open, setOpen] = useState(false);
+  const root = document.getElementById("overlay-root");
 
-  if (preview && !preview.panel) return null;
+  if ((preview && !preview.panel) || !root) return null;
 
   const invalid = preview?.invalid ?? [];
-  const notes = invalid.length + issues.length;
+  const storage = [...storageNotes];
+  const notes = invalid.length + issues.length + storage.length;
   const base = import.meta.env.BASE_URL;
+  const one = (label: string, path: string | undefined): Array<[string, string]> => (path === undefined ? [] : [[label, path]]);
+  const routes: Array<[string, string]> = [
+    ["home", ""],
+    ["collections", "collections/"],
+    ...catalog.collections.map((c): [string, string] => [c.name, c.path]),
+    ["occasions", "occasions/"],
+    ...one("an occasion", catalog.occasions[0]?.path),
+    ["looks", "looks/"],
+    ...one("a look", catalog.looks[0]?.path),
+    ...one("a piece", catalog.pieces[0]?.path),
+    ["bag", "bag/"],
+    ["shared bag", "bag/?items=KN-H012,KN-E004,KN-ZZ999"],
+    ["saved", "saved/"],
+    ["how it works", "how-it-works/"],
+    ["faq", "faq/"],
+    ...one("visit", catalog.site.studio.enabled ? "visit/" : undefined),
+    ["404", "nope/"],
+  ];
   const toggle = (key: string, values: Array<string | null>, labels: string[]) => {
     const current = new URLSearchParams(window.location.search).get(key);
     return (
@@ -80,8 +106,13 @@ export default function DevPanel({ preview }: DevPanelProps) {
       </div>
     );
   };
+  const clearStorage = () => {
+    for (const key of STORED.local) removeKey(key);
+    for (const key of STORED.session) removeKey(key, "session");
+    window.location.reload();
+  };
 
-  return (
+  return createPortal(
     <div data-dev-panel={SENTINEL}>
       <button
         type="button"
@@ -94,6 +125,7 @@ export default function DevPanel({ preview }: DevPanelProps) {
       {open && (
         <div style={panel}>
           {invalid.length > 0 && <div style={{ color: "#f99" }}>Ignored: {invalid.join(", ")}</div>}
+          {storage.length > 0 && <div style={{ color: "#f99" }}>Storage: {storage.join(", ")}</div>}
 
           {issues.length > 0 && (
             <>
@@ -116,15 +148,36 @@ export default function DevPanel({ preview }: DevPanelProps) {
           <p style={heading}>Motion</p>
           {toggle("motion", [null, "reduce", "full"], ["auto", "reduce", "full"])}
 
+          <p style={heading}>Today</p>
+          <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input
+              type="date"
+              aria-label="Pretend today is"
+              defaultValue={preview?.today ?? ""}
+              style={control}
+              onChange={(e) => window.location.assign(hrefWith({ today: e.target.value || null }))}
+            />
+            {preview?.today && (
+              <a href={hrefWith({ today: null })} style={link}>
+                real today
+              </a>
+            )}
+          </div>
+
           <p style={heading}>Pages</p>
-          <a href={base} style={link}>
-            home
-          </a>
-          <a href={`${base}nope/`} style={link}>
-            404
-          </a>
+          {routes.map(([label, path]) => (
+            <a key={`${label}|${path}`} href={`${base}${path}`} style={link}>
+              {label}
+            </a>
+          ))}
+
+          <p style={heading}>Storage</p>
+          <button type="button" style={{ ...control, cursor: "pointer" }} onClick={clearStorage}>
+            Clear storage and reload
+          </button>
         </div>
       )}
-    </div>
+    </div>,
+    root,
   );
 }

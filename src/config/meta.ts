@@ -51,6 +51,15 @@ export function allRoutes(catalog: Catalog): Route[] {
   return routes;
 }
 
+/**
+ * The route for an app path relative to the base ("" for home, "collections/temple-kemp/"), or the
+ * 404 route for anything without a file of its own, so the app's document.title always matches
+ * the HTML file GitHub Pages serves for that URL.
+ */
+export function routeForPath(path: string, catalog: Catalog): Route {
+  return allRoutes(catalog).find((route) => route.path === path) ?? NOT_FOUND_ROUTE;
+}
+
 /** Longer descriptions are cut at the last space before character 157, and "…" is appended. */
 export function clampDescription(text: string): string {
   const cps = [...text];

@@ -94,6 +94,9 @@ export default {
       screens: {
         // Pointer-only effects: cursor ring, magnetic buttons, loupe, hover styles (design 1.7).
         fine: { raw: "(hover: hover) and (pointer: fine)" },
+        // From here the laptop header shows How it works, FAQ and Visit inline; below it they
+        // fold into "More" (review finding 6).
+        wide: { raw: "(min-width: 1180px)" },
       },
     },
   },

@@ -27,6 +27,9 @@
     --margin: 16px;
     --gutter: 12px;
 
+    /* A page action bar in the phone BottomStack (design 1.7): 64px while one is mounted. */
+    --bar-h: 0px;
+
     /* Focus ring colour (design 1.8). Section roots set it through data-surface. */
     --focus: #f3de9a;
   }
@@ -34,6 +37,11 @@
   /* Written into <html> by the pages step and by DemoNotice when the notice is off. */
   :root[data-demo-notice="off"] {
     --notice-h: 0px;
+  }
+
+  /* Set by AppShell while BottomBarSlot is mounted. */
+  :root[data-action-bar] {
+    --bar-h: 64px;
   }
 
   @media (min-width: 390px) {
@@ -56,10 +64,17 @@
       --margin: clamp(40px, 5vw, 80px);
       --gutter: 24px;
     }
+    /* Laptops have no BottomStack, so a registered bar takes no room (review finding 4). */
+    :root,
+    :root[data-action-bar] {
+      --bar-h: 0px;
+    }
   }
 
-  /* The page base is noir, and the CSS is render-blocking, so there is no white flash. */
+  /* The page base is noir, and the CSS is render-blocking, so there is no white flash.
+     scrollbar-gutter keeps the layout still when an overlay locks the scroll (design 10.1). */
   html {
+    scrollbar-gutter: stable;
     background: #0d0a08;
     color: #f7f1e6;
     font-family: var(--font-sans);
@@ -71,10 +86,25 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* While an overlay is open the page behind it doesn't scroll (UiProvider sets the attribute). */
+  html[data-overlay] {
+    overflow: hidden;
+  }
+
   body {
     @apply text-body;
     margin: 0;
     min-height: 100vh;
+  }
+
+  /* <main> and each page's <h1> take focus from code only (skip link, route changes). */
+  #main:focus {
+    outline: none;
+  }
+
+  /* Anchored sections land below the sticky header (design 1.7, review finding 11). */
+  section[id] {
+    scroll-margin-top: calc(var(--header-h) + 24px);
   }
 
   h1,
@@ -218,6 +248,1032 @@
     vertical-align: 0.42em;
     margin-right: 0.06em;
   }
+
+  /* The sheen on gold display type (design 7.2 moment 1, GoldText). The window's mask is a narrow
+     band; the window slides right while the brighter copy inside slides left by the same amount,
+     so the copy stays on the text while the band crosses it. Both boxes reach 0.06em above and
+     0.14em below the line, like .gold-text, so descenders get the band too. */
+  .gold-sheen {
+    position: relative;
+  }
+  .sheen-window {
+    position: absolute;
+    inset: -0.06em 0 -0.14em;
+    pointer-events: none;
+    visibility: hidden;
+    transform: translateX(-100%);
+    -webkit-mask-image: linear-gradient(105deg, transparent 38%, #000 48%, #000 52%, transparent 62%);
+    mask-image: linear-gradient(105deg, transparent 38%, #000 48%, #000 52%, transparent 62%);
+  }
+  .sheen-copy {
+    position: absolute;
+    inset: 0;
+    padding-block: 0.06em 0.14em;
+    transform: translateX(100%);
+    background-image: linear-gradient(180deg, #fff8e1, #fbebc0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sheen-window[data-play] {
+    visibility: visible;
+    animation: sheen-window 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .sheen-window[data-play] .sheen-copy {
+    animation: sheen-copy 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  @media (forced-colors: active) {
+    .sheen-window {
+      display: none;
+    }
+  }
+
+  /* FramedPhoto: the doorway frame around a 4:5 arch photo. With the frame k times the photo's
+     width, its doorway is k·100/104 of the frame box (2 viewBox units of margin a side), concentric
+     with the photo's arch, and the finial and margin rise 22/104·k above the doorway. The padding
+     reserves that overhang (padding % is of the width, top % of the photo's height).
+     wide: k = 1.14, a gap of 4.8% of the width; tight: k = 1.08, a gap of 1.9%. */
+  .framed-wide {
+    padding-top: 28.9%;
+    padding-bottom: 7.2%;
+  }
+  .framed-tight {
+    padding-top: 24.8%;
+    padding-bottom: 3%;
+  }
+  .framed-arch {
+    position: absolute;
+    pointer-events: none;
+  }
+  .framed-wide .framed-arch {
+    left: -7%;
+    top: -23.1%;
+    width: 114%;
+  }
+  .framed-tight .framed-arch {
+    left: -4%;
+    top: -19.8%;
+    width: 108%;
+  }
+
+  /* Hairlines (design 1.5): elements, not SVG lines, so the gold gradient has a box to paint. */
+  .hairline-gold {
+    display: block;
+    height: 1px;
+    background-image: var(--gold-metal);
+  }
+  .hairline-ink {
+    display: block;
+    height: 1px;
+    background-color: rgb(26 20 16 / 0.25);
+  }
+
+  /* ArchRow (design 1.5): 48×16 arches cut by a mask from the next section's surface. */
+  .arch-row {
+    height: 16px;
+    pointer-events: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 16V12.5C0 6 10 .8 24 .5C38 .8 48 6 48 12.5V16Z'/%3E%3C/svg%3E")
+      center bottom / 48px 16px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 16V12.5C0 6 10 .8 24 .5C38 .8 48 6 48 12.5V16Z'/%3E%3C/svg%3E")
+      center bottom / 48px 16px repeat-x;
+  }
+
+  /* Outline numerals (design 1.1 rule 6): decorative, gold-1 on light, gold-2 on dark. */
+  .numeral-outline {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(40px, 4.074vw + 25.33px, 84px);
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: transparent;
+    -webkit-text-stroke: 1px #7a5a22;
+  }
+  .numeral-outline-sm {
+    font-size: 44px;
+  }
+  [data-surface="dark"] .numeral-outline {
+    -webkit-text-stroke-color: #c9a14a;
+  }
+
+  /* Text links (design 1.8): a 1px underline 4px below, 2px on hover. */
+  .link-light,
+  .link-dark {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .link-light {
+    color: #7a1f2b;
+  }
+  .link-dark {
+    color: #d9b866;
+  }
+  .link-light:hover,
+  .link-dark:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Buttons (design 1.8): 52px pills on phones, 56px on laptops, the button label style. */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding-inline: 28px;
+    overflow: hidden;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: clamp(13px, 0.093vw + 12.67px, 14px);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (min-width: 1024px) {
+    .btn {
+      min-height: 56px;
+    }
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.45;
+    transform: none;
+  }
+  .btn-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-gold {
+    background-image: var(--gold-button);
+    color: #0d0a08;
+  }
+  /* The hover sheen sweeps behind the label: transform only (design 7.3). */
+  .btn-gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(105deg, transparent 35%, rgb(255 248 225 / 0.85) 50%, transparent 65%);
+    transform: translateX(-110%);
+  }
+  .btn-noir {
+    background-color: #0d0a08;
+    color: #f7f1e6;
+  }
+  .btn-outline-dark {
+    color: #f7f1e6;
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.6);
+  }
+  .btn-outline-light {
+    color: #1a1410;
+    box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.7);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover .btn-label {
+      transform: translateY(-1px);
+    }
+    .btn-gold:hover::after {
+      animation: btn-sheen 700ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .btn-noir:hover {
+      background-color: #241a14;
+    }
+    .btn-outline-dark:hover {
+      background-color: rgb(243 222 154 / 0.08);
+    }
+    .btn-outline-light:hover {
+      background-color: rgb(26 20 16 / 0.05);
+    }
+  }
+
+  /* Icon buttons (design 1.8): 44px circles. */
+  .icon-btn {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .icon-btn:active {
+    transform: scale(0.94);
+  }
+  .icon-btn-dark {
+    color: #f7f1e6;
+  }
+  .icon-btn-light {
+    color: #1a1410;
+  }
+  .icon-btn-photo {
+    color: #f7f1e6;
+    background-color: rgb(13 10 8 / 0.62);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn-dark:hover {
+      background-color: #241a14;
+    }
+    .icon-btn-light:hover {
+      background-color: #e2cfb2;
+    }
+  }
+
+  /* Chips (design 1.8, review finding 32): 44px tall on touch, 36px on fine pointers. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .chip {
+      min-height: 36px;
+      padding-inline: 14px;
+    }
+  }
+  .chip:active {
+    transform: scale(0.97);
+  }
+  .chip:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+  .chip-count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+  .chip-light {
+    color: #1a1410;
+    box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.25);
+  }
+  .chip-light[data-selected] {
+    background-color: #1a1410;
+    color: #f7f1e6;
+    box-shadow: none;
+  }
+  .chip-dark {
+    color: #f7f1e6;
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.4);
+  }
+  .chip-dark[data-selected] {
+    background-color: #f3de9a;
+    color: #0d0a08;
+    box-shadow: none;
+  }
+  .chip-theme {
+    color: #f7f1e6;
+    box-shadow: inset 0 0 0 1px var(--accent, #e8b85c);
+  }
+  .chip-theme[data-selected] {
+    background-color: var(--accent, #e8b85c);
+    color: #0d0a08;
+    box-shadow: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .chip-light:not([data-selected]):hover {
+      box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.55);
+    }
+    .chip-dark:not([data-selected]):hover {
+      box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.75);
+    }
+  }
+
+  /* Badges (design 1.8): the label style in a pill. */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding-inline: 10px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-photo {
+    background-color: rgb(13 10 8 / 0.82);
+    color: #f3de9a;
+  }
+  .badge-booked {
+    background-color: #b0213a;
+    color: #f7f1e6;
+  }
+  .badge-ivory {
+    color: #b0213a;
+    box-shadow: inset 0 0 0 1px rgb(176 33 58 / 0.35);
+  }
+
+  /* The bag count on the header and tab bar. */
+  .count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 5px;
+    border-radius: 999px;
+    background-color: #f3de9a;
+    color: #0d0a08;
+    font: 700 11px/1 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 2px #0d0a08;
+  }
+
+  /* Photos (design 9.4, 10.1, 7.3): the ground shows while loading; the photo fades in on load. */
+  .picture {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .picture-light {
+    background-color: #e2cfb2;
+  }
+  .picture-dark {
+    background-color: #241a14;
+  }
+  .picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition:
+      opacity 300ms linear,
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Card hover on fine pointers (design 7.3): the photo scales 1.04 inside its frame. */
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .picture img {
+      transform: scale(1.04);
+    }
+  }
+  .picture[data-calm] img {
+    transition-duration: 120ms;
+  }
+  .picture[data-state="loaded"] img {
+    opacity: 1;
+  }
+  .picture-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .picture-fallback-text {
+    position: absolute;
+    inset-inline: 10px;
+    bottom: 8px;
+    overflow: hidden;
+    font: 500 11px/1.35 var(--font-sans);
+    text-align: center;
+    color: #5a4c40;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .picture-dark .picture-fallback-text {
+    color: #a8977f;
+  }
+
+  /* Skeletons (design 7.3): a sheen band crosses every 1.4s; static in calm mode. */
+  .skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+  .skeleton-light {
+    background-color: #e2cfb2;
+  }
+  .skeleton-dark {
+    background-color: #241a14;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, transparent, rgb(255 248 225 / 0.28), transparent);
+    animation: skeleton-sheen 1.4s linear infinite;
+  }
+  .skeleton-dark::after {
+    background-image: linear-gradient(90deg, transparent, rgb(243 222 154 / 0.07), transparent);
+  }
+
+  /* Rolling digits (design 7.2 moment 3): fixed slots, so nothing around them moves. */
+  .digit-roll {
+    display: inline-flex;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .digit-slot {
+    position: relative;
+    display: inline-block;
+    width: 0.62em;
+    height: 1.2em;
+    overflow: hidden;
+    text-align: center;
+    vertical-align: top;
+    -webkit-mask-image: linear-gradient(transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(transparent 0%, #000 7%, #000 93%, transparent 100%);
+  }
+  .digit-char {
+    position: absolute;
+    inset: 0;
+    line-height: 1.2em;
+  }
+  .digit-comma {
+    display: inline-block;
+    width: 0.3em;
+    line-height: 1.2em;
+    text-align: center;
+  }
+
+  /* A static grain layer for grounds that aren't a surface class (design 1.6). */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-size: 240px 240px;
+  }
+  .grain-light {
+    background-image: var(--grain-light);
+  }
+  .grain-dark {
+    background-image: var(--grain-dark);
+  }
+
+  /* Notices: text plus an icon, never colour alone. */
+  .notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+  .notice-light {
+    background-color: #eadbc4;
+    color: #1a1410;
+  }
+  .notice-light svg {
+    color: #7a1f2b;
+  }
+  .notice-dark {
+    background-color: #1a130f;
+    color: #cdbfa9;
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.14);
+  }
+  .notice-dark svg {
+    color: #d9b866;
+  }
+
+  /* ---- The shell (design 1.10 Shell) ---- */
+
+  /* The noir wrapper: notice, header and a noir page top read as one surface. */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+  .page-main {
+    flex: 1 0 auto;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: max(12px, env(safe-area-inset-left));
+    top: calc(8px + env(safe-area-inset-top));
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 20px;
+    border-radius: 999px;
+    background-image: var(--gold-button);
+    color: #0d0a08;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* The header: sticky in flow, its height from --header-h, the top inset as padding. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--header-h);
+    padding-top: env(safe-area-inset-top);
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .site-header[data-hidden] {
+    transform: translateY(-100%);
+  }
+  /* Its own background layer: transparent over the top of home, solid elsewhere (opacity only). */
+  .site-header-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: rgb(13 10 8 / 0.96);
+    border-bottom: 1px solid rgb(243 222 154 / 0.14);
+    opacity: 0;
+    transition: opacity 200ms linear;
+  }
+  .site-header-bg[data-solid],
+  .site-header:has(.menu-panel[data-open]) .site-header-bg {
+    opacity: 1;
+  }
+
+  /* The wordmark (design 1.4): shortName ?? name in uppercase Display, 0.28em tracking. The
+     negative margin takes back the tracking after the last letter, so it centres true. */
+  .wordmark {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.28em;
+    margin-right: -0.28em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .wordmark-lg {
+    font-size: 28px;
+  }
+  @media (min-width: 1024px) {
+    .wordmark {
+      font-size: 21px;
+    }
+    .wordmark-lg {
+      font-size: 32px;
+    }
+  }
+  .wordmark-link {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Laptop navigation (review finding 6): small 14px Sans 500 in sentence case. */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    color: #cdbfa9;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 10px;
+    height: 1px;
+    background-image: var(--gold-metal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-link:hover,
+  .nav-link.is-open,
+  .nav-link.is-active {
+    color: #f7f1e6;
+  }
+  .nav-link:hover::after,
+  .nav-link.is-open::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+  .nav-chevron {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .nav-link.is-open .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .header-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f7f1e6;
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.3);
+  }
+  .header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    color: #f7f1e6;
+  }
+  .header-icon[aria-current="page"] {
+    color: #f3de9a;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .header-action:hover {
+      box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.7);
+    }
+    .header-icon:hover {
+      background-color: #241a14;
+    }
+  }
+
+  /* Disclosures under the laptop header: opacity and a 6px rise, opacity only in calm mode. */
+  .menu-panel,
+  .more-panel {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 180ms;
+  }
+  .menu-panel[data-open],
+  .more-panel[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .menu-panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    z-index: 45;
+    background-color: #1a130f;
+    border-bottom: 1px solid rgb(243 222 154 / 0.14);
+  }
+  .more-panel {
+    position: absolute;
+    left: -16px;
+    top: calc(100% + 6px);
+    z-index: 45;
+    min-width: 200px;
+    border-radius: 12px;
+    background-color: #1a130f;
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.14);
+  }
+  .more-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #cdbfa9;
+  }
+  .more-link:hover,
+  .more-link[aria-current="page"] {
+    color: #f7f1e6;
+  }
+  .menu-cell {
+    display: block;
+  }
+
+  /* Overlays (design 1.7 Layers): scrim 50, sheets and the drawer 60, the zoom gallery 70. */
+  .overlay-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgb(13 10 8 / 0.62);
+  }
+  .overlay-panel {
+    position: fixed;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    outline: none;
+  }
+  .sheet-full {
+    inset: 0;
+  }
+  .sheet-bottom {
+    inset-inline: 0;
+    bottom: 0;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet-right {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(440px, 100vw);
+  }
+  .dialog-center {
+    inset: 0;
+    width: min(92vw, 480px);
+    height: fit-content;
+    max-height: 86vh;
+    margin: auto;
+    overflow: auto;
+    border-radius: 20px;
+  }
+  .dialog-full {
+    inset: 0;
+    z-index: 70;
+  }
+  /* A child overlay (the copy dialog, the share sheet) sits on top of the base it opened from,
+     with its own scrim over that base. */
+  .overlay-scrim[data-overlay-kind="child"] {
+    z-index: 62;
+  }
+  .overlay-panel[data-overlay-kind="child"] {
+    z-index: 64;
+  }
+  /* Each overlay's toast slot, above its footer: toasts float there instead of under a scrim. */
+  .overlay-toast-slot {
+    position: relative;
+    z-index: 2;
+    height: 0;
+  }
+  .overlay-toast-slot .toast-list {
+    position: absolute;
+    inset-inline: max(12px, env(safe-area-inset-left));
+    bottom: 12px;
+  }
+
+  /* The menu sheet. A doorway a little wider than a phone, so its jambs run just off the screen
+     and no line ever crosses text; on tablets it frames the centred 480px column instead. */
+  .menu-arch {
+    position: absolute;
+    left: 50%;
+    top: env(safe-area-inset-top);
+    width: min(calc(100vw + 40px), 560px);
+    pointer-events: none;
+    opacity: 0.6;
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(#000 50%, transparent 90%);
+    mask-image: linear-gradient(#000 50%, transparent 90%);
+  }
+  .menu-col {
+    padding-inline: max(var(--margin), env(safe-area-inset-left)) max(var(--margin), env(safe-area-inset-right));
+  }
+  @media (min-width: 768px) {
+    .menu-col {
+      max-width: 480px;
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+  }
+  .menu-topbar {
+    position: relative;
+    flex-shrink: 0;
+    height: var(--header-h);
+    padding-top: env(safe-area-inset-top);
+  }
+  .menu-rail {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    padding-inline: max(var(--margin), env(safe-area-inset-left)) max(var(--margin), env(safe-area-inset-right));
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  @media (min-width: 768px) {
+    .menu-rail {
+      max-width: 480px;
+      margin-inline: auto;
+      padding-inline: 0;
+      scroll-padding-inline: 0;
+    }
+  }
+  .menu-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding-block: 10px;
+  }
+
+  /* Toasts (design 7.3). */
+  .toast-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+  .toast-list:empty {
+    display: none;
+  }
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 18px;
+    background-color: #1a130f;
+    box-shadow:
+      inset 0 0 0 1px rgb(243 222 154 / 0.18),
+      0 18px 40px -18px rgb(0 0 0 / 0.7);
+    pointer-events: auto;
+  }
+  .toast-action {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: 999px;
+    color: #d9b866;
+    cursor: pointer;
+  }
+  .toast-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 80;
+    width: min(440px, calc(100vw - 48px));
+    transform: translateX(-50%);
+  }
+
+  /* The phone and tablet bottom stack (design 1.7): one fixed column, bottom to top. */
+  .bottom-stack {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column-reverse;
+    pointer-events: none;
+  }
+  .bottom-action-slot {
+    pointer-events: none;
+  }
+  .bottom-toast-slot .toast-list {
+    padding: 0 max(var(--margin), env(safe-area-inset-right)) 12px max(var(--margin), env(safe-area-inset-left));
+  }
+  .tabbar {
+    position: relative;
+    height: var(--tabbar-h);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    background-color: rgb(13 10 8 / 0.96);
+    border-top: 1px solid rgb(243 222 154 / 0.14);
+    pointer-events: auto;
+  }
+  .tabbar-indicator {
+    position: absolute;
+    top: 55px;
+    left: env(safe-area-inset-left);
+    display: flex;
+    justify-content: center;
+    width: calc((100% - env(safe-area-inset-left) - env(safe-area-inset-right)) / 5);
+    height: 4px;
+    pointer-events: none;
+  }
+  .tabbar-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: #f3de9a;
+    box-shadow: 0 0 8px rgb(243 222 154 / 0.7);
+  }
+  .tabbar-tab {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 64px;
+    padding-bottom: 6px;
+    color: #cdbfa9;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tabbar-tab.is-current {
+    color: #f3de9a;
+  }
+  .tabbar-tab:active {
+    transform: scale(0.94);
+  }
+
+  /* The footer (design 1.10, review finding 4): the BottomStack is fixed over the page's last
+     lines on phones, so the footer, which is the page's last content, pads itself past the tab bar
+     and any page action bar. On laptops both are 0. */
+  .site-footer {
+    padding-bottom: calc(64px + var(--tabbar-h) + var(--bar-h));
+  }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #cdbfa9;
+  }
+  .footer-link:hover {
+    color: #f7f1e6;
+  }
+
+  /* FAQ items (design 1.10). */
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding-block: 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* CSS loops and their calm variants (design 7.1, 7.3). DEV ?motion=reduce sets data-motion too, so
+   these follow the same switch as the components. */
+@keyframes sheen-window {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes sheen-copy {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes btn-sheen {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+@keyframes skeleton-sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+:root[data-motion="calm"] .skeleton::after,
+:root[data-motion="calm"] .btn-gold::after {
+  animation: none;
+  opacity: 0;
+}
+:root[data-motion="calm"] .menu-panel,
+:root[data-motion="calm"] .more-panel {
+  transform: none;
+}
+:root[data-motion="calm"] .site-header-bg {
+  transition: none;
 }
 
 /* The no-JS line written by the pages step (design 5.2). Outside the layers, because the class

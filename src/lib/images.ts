@@ -9,4 +9,12 @@ export const SIZES = {
   pieceMain: "(min-width: 1024px) 46vw, 100vw",
   /** The header cover on collection, occasion and look pages. */
   headerCover: "(min-width: 1024px) 34vw, 100vw",
+  /** Piece cards in a grid. */
+  grid: "(min-width: 1024px) 23vw, (min-width: 768px) 30vw, 46vw",
+  /** Collection cards. */
+  collectionCard: "(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw",
+  /** The laptop Collections menu and the menu sheet: 96px arch thumbnails, so the 240w variant. */
+  menuThumb: "96px",
+  /** Thumbnails in the bag. */
+  thumb: "72px",
 } as const;

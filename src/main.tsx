@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import "./styles/fonts.css";
 import "./styles/index.css";
 import App from "./App";
+import { setPreviewToday } from "./lib/clock";
 import type { PreviewParams } from "./state/preview-params";
 
 // DEV preview first (design 3.5). Vite turns import.meta.env.DEV into false in the build,
@@ -15,6 +16,8 @@ const boot: Promise<PreviewParams | null> = import.meta.env.DEV
 void boot.then((preview) => {
   const container = document.getElementById("root");
   if (!container) return;
+  // DEV ?today= (already validated by the preview parser) moves the bag's idea of today (design 6.2).
+  if (preview?.today) setPreviewToday(preview.today);
   createRoot(container).render(
     <StrictMode>
       <App preview={preview} />

@@ -1,0 +1,86 @@
+import type { ComponentType } from "react";
+import { matchRoutes, type RouteObject } from "react-router";
+import { site } from "../config/catalog";
+
+// Route chunks (design 3.4, 10.1). Each page has one loader; React.lazy uses the same function as
+// the hover, focus and idle prefetches, so a page is only ever imported once.
+
+type PageModule = { default: ComponentType };
+type Loader = () => Promise<PageModule>;
+
+/** Idempotent. A failed import is forgotten, so a later navigation tries again. */
+function once(load: Loader): Loader {
+  let pending: Promise<PageModule> | null = null;
+  return () => {
+    if (!pending) {
+      const attempt = load();
+      pending = attempt;
+      attempt.catch(() => {
+        if (pending === attempt) pending = null;
+      });
+    }
+    return pending;
+  };
+}
+
+export const routeLoaders = {
+  home: once(() => import("../pages/HomePage")),
+  collections: once(() => import("../pages/CollectionsPage")),
+  collection: once(() => import("../pages/CollectionPage")),
+  occasions: once(() => import("../pages/OccasionsPage")),
+  occasion: once(() => import("../pages/OccasionPage")),
+  looks: once(() => import("../pages/LooksPage")),
+  look: once(() => import("../pages/LookPage")),
+  piece: once(() => import("../pages/PiecePage")),
+  bag: once(() => import("../pages/BagPage")),
+  saved: once(() => import("../pages/SavedPage")),
+  howItWorks: once(() => import("../pages/HowItWorksPage")),
+  faq: once(() => import("../pages/FaqPage")),
+  visit: once(() => import("../pages/VisitPage")),
+  notFound: once(() => import("../pages/NotFoundPage")),
+};
+
+export type PageKey = keyof typeof routeLoaders;
+
+/** The app's routes (design 2.1), relative to the router's basename. Visit exists only while the studio is enabled. */
+export const PAGE_ROUTES: ReadonlyArray<{ path: string; page: PageKey }> = [
+  { path: "/", page: "home" },
+  { path: "/collections/", page: "collections" },
+  { path: "/collections/:slug/", page: "collection" },
+  { path: "/occasions/", page: "occasions" },
+  { path: "/occasions/:slug/", page: "occasion" },
+  { path: "/looks/", page: "looks" },
+  { path: "/looks/:slug/", page: "look" },
+  { path: "/piece/:slug/", page: "piece" },
+  { path: "/bag/", page: "bag" },
+  { path: "/saved/", page: "saved" },
+  { path: "/how-it-works/", page: "howItWorks" },
+  { path: "/faq/", page: "faq" },
+  ...(site.studio.enabled ? [{ path: "/visit/", page: "visit" as const }] : []),
+];
+
+const ROUTE_OBJECTS: RouteObject[] = PAGE_ROUTES.map((r) => ({ path: r.path, handle: r.page }));
+
+/** The page a pathname renders, or "notFound". */
+export function pageForPath(pathname: string): PageKey {
+  const matches = matchRoutes(ROUTE_OBJECTS, pathname);
+  const last = matches?.[matches.length - 1];
+  return (last?.route.handle as PageKey | undefined) ?? "notFound";
+}
+
+function load(page: PageKey): void {
+  // A failed prefetch is not an error. The navigation itself shows RouteErrorBoundary if it fails.
+  routeLoaders[page]().catch(() => undefined);
+}
+
+/** Starts loading the chunk for an in-app path ("/collections/temple-kemp/?type=earrings" works too). */
+export function prefetchPath(to: string): void {
+  load(pageForPath(to.split(/[?#]/)[0]));
+}
+
+/** After the first load, when the browser is idle (design 10.1). */
+export function prefetchWhenIdle(pages: readonly PageKey[]): void {
+  const run = () => pages.forEach(load);
+  if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(run, { timeout: 3000 });
+  else setTimeout(run, 1200); // Safari has no requestIdleCallback
+}
