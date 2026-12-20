@@ -1,0 +1,24 @@
+{
+  "code": "KN-NT001",
+  "slug": "jadau-nath",
+  "name": "Jadau Nath",
+  "localNames": ["Nath", "Mukku pudaka"],
+  "collection": "kundan-jadau",
+  "type": "nath",
+  "styles": ["kundan-jadau"],
+  "occasions": ["muhurtham"],
+  "stones": ["pearl", "ruby"],
+  "photos": [
+    {
+      "src": "photos/kundan-jadau/jadau-nath-1.webp",
+      "alt": "Illustration of a jadau nath with pearls and a ruby drop on a fine chain (placeholder)"
+    }
+  ],
+  "rent": 299,
+  "extraDayRent": 49,
+  "deposit": 1000,
+  "description": "A jadau nath with pearls and a small ruby drop, on a fine chain to the hair. Bright in the wedding photos, light enough to wear all day.",
+  "available": true,
+  "addedOn": "2026-11-29",
+  "demo": true
+}

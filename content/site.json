@@ -1,0 +1,178 @@
+{
+  "brand": {
+    "name": "Kanaka",
+    "tagline": "Heirloom looks, rented by the function.",
+    "description": "One-gram gold temple, kemp and kundan jewellery on rent in Hyderabad. Pick your pieces, choose your date and book on WhatsApp."
+  },
+  "contact": {
+    "whatsapp": "910000000000",
+    "instagram": "kanaka.placeholder"
+  },
+  "service": {
+    "city": "Hyderabad",
+    "areas": ["Kukatpally", "KPHB", "Miyapur", "Madhapur", "Gachibowli", "Ameerpet", "Secunderabad", "Dilsukhnagar"],
+    "hours": "10 am to 8 pm, Monday to Saturday",
+    "delivery": true,
+    "pickup": true
+  },
+  "studio": {
+    "enabled": false,
+    "name": "Kanaka studio",
+    "address": "Placeholder address, Kukatpally, Hyderabad",
+    "mapsUrl": "https://maps.app.goo.gl/placeholder",
+    "hours": "By appointment",
+    "note": "Try pieces on with your saree before you book."
+  },
+  "booking": {
+    "rentalDays": 3,
+    "advancePercent": 30
+  },
+  "meter": {
+    "goldRate22kPerGram": 11685,
+    "goldRateDate": "2026-12-20",
+    "minGrams": 10,
+    "maxGrams": 300,
+    "stepGrams": 5,
+    "defaultGrams": 120,
+    "tiers": [
+      { "uptoGrams": 30, "rent": 799, "label": "About a choker and a pair of jhumkas" },
+      { "uptoGrams": 80, "rent": 2499, "label": "About a long haram, a necklace and jhumkas" },
+      { "uptoGrams": 150, "rent": 5999, "label": "About a full bridal set" },
+      { "uptoGrams": 300, "rent": 7499, "label": "A bridal set with vaddanam, vankis and more" }
+    ]
+  },
+  "policies": [
+    {
+      "id": "deposit",
+      "title": "Deposit",
+      "body": [
+        "Placeholder: you pay a refundable deposit (shown on each piece) with the balance rent at pickup or delivery. We refund it the day the pieces come back, after a quick check.",
+        "Placeholder: the deposit goes back the way you paid it, by UPI or in cash."
+      ]
+    },
+    {
+      "id": "damage",
+      "title": "Damage and loss",
+      "body": [
+        "Placeholder: small wear is on us. Broken or missing parts are charged at repair cost from the deposit, and we show you the damage first."
+      ]
+    },
+    {
+      "id": "late-return",
+      "title": "Late return",
+      "body": [
+        "Placeholder: each late day is charged at the piece's extra-day rate. Tell us early and we'll try to keep the next booking free."
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancellation",
+      "body": [
+        "Placeholder: cancel 7 or more days before the function for a full refund of the advance. Later than that, the advance moves to another date within 3 months."
+      ]
+    },
+    {
+      "id": "id-check",
+      "title": "ID check",
+      "body": [
+        "Placeholder: we note one government ID at pickup or delivery. We never keep a copy."
+      ]
+    },
+    {
+      "id": "cleaning",
+      "title": "Cleaning",
+      "body": [
+        "Placeholder: every piece is cleaned, sanitised and packed sealed after each rental.",
+        "Placeholder: please keep perfume and water off the pieces. Wipe them with the soft cloth in the box before you pack them back."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "group": "booking",
+      "q": "How do I book?",
+      "a": [
+        "Add pieces to your bag, choose your function date and tap Send booking request. WhatsApp opens with everything written out, and we confirm availability in the chat."
+      ]
+    },
+    {
+      "group": "booking",
+      "q": "Is my date confirmed when I send the message?",
+      "a": ["Not yet. We reply to confirm the pieces are free, then a 30% advance by UPI blocks your dates."]
+    },
+    {
+      "group": "money",
+      "q": "When do I get my deposit back?",
+      "a": ["The same day the pieces come back, after a quick check."]
+    },
+    {
+      "group": "delivery",
+      "q": "Do you deliver outside Hyderabad?",
+      "a": ["Placeholder: yes, by courier. Choose home delivery, type your town, and we'll confirm the courier charge."]
+    },
+    {
+      "group": "care",
+      "q": "Will it look real in photos?",
+      "a": ["One-gram gold is gold-plated, so it photographs like gold. Ask us for a close-up video of any piece on WhatsApp."]
+    },
+    {
+      "group": "care",
+      "q": "Will it match my saree?",
+      "a": ["Send us a photo of your saree in the chat and we'll suggest pieces that suit it."]
+    }
+  ],
+  "reviews": [
+    {
+      "quote": "Placeholder review. The kasu haram looked like amma's real one in every photo.",
+      "name": "Sravani",
+      "occasion": "half-saree",
+      "area": "Kukatpally"
+    },
+    {
+      "quote": "Placeholder review. Booked the dance set on WhatsApp in five minutes.",
+      "name": "Meera",
+      "occasion": "arangetram",
+      "area": "Madhapur"
+    },
+    {
+      "quote": "Placeholder review. Delivered the day before and picked up the day after. No stress.",
+      "name": "Lahari",
+      "occasion": "muhurtham",
+      "area": "Miyapur"
+    }
+  ],
+  "home": {
+    "eyebrow": "One-gram gold jewellery on rent · Hyderabad",
+    "headline": ["Gold,", "for every", "function."],
+    "sub": "Temple, kemp and kundan jewellery in one-gram gold, rented for three days from ₹299.",
+    "heroPhoto": {
+      "src": "photos/temple-kemp/ruby-kemp-choker-1.webp",
+      "alt": "Illustration of a gold kemp choker with ruby drops on black velvet (placeholder)"
+    },
+    "promises": [
+      "Cleaned and sealed after every rental",
+      "Collect the day before, return the day after",
+      "Deposit refunded when it's back",
+      "Confirmed on WhatsApp"
+    ]
+  },
+  "seo": {
+    "indexable": false,
+    "homeTitle": "Temple jewellery on rent in Hyderabad"
+  },
+  "showDemoNotice": true,
+  "todo": [
+    "TODO(personalize): brand.name, brand.tagline and brand.description (the business name is still Kanaka)",
+    "TODO(personalize): contact.whatsapp (the business number, digits only with 91)",
+    "TODO(personalize): contact.instagram (the handle without @)",
+    "TODO(personalize): service.city, service.areas and service.hours",
+    "TODO(personalize): studio (set enabled to true and fill in the address if there is a studio)",
+    "TODO(personalize): booking.rentalDays and booking.advancePercent",
+    "TODO(personalize): meter.goldRate22kPerGram and meter.goldRateDate (update before launch)",
+    "TODO(personalize): every policy body (placeholder text)",
+    "TODO(personalize): faq answers marked Placeholder",
+    "TODO(personalize): reviews (replace with real ones or remove them)",
+    "TODO(personalize): seo.indexable (set to true at launch)",
+    "TODO(personalize): showDemoNotice (set to false when the demo content is gone)"
+  ]
+}

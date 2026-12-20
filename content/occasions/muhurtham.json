@@ -1,0 +1,15 @@
+{
+  "slug": "muhurtham",
+  "name": "Wedding day",
+  "localName": "Muhurtham · Pelli · Kalyanam",
+  "blurb": "The day the whole family dresses up for. A full bridal set, a vaddanam and vankis, cleaned and boxed the evening before.",
+  "image": {
+    "src": "photos/temple-kemp/kemp-peacock-bridal-set-1.webp",
+    "alt": "Illustration of a kemp bridal necklace with ruby and emerald drops (placeholder)"
+  },
+  "bookingPhrase": "my wedding",
+  "theme": "kumkum",
+  "order": 10,
+  "featured": true,
+  "demo": true
+}

@@ -1,0 +1,26 @@
+{
+  "code": "KN-H012",
+  "slug": "lakshmi-kasu-haram",
+  "name": "Lakshmi Kasu Haram",
+  "localNames": ["Kasu mala", "Kasula peru"],
+  "collection": "kasu-mango",
+  "type": "kasu-mala",
+  "styles": ["temple", "antique"],
+  "occasions": ["muhurtham", "half-saree"],
+  "stones": [],
+  "photos": [
+    {
+      "src": "photos/kasu-mango/lakshmi-kasu-haram-1.webp",
+      "alt": "Illustration of a long gold haram of Lakshmi coins (placeholder)"
+    }
+  ],
+  "rent": 1499,
+  "extraDayRent": 249,
+  "deposit": 4000,
+  "description": "Fifty-one Lakshmi coins on a long chain, the kind amma wore at her wedding. Sits right on a pattu saree and pairs with a kemp choker.",
+  "badges": ["bridal-favourite"],
+  "available": true,
+  "addedOn": "2026-12-01",
+  "order": 10,
+  "demo": true
+}

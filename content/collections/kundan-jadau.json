@@ -1,0 +1,13 @@
+{
+  "slug": "kundan-jadau",
+  "name": "Kundan & Jadau",
+  "story": "Glass-set kundan and jadau for sangeet nights and North Indian functions.",
+  "cover": {
+    "src": "photos/kundan-jadau/jadau-rani-haar-set-1.webp",
+    "alt": "Illustration of a jadau rani haar with emerald and pearl drops (placeholder)"
+  },
+  "accent": "emerald",
+  "order": 40,
+  "featured": true,
+  "demo": true
+}

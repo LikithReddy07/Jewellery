@@ -1,0 +1,13 @@
+{
+  "slug": "temple-kemp",
+  "name": "Temple & Kemp",
+  "story": "Peacocks, Lakshmi coins and kemp stones, made the way temple jewellers have always made them.",
+  "cover": {
+    "src": "photos/temple-kemp/kemp-peacock-bridal-set-1.webp",
+    "alt": "Illustration of a kemp bridal necklace with ruby and emerald drops (placeholder)"
+  },
+  "accent": "ruby",
+  "order": 10,
+  "featured": true,
+  "demo": true
+}

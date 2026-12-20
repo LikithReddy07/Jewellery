@@ -1,10 +1,12 @@
 import { useState, type CSSProperties } from "react";
+import issues from "virtual:catalog-issues";
 import type { PreviewParams } from "../state/preview-params";
 
 // DEV-only pill (design 3.5). Inline styles only: Tailwind scans src/, so classes used only here
 // would otherwise land in the production CSS. Reached only through a DEV-gated lazy import.
-// This is the first cut: it lists ignored params and switches motion. The content warnings,
-// route links, the `today` input and "Clear storage" arrive with the features they serve.
+// It lists the content warnings from the build plugin (placeholders, demo entries, the link-preview
+// base, photo sizes, copy-versus-config checks), ignored params and the motion switch. Route links,
+// the `today` input and "Clear storage" arrive with the features they serve.
 
 const SENTINEL = "__kanaka_dev_panel__";
 
@@ -40,7 +42,8 @@ const panel: CSSProperties = {
   left: 12,
   bottom: "calc(var(--tabbar-h) + 56px)",
   zIndex: 9999,
-  width: 280,
+  width: "min(360px, calc(100vw - 24px))",
+  boxSizing: "border-box",
   maxHeight: "70vh",
   overflowY: "auto",
   padding: 12,
@@ -63,6 +66,7 @@ export default function DevPanel({ preview }: DevPanelProps) {
   if (preview && !preview.panel) return null;
 
   const invalid = preview?.invalid ?? [];
+  const notes = invalid.length + issues.length;
   const base = import.meta.env.BASE_URL;
   const toggle = (key: string, values: Array<string | null>, labels: string[]) => {
     const current = new URLSearchParams(window.location.search).get(key);
@@ -82,14 +86,32 @@ export default function DevPanel({ preview }: DevPanelProps) {
       <button
         type="button"
         aria-expanded={open}
-        style={{ ...pill, background: invalid.length ? "rgba(160,110,20,0.92)" : pill.background }}
+        style={{ ...pill, background: notes ? "rgba(160,110,20,0.92)" : pill.background }}
         onClick={() => setOpen((o) => !o)}
       >
-        DEV{invalid.length ? ` · ${invalid.length}` : ""}
+        DEV{notes ? ` · ${notes}` : ""}
       </button>
       {open && (
         <div style={panel}>
           {invalid.length > 0 && <div style={{ color: "#f99" }}>Ignored: {invalid.join(", ")}</div>}
+
+          {issues.length > 0 && (
+            <>
+              <p style={heading}>Content warnings · {issues.length}</p>
+              <ul style={{ margin: 0, padding: "0 0 0 14px" }}>
+                {issues.map((issue) => (
+                  <li key={`${issue.file}|${issue.path}|${issue.message}`} style={{ marginBottom: 6 }}>
+                    <span style={{ color: "#aaa" }}>
+                      {issue.file}
+                      {issue.path ? ` › ${issue.path}` : ""}
+                    </span>
+                    <br />
+                    <span style={{ color: "#fc6" }}>{issue.message}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <p style={heading}>Motion</p>
           {toggle("motion", [null, "reduce", "full"], ["auto", "reduce", "full"])}

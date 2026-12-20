@@ -1,0 +1,13 @@
+{
+  "slug": "kasu-mango",
+  "name": "Kasu & Mango Malas",
+  "story": "Long malas of coins and mangoes that sit right on a pattu saree.",
+  "cover": {
+    "src": "photos/kasu-mango/lakshmi-kasu-haram-1.webp",
+    "alt": "Illustration of a long gold haram of Lakshmi coins (placeholder)"
+  },
+  "accent": "gold",
+  "order": 20,
+  "featured": true,
+  "demo": true
+}

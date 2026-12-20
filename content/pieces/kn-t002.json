@@ -1,0 +1,24 @@
+{
+  "code": "KN-T002",
+  "slug": "kemp-papidi-billa",
+  "name": "Kemp Papidi Billa",
+  "localNames": ["Papidi billa", "Nethi chutti"],
+  "collection": "temple-kemp",
+  "type": "maang-tikka",
+  "styles": ["temple", "kemp"],
+  "occasions": ["muhurtham", "half-saree", "arangetram"],
+  "stones": ["ruby"],
+  "photos": [
+    {
+      "src": "photos/temple-kemp/kemp-papidi-billa-1.webp",
+      "alt": "Illustration of a kemp papidi billa with a ruby pendant on a fine chain (placeholder)"
+    }
+  ],
+  "rent": 349,
+  "extraDayRent": 59,
+  "deposit": 1000,
+  "description": "A kemp pendant for the parting, on a fine chain that sits along the hair. Brides wear it for the muhurtham, dancers for the stage.",
+  "available": true,
+  "addedOn": "2026-10-11",
+  "demo": true
+}
