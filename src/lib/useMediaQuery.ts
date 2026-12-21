@@ -6,6 +6,12 @@ import { useEffect, useState } from "react";
 export const LAPTOP = "(min-width: 1024px)";
 export const TABLET_UP = "(min-width: 768px)";
 export const FINE = "(hover: hover) and (pointer: fine)";
+/**
+ * Pointer effects (the lamp following the cursor, the cursor ring, magnetic buttons, the loupe)
+ * need both a laptop width and a fine pointer (review finding 26), so a narrow desktop window or a
+ * touch laptop never gets them.
+ */
+export const POINTER_FX = `${LAPTOP} and ${FINE}`;
 
 function query(q: string): MediaQueryList | null {
   try {

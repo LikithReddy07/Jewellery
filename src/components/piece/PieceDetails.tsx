@@ -8,6 +8,7 @@ import { groupINR } from "../../lib/money";
 import { LAPTOP, matchesNow } from "../../lib/useMediaQuery";
 import { useBag } from "../../state/bag-context";
 import { useUi } from "../../state/ui-context";
+import { Magnetic } from "../cursor/Magnetic";
 import { PageTitle } from "../layout/PageTitle";
 import { KasuCoin } from "../motifs/KasuCoin";
 import { Badge } from "../ui/Badge";
@@ -145,18 +146,21 @@ export function PieceDetails({ piece, collection }: PieceDetailsProps) {
                   {copy.piece.inBag}
                 </Button>
               ) : (
-                <Button
-                  ref={addButton}
-                  surface="light"
-                  block
-                  icon={<IconPlus size={20} />}
-                  onClick={() => {
-                    // The gallery's photo flies into the bag (design 7.2 moment 6); without one, a coin from the button.
-                    if (bag.add(piece.code) === "added") flyToBag(document.querySelector(".piece-stage-photo[data-current] img") ?? addButton.current);
-                  }}
-                >
-                  {copy.piece.add}
-                </Button>
+                // The page's primary action is magnetic on laptops with a mouse (design 7.2 moment 8).
+                <Magnetic className="magnetic-block">
+                  <Button
+                    ref={addButton}
+                    surface="light"
+                    block
+                    icon={<IconPlus size={20} />}
+                    onClick={() => {
+                      // The gallery's photo flies into the bag (design 7.2 moment 6); without one, a coin from the button.
+                      if (bag.add(piece.code) === "added") flyToBag(document.querySelector(".piece-stage-photo[data-current] img") ?? addButton.current);
+                    }}
+                  >
+                    {copy.piece.add}
+                  </Button>
+                </Magnetic>
               )}
             </div>
             <HeartButton piece={piece} className="heart-btn-ringed" />

@@ -32,3 +32,14 @@ export function runwayCollections(c: Catalog = catalog): Collection[] {
   const featured = c.collections.filter((x) => x.featured);
   return (featured.length > 0 ? featured : c.collections).slice(0, 8);
 }
+
+/** The home picker's opening occasion (design 2.4): the bag's, else the first featured one, else the first. */
+export function openingOccasion(bagOccasion: string | null, c: Catalog = catalog): Occasion | undefined {
+  return c.occasions.find((o) => o.slug === bagOccasion) ?? c.occasions.find((o) => o.featured) ?? c.occasions[0];
+}
+
+/** The home picks for an occasion (design 2.4): its first `slots` pieces, available ones first, then by order. */
+export function homePicks(o: Occasion, slots: number): Piece[] {
+  const pieces = o.pieceCodes.flatMap((code) => pieceByCode(code) ?? []);
+  return [...pieces.filter((p) => p.available), ...pieces.filter((p) => !p.available)].slice(0, slots);
+}

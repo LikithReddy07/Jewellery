@@ -294,3 +294,35 @@ export function IconPin(props: IconProps) {
     </Glyph>
   );
 }
+
+// The hero's promises strip (design 1.10 Home §1), one glyph per position.
+
+/** Cleaned and sealed: a wax seal with two ribbon tails and a tick. */
+export function IconSeal(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="12" cy="9.5" r="6" />
+      <path d="M8.6 14.4 7.25 20.5 12 18.4l4.75 2.1-1.35-6.1M9.4 9.6l1.8 1.8 3.4-3.5" />
+    </Glyph>
+  );
+}
+
+/** Collect and return: a calendar page with the two days marked. */
+export function IconCalendar(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <rect x="4.25" y="5.75" width="15.5" height="14" rx="2.25" />
+      <path d="M4.25 10h15.5M8.5 3.75v3.5M15.5 3.75v3.5M8.5 14.25h.01M15.5 14.25h.01M10.25 14.25h3.5" />
+    </Glyph>
+  );
+}
+
+/** Deposit refunded: a coin with an arrow turning back. */
+export function IconRefund(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="12" cy="12" r="5" />
+      <path d="M19.4 9.5A8 8 0 1 0 20 13M20.25 5.75v4h-4" />
+    </Glyph>
+  );
+}

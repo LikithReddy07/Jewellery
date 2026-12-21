@@ -58,7 +58,7 @@ export function LookCard({ look, variant, className }: { look: Look; variant: Lo
   const pieces = look.pieces.flatMap((code) => pieceByCode(code) ?? []);
   const large = variant !== "stacked";
   return (
-    <div className={cx("look-card group", VARIANT[variant], className)} data-surface="light">
+    <div className={cx("look-card group", VARIANT[variant], className)} data-surface="light" data-cursor="view">
       <div className="look-card-cover">
         <Picture photo={look.cover} sizes={SIZES.lookCard} className="arch block aspect-[4/5] w-full" />
       </div>

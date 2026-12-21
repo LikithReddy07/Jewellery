@@ -29,6 +29,18 @@ export const springs = {
 /** Durations in seconds. */
 export const dur = { micro: 0.14, ui: 0.24, page: 0.32, reveal: 0.5, sweep: 1.2 } as const;
 
+let lampSweep = false;
+
+/** DEV only (?lamp=sweep, already validated by src/dev/preview.ts): the hero lamp sweeps on its own, as on touch. */
+export function setPreviewLampSweep(on: boolean): void {
+  lampSweep = on;
+}
+
+/** True when DEV ?lamp=sweep is set. Production never sets it. */
+export function previewLampSweep(): boolean {
+  return lampSweep;
+}
+
 /** True when the calm (reduced-motion) variants should play: the media query, or DEV ?motion=reduce. */
 export const CalmMotionContext = createContext(false);
 

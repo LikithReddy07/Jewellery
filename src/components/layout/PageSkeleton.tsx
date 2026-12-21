@@ -23,17 +23,24 @@ function CardGrid() {
 
 export function PageSkeleton({ kind }: { kind: SkeletonKind }) {
   if (kind === "home") {
+    // The lamp hero's own grid (.hero-*), so the eyebrow, the window and the headline sit where the
+    // page will put them: stacked and centred on phones, text beside the window on laptops.
     return (
-      <div aria-hidden="true" className="surface-noir min-h-[calc(100svh-var(--notice-h)-var(--header-h))]">
-        <div className="wrap grid gap-s9 py-s10 lg:grid-cols-12 lg:items-center lg:py-s12">
-          <div className="lg:col-span-6">
-            <Skeleton tone="dark" className="h-3 w-48 rounded-pill" />
-            <Skeleton tone="dark" className="mt-s7 h-16 w-4/5 rounded-card lg:h-24" />
-            <Skeleton tone="dark" className="mt-s3 h-16 w-full rounded-card lg:h-24" />
-            <Skeleton tone="dark" className="mt-s3 h-16 w-3/4 rounded-card lg:h-24" />
-            <Skeleton tone="dark" className="mt-s7 h-5 w-full max-w-sm rounded-pill" />
+      <div aria-hidden="true" className="hero surface-noir">
+        <div className="wrap hero-body">
+          <div className="hero-main">
+            <Skeleton tone="dark" className="hero-eyebrow h-3 w-48 rounded-pill" />
+            <div className="hero-shrine">
+              <Skeleton tone="dark" className="arch block aspect-[4/5] w-full" />
+            </div>
+            <div className="hero-title-box">
+              <div className="hero-title flex flex-col items-center gap-[0.12em] lg:items-start">
+                <Skeleton tone="dark" className="h-[0.8em] w-[2.4em] rounded-card" />
+                <Skeleton tone="dark" className="h-[0.8em] w-[4.1em] rounded-card" />
+                <Skeleton tone="dark" className="h-[0.8em] w-[3.9em] rounded-card" />
+              </div>
+            </div>
           </div>
-          <Skeleton tone="dark" className="arch mx-auto aspect-[4/5] w-[min(74vw,420px)] lg:col-span-5 lg:col-start-8" />
         </div>
       </div>
     );

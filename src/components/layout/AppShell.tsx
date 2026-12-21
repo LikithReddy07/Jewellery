@@ -1,6 +1,8 @@
-import { Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Location } from "react-router";
+import { useCalmMotion } from "../../lib/motion";
 import { pageForPath, prefetchWhenIdle, type PageKey } from "../../lib/prefetch";
+import { POINTER_FX, useMediaQuery } from "../../lib/useMediaQuery";
 import { BagDrawer } from "../bag/BagDrawer";
 import { FlyLayer } from "../bag/FlyLayer";
 import { Toasts } from "../ui/Toasts";
@@ -47,6 +49,21 @@ interface AppShellProps {
   dev?: ReactNode;
 }
 
+// The cursor ring is its own chunk (design 3.2), fetched only where it can show.
+const CursorRing = lazy(() => import("../cursor/CursorRing"));
+
+/** The ring needs a laptop width, a fine pointer (review finding 26) and full motion (7.2 moment 8). */
+function CursorRingGate() {
+  const pointerFx = useMediaQuery(POINTER_FX);
+  const calm = useCalmMotion();
+  if (!pointerFx || calm) return null;
+  return (
+    <Suspense fallback={null}>
+      <CursorRing />
+    </Suspense>
+  );
+}
+
 export function AppShell({ routes, dev }: AppShellProps) {
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
   const [toastSlot, setToastSlot] = useState<HTMLElement | null>(null);
@@ -90,6 +107,7 @@ export function AppShell({ routes, dev }: AppShellProps) {
       <BagDrawer />
       <Toasts />
       <FlyLayer />
+      <CursorRingGate />
       <LiveRegion />
       {dev}
     </ShellSlotsContext.Provider>

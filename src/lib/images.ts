@@ -22,6 +22,10 @@ export const SIZES = {
   lookCard: "(min-width: 1024px) 28vw, (min-width: 768px) 45vw, 90vw",
   /** The arch photo in an occasion's band on the Occasions index. */
   band: "(min-width: 1024px) 24vw, 64vw",
+  /** The home picker's occasion cards: 200px on laptops, 168px on tablets, 136px on phones. */
+  occasionCard: "(min-width: 1024px) 200px, (min-width: 768px) 168px, 136px",
+  /** The home runway's covers (design 10.1), with room for the parallax overscan. */
+  runway: "(min-width: 1024px) 34vw, (min-width: 768px) 44vw, 80vw",
   /** The laptop Collections menu and the menu sheet: 96px arch thumbnails, so the 240w variant. */
   menuThumb: "96px",
   /** Thumbnails in the bag. */

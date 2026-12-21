@@ -28,12 +28,26 @@ export const copy = {
     saved: "Saved",
     bag: "Bag",
   },
-  hero: { primary: "Find your function", secondary: "Browse collections" },
+  hero: {
+    primary: "Find your function",
+    secondary: "Browse collections",
+    /** The promises strip's accessible name (the four lines are content). */
+    promises: "With every rental",
+  },
   occasions: {
     title: "What's the function?",
     sub: "Pick one and we'll pull the pieces that suit it.",
     seeAll: ["See the piece for {occasion}", "See all {n} for {occasion}"],
     picksLive: ["1 pick for {occasion}", "{n} picks for {occasion}"],
+    /** The kicker over the picks heading; the occasion's name follows it in display type. */
+    picksFor: "Picks for",
+    /** The laptop carousel's buttons. */
+    prev: "Previous occasions",
+    next: "Next occasions",
+    /** The WhatsApp tile in a spare picks cell (review finding 9). */
+    askLabel: "On WhatsApp",
+    askTitle: "Ask us for {occasion}",
+    askBody: "We'll pull more pieces for you.",
   },
   meter: {
     title: "What would this cost in real gold?",
@@ -42,13 +56,30 @@ export const copy = {
     rent: ["Rented for 1 day", "Rented for {n} days"],
     bracket: "about 1/{ratio} of the gold",
     footnote: "22K at ₹{rate}/g, set by {brand} on {date}. Not a live rate.",
+    /** The slider's label and its grams readout. */
+    slider: "Weight of the look",
+    grams: "{n} g",
+    /** The slider's aria-valuetext (design 7.2 moment 3): the result, without a noisy live region. */
+    valueText: "{g} grams: ₹{gold} in 22K gold, ₹{rent} to rent",
+    lanes: { rent: "Rent", gold: "Gold" },
   },
   runway: {
     /** n counts every collection, the same n as runway.all, not only the featured ones shown (review finding 18). */
     title: ["One collection, one showcase", "{n} collections, one showcase"],
     all: ["See the collection", "All {n} collections"],
+    /** The phone and tablet snap row. */
+    region: "Collections",
+    position: "{i} / {n}",
+    prev: "Previous collection",
+    next: "Next collection",
   },
-  looks: { title: "Complete looks", sub: "Every piece chosen to sit together. Book the set in one go." },
+  looks: {
+    title: "Complete looks",
+    sub: "Every piece chosen to sit together. Book the set in one go.",
+    all: "All looks",
+    /** The kicker on a look tile in the home picks (review finding 9). */
+    tileLabel: "Complete look",
+  },
   look: {
     setPrice: "₹{setRent} for the set",
     oneByOne: "₹{total} if booked one by one",
@@ -74,6 +105,8 @@ export const copy = {
       { title: "Collect the day before", body: "Pick it up from us, or we bring it to your door." },
       { title: "Return the day after", body: "We check it, clean it and refund your deposit the same day." },
     ],
+    /** The home timeline's link to /how-it-works/. */
+    link: "Deposits, returns and the fine print",
   },
   reviews: {
     title: "Said after the function",
@@ -81,7 +114,13 @@ export const copy = {
     prev: "Previous review",
     next: "Next review",
     position: "Review {i} of {n}",
+    /** The phone and tablet snap row. */
+    region: "Reviews",
   },
+  /** The home FAQ teaser (design 1.10 Home §8). */
+  faqTeaser: { title: "Good to know", all: "All questions" },
+  /** The cursor ring's label over piece, collection and look cards (design 7.2 moment 8). */
+  cursor: { view: "View" },
   finalCta: {
     title: "Function coming up?",
     body: "Tell us the date and the saree colour. We'll suggest the rest.",

@@ -5,6 +5,7 @@ import "./styles/fonts.css";
 import "./styles/index.css";
 import App from "./App";
 import { setPreviewToday } from "./lib/clock";
+import { setPreviewLampSweep } from "./lib/motion";
 import type { PreviewParams } from "./state/preview-params";
 
 // DEV preview first (design 3.5). Vite turns import.meta.env.DEV into false in the build,
@@ -18,6 +19,8 @@ void boot.then((preview) => {
   if (!container) return;
   // DEV ?today= (already validated by the preview parser) moves the bag's idea of today (design 6.2).
   if (preview?.today) setPreviewToday(preview.today);
+  // DEV ?lamp=sweep: the hero lamp sweeps on a laptop as it does on touch (design 3.5).
+  if (preview?.lamp === "sweep") setPreviewLampSweep(true);
   createRoot(container).render(
     <StrictMode>
       <App preview={preview} />

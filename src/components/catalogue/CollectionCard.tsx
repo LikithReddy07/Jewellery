@@ -8,7 +8,7 @@ import { IconArrowRight } from "../ui/icons";
 import { PageLink } from "../ui/PageLink";
 import { Picture } from "../ui/Picture";
 
-// Collection cards (design 1.10).
+// Collection cards (design 1.10). The cursor ring says "View" over both (design 7.2 moment 8).
 // - "feature", the Collections index lookbook: the cover as an arch at the card's width with the
 //   collection's accent glowing behind it, an outline numeral over the arch's top left (centred on
 //   a disc over the arch on phones), then the name, the story, the stats and "See the collection".
@@ -27,7 +27,7 @@ interface CollectionCardProps {
 export function CollectionCard({ collection: c, variant = "feature", index = 1, wide = false, className }: CollectionCardProps) {
   if (variant === "compact") {
     return (
-      <PageLink to={`/${c.path}`} className={cx("group block", className)}>
+      <PageLink to={`/${c.path}`} className={cx("group block", className)} data-cursor="view">
         <Picture photo={c.cover} sizes={SIZES.compactCard} className="arch block aspect-[4/5] w-full" />
         <span className="t-card mt-s4 block text-balance text-ink">{c.name}</span>
         <span className="t-small mt-s1 block text-ink-2">{collectionStats(c)}</span>
@@ -35,7 +35,7 @@ export function CollectionCard({ collection: c, variant = "feature", index = 1, 
     );
   }
   return (
-    <PageLink to={`/${c.path}`} className={cx("lookbook-card group block", ACCENT_CLASS[c.accent], className)}>
+    <PageLink to={`/${c.path}`} className={cx("lookbook-card group block", ACCENT_CLASS[c.accent], className)} data-cursor="view">
       <span className="relative block">
         <span aria-hidden="true" className="lookbook-glow" />
         <Picture photo={c.cover} sizes={wide ? SIZES.lookbookWide : SIZES.lookbookNarrow} className="arch relative block aspect-[4/5] w-full" />

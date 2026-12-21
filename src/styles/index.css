@@ -3493,10 +3493,1935 @@
     margin: -30px 0 0 -30px;
     pointer-events: none;
   }
+
+  /* ---- Signature motion helpers (design 7.2 moments 7 and 8) ---- */
+
+  /* The card-to-page clone: fixed in #overlay-root, under the header (40) and over the pages. */
+  .handoff-clone {
+    position: fixed;
+    z-index: 35;
+    max-width: none;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  /* The piece gallery's first photo while the clone flies onto it, and its 80ms reveal. */
+  .handoff-target {
+    transition: opacity 80ms linear;
+  }
+  .handoff-target.is-arriving {
+    opacity: 0;
+  }
+  /* An already-loaded copy of the photo under it (Picture's underlay), above the box's ground. */
+  .picture .picture-underlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+  }
+
+  /* Magnetic CTAs: the lean is on the wrapper, the label's extra lean on an inner layer. */
+  .magnetic {
+    display: inline-flex;
+  }
+  .magnetic-block {
+    display: flex;
+    width: 100%;
+  }
+  .magnetic-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* The gold cursor ring (design 7.2 moment 8): fixed in #overlay-root, above everything but the
+     DEV pill, never catching the pointer. The ring scales; the disc and the label don't. */
+  .cursor-ring {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 90;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .cursor-ring-scale,
+  .cursor-ring-disc,
+  .cursor-ring-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .cursor-ring-scale {
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+  }
+  .cursor-ring-svg {
+    display: block;
+    overflow: visible;
+  }
+  .cursor-ring-svg circle {
+    fill: none;
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+  }
+  .cursor-ring-dark {
+    stroke: #f3de9a;
+  }
+  .cursor-ring-light {
+    stroke: #7a5a22;
+  }
+  .cursor-ring-disc {
+    width: 72px;
+    height: 72px;
+    margin: -36px 0 0 -36px;
+    border-radius: 999px;
+    background-color: rgb(13 10 8 / 0.7);
+  }
+  .cursor-ring-label {
+    width: 72px;
+    margin: -0.65em 0 0 -36px;
+    font: 650 12px/1.3 var(--font-sans);
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-indent: 0.16em;
+    text-transform: uppercase;
+    color: #f3de9a;
+  }
+
+  /* ---- Home (design 1.10 Home) ---- */
+
+  /* Section rhythm (design 1.7): 64/80px on phones, 96px on tablets, 128px on laptops. */
+  .home-section-pad {
+    padding-block: 64px 88px;
+  }
+  @media (min-width: 768px) {
+    .home-section-pad {
+      padding-block: 96px 112px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .home-section-pad {
+      padding-block: 128px 144px;
+    }
+  }
+
+  /* A chapter's title row (design 1.1 rule 6): the outline numeral above the title on phones and
+     beside it, larger, on laptops; an optional link at the row's end. */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    column-gap: 24px;
+    row-gap: 12px;
+  }
+  .section-numeral {
+    flex-basis: 100%;
+    font-size: 44px;
+    line-height: 1;
+  }
+  @media (min-width: 1024px) {
+    .section-head {
+      flex-wrap: nowrap;
+      column-gap: 36px;
+    }
+    .section-numeral {
+      flex-basis: auto;
+      align-self: flex-start;
+      margin-top: -0.06em;
+      font-size: clamp(72px, 6vw, 104px);
+      line-height: 0.9;
+    }
+  }
+
+  /* A round icon button with a hairline ring, on dark grounds. */
+  .icon-btn-ringed {
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.4);
+  }
+
+  /* -- 1. The lamp hero -- */
+
+  .hero {
+    /* Phones: the window is as wide as the screen allows while the CTA stays above the tab bar
+       (design 1.10; 256px of copy plus 24px for the frame's finial). */
+    --hero-window: max(180px, min(74vw, 340px, calc((100svh - var(--notice-h) - var(--header-h) - var(--tabbar-h) - 280px) * 0.8)));
+    --hero-size: clamp(64px, 6.667vw + 40px, 136px);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100svh - var(--notice-h) - var(--header-h));
+  }
+  /* The lamp falloff. Its grain is a layer of its own over the lamp (.hero-grain). */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #0d0a08;
+    background-image: radial-gradient(ellipse 90% 52% at 50% 36%, #24170e 0%, #0d0a08 70%);
+  }
+  /* The grain over the lamp's darkness, so it matches the shell's grain above the hero exactly
+     (tiles carried on from the page top), with an arch-shaped hole over the photo (--hole-*, the
+     window's box from LampHero) so the jewellery stays clear. */
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-image: var(--grain-light);
+    background-size: 240px 240px;
+    background-position: 0 calc(0px - var(--notice-h) - var(--header-h));
+    -webkit-mask-image: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 125V50A50 50 0 0 1 100 50V125Z'/%3E%3C/svg%3E");
+    -webkit-mask-size:
+      100% 100%,
+      var(--hole-w) var(--hole-h);
+    -webkit-mask-position:
+      0 0,
+      var(--hole-x) var(--hole-y);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 125V50A50 50 0 0 1 100 50V125Z'/%3E%3C/svg%3E");
+    mask-size:
+      100% 100%,
+      var(--hole-w) var(--hole-h);
+    mask-position:
+      0 0,
+      var(--hole-x) var(--hole-y);
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
+  }
+  .hero-body {
+    position: relative;
+  }
+  .hero-main {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-top: 16px;
+    text-align: center;
+  }
+  .hero-eyebrow,
+  .hero-title-box,
+  .hero-sub,
+  .hero-cta-primary,
+  .hero-cta-secondary,
+  .hero-promises {
+    position: relative;
+    z-index: 4;
+  }
+  .hero-eyebrow {
+    grid-row: 1;
+    max-width: 30ch;
+    margin-bottom: 12px;
+    text-wrap: balance;
+  }
+  .hero-shrine {
+    position: relative;
+    z-index: 1;
+    grid-row: 2;
+    width: var(--hero-window);
+    /* Room for the frame and its kalasam over the window (6.8% of its width). */
+    margin-top: calc(var(--hero-window) * 0.07);
+  }
+  .hero-window {
+    position: relative;
+  }
+  .hero-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+  .hero-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  /* Below 1024px the headline sits on the photo's base, so the base falls into noir. */
+  .hero-window::after {
+    content: "";
+    position: absolute;
+    inset: 46% -4% -2%;
+    pointer-events: none;
+    background-image: linear-gradient(180deg, rgb(13 10 8 / 0) 0%, rgb(13 10 8 / 0.55) 45%, rgb(13 10 8 / 0.92) 100%);
+  }
+  .hero-kolam-row {
+    display: none;
+  }
+  .hero-title-box {
+    grid-row: 3;
+    width: 100%;
+    /* The headline's own column caps it at 4.12em a line (review finding 1). */
+    container-type: inline-size;
+  }
+  .hero-title {
+    margin-top: -1.1em;
+    font-family: var(--font-display);
+    font-size: min(var(--hero-size), calc(100cqi / 4.12));
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+  .hero-lines {
+    display: block;
+  }
+  .hero-line {
+    position: relative;
+    display: block;
+    white-space: nowrap;
+  }
+  .hero-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  /* Inline-block letters keep their line box: the gradient's padding is taken back as margin (1.4). */
+  .hero-letter {
+    display: inline-block;
+    margin-block: -0.06em -0.14em;
+  }
+  .hero-sheen-copy {
+    background-image: none;
+  }
+  .hero-sheen-letter {
+    padding-block: 0.06em 0.14em;
+    background-image: linear-gradient(180deg, #fff8e1, #fbebc0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-ctas {
+    display: contents;
+  }
+  .hero-cta-primary {
+    grid-row: 4;
+    display: flex;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .hero-sub {
+    grid-row: 5;
+    max-width: 34ch;
+    margin-top: 20px;
+    text-wrap: balance;
+  }
+  .hero-cta-secondary {
+    grid-row: 6;
+    margin-top: 4px;
+  }
+  /* Below 1024px the secondary CTA is a 44px text link (design 1.10 Home §1). */
+  @media (max-width: 1023px) {
+    .btn.hero-cta-secondary {
+      min-height: 44px;
+      padding-inline: 12px;
+      box-shadow: none;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: #d9b866;
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+    }
+  }
+  .hero-cue {
+    display: none;
+  }
+  /* The promises: below 1024px a snap row of pills that runs to the screen's edges. */
+  .hero-promises {
+    display: flex;
+    gap: 8px;
+    margin: 28px calc(var(--margin) * -1) 0;
+    padding: 0 var(--margin) 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    scrollbar-width: none;
+  }
+  .hero-promises::-webkit-scrollbar {
+    display: none;
+  }
+  .hero-promise {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 18px 10px 14px;
+    border-radius: 999px;
+    background-color: rgb(26 19 15 / 0.72);
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.2);
+    color: #cdbfa9;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      --hero-window: max(280px, min(56vw, 440px, calc((100svh - var(--notice-h) - var(--header-h) - var(--tabbar-h) - 330px) * 0.8)));
+    }
+    .hero-cta-primary {
+      width: auto;
+    }
+  }
+  /* Landscape phones fall in the tablet range: a lower window floor and a headline capped by the
+     height that is left (review finding 29). The CTA may sit below the fold there. */
+  @media (min-width: 768px) and (max-width: 1023px) and (max-height: 500px) {
+    .hero {
+      --hero-window: max(160px, min(56vw, 440px, calc((100svh - var(--notice-h) - var(--header-h) - var(--tabbar-h) - 330px) * 0.8)));
+      --hero-size: clamp(40px, calc((100svh - var(--notice-h) - var(--header-h) - var(--tabbar-h) - 96px) / 2.76), 136px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      /* The height left for the main row: the first screen less its 38px top padding, the 56px
+         promises strip and the 38px above it (design 1.10 Home §1), and the 16px at the bottom
+         where the picker's ArchRow rises into the hero, so the arches never cut the strip's text. */
+      --hero-room: calc(100svh - var(--notice-h) - var(--header-h) - 148px);
+      --hero-size: clamp(56px, min(6.667vw + 40px, calc((var(--hero-room) - 280px) / 2.76)), 136px);
+    }
+    .hero-bg {
+      background-image: radial-gradient(ellipse 70% 60% at 64% 46%, #24170e 0%, #0d0a08 70%);
+    }
+    /* Two rows that fill the first screen: the main row, then the strip. min-height on the grid
+       itself, so its 1fr row grows to it (.wrap is content-box, so the padding is taken off). */
+    .hero-body {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      row-gap: 38px;
+      min-height: calc(100svh - var(--notice-h) - var(--header-h) - 54px);
+      padding-top: 38px;
+      padding-bottom: 16px;
+    }
+    .hero-main {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: 1fr auto auto auto auto 1fr;
+      column-gap: var(--gutter);
+      justify-items: start;
+      padding-top: 0;
+      text-align: left;
+    }
+    .hero-eyebrow {
+      grid-column: 1 / 7;
+      grid-row: 2;
+      max-width: none;
+      margin-bottom: 24px;
+    }
+    /* The window: min(room, 680px) tall at 4:5, never wider than columns 7–12 (review finding 1). */
+    .hero-shrine {
+      grid-column: 7 / 13;
+      grid-row: 1 / 7;
+      align-self: center;
+      justify-self: center;
+      width: min(100%, calc(min(var(--hero-room), 680px) * 0.8));
+      margin-top: 0;
+    }
+    .hero-window::after {
+      display: none;
+    }
+    .hero-kolam-row {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 12px);
+      display: block;
+      width: min(64%, 260px);
+      height: auto;
+      overflow: visible;
+      transform: translateX(-50%);
+    }
+    .hero-title-box {
+      grid-column: 1 / 7;
+      grid-row: 3;
+    }
+    .hero-title {
+      margin-top: 0;
+    }
+    .hero-sub {
+      grid-column: 1 / 7;
+      grid-row: 4;
+      margin-top: 28px;
+    }
+    .hero-ctas {
+      position: relative;
+      z-index: 4;
+      grid-column: 1 / 7;
+      grid-row: 5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .hero-cta-primary,
+    .hero-cta-secondary {
+      margin-top: 0;
+    }
+    /* A 24px line with a dot travelling down it, at the bottom centre of the main row. */
+    .hero-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      z-index: 4;
+      display: block;
+      width: 1px;
+      height: 24px;
+      background-image: linear-gradient(180deg, rgb(243 222 154 / 0), rgb(243 222 154 / 0.55));
+    }
+    .hero-cue-dot {
+      position: absolute;
+      left: -2px;
+      top: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: #f3de9a;
+      animation: cue-drop 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    /* The strip: four promises between hairlines, on the fold. */
+    .hero-promises {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      height: 56px;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      border-top: 1px solid rgb(243 222 154 / 0.14);
+    }
+    .hero-promise {
+      min-height: 0;
+      padding: 0 20px;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      white-space: normal;
+    }
+    .hero-promise:first-child {
+      padding-left: 0;
+    }
+    .hero-promise + .hero-promise {
+      border-left: 1px solid rgb(243 222 154 / 0.14);
+    }
+  }
+
+  /* The lamp (design 7.2 moment 1): 200px textures moved and scaled by transform only. */
+  .lamp-dark,
+  .lamp-bloom {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .lamp-dark {
+    background-image: radial-gradient(
+      circle closest-side,
+      rgb(13 10 8 / 0) 0,
+      rgb(13 10 8 / 0) var(--core),
+      rgb(13 10 8 / 0.5) var(--mid),
+      rgb(13 10 8 / 0.84) var(--edge),
+      rgb(13 10 8 / 0.84) 100%
+    );
+  }
+  /* Calm: a still lamp on the photo, less dark around it. */
+  .lamp-dark[data-calm] {
+    background-image: radial-gradient(
+      circle closest-side,
+      rgb(13 10 8 / 0) 0,
+      rgb(13 10 8 / 0) var(--core),
+      rgb(13 10 8 / 0.3) var(--mid),
+      rgb(13 10 8 / 0.55) var(--edge),
+      rgb(13 10 8 / 0.55) 100%
+    );
+  }
+  .lamp-bloom {
+    background-image: radial-gradient(circle closest-side, rgb(243 222 154 / 0.18), rgb(243 222 154 / 0));
+  }
+  .glints {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .glint {
+    position: absolute;
+    display: block;
+    transform: translate(-50%, -50%);
+  }
+  .glint::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    border-radius: 999px;
+    background-image: radial-gradient(closest-side, rgb(243 222 154 / 0.45), rgb(243 222 154 / 0));
+  }
+  .glint-twinkle {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: #f3de9a;
+    animation: glint-twinkle 2s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  }
+  .glint-twinkle svg {
+    display: block;
+    fill: currentColor;
+  }
+  .dust {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .dust-mote {
+    position: absolute;
+    top: 100%;
+    border-radius: 999px;
+    background-image: radial-gradient(#f3de9a, rgb(243 222 154 / 0) 70%);
+    opacity: 0;
+    animation-name: dust-rise;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  /* Ambient loops stop while the hero is offscreen (design 7.1). */
+  .hero[data-paused] .dust-mote,
+  .hero[data-paused] .glint-twinkle,
+  .hero[data-paused] .hero-cue-dot {
+    animation-play-state: paused;
+  }
+
+  /* -- 2. What's the function? -- */
+
+  .picker {
+    position: relative;
+    padding-block: 64px 104px;
+  }
+  @media (min-width: 768px) {
+    .picker {
+      padding-block: 96px 120px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .picker {
+      padding-block: 120px 144px;
+    }
+  }
+  /* "Find your function" lands the section under the sticky laptop header; below 1024px the
+     header hides on the way down (design 1.10 Home §1). */
+  #function {
+    scroll-margin-top: 0;
+  }
+  @media (min-width: 1024px) {
+    #function {
+      scroll-margin-top: var(--header-h);
+    }
+  }
+  .theme-layers {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .theme-layer {
+    position: absolute;
+    inset: 0;
+    background-color: var(--theme-from);
+    background-image: linear-gradient(180deg, var(--theme-from) 0%, var(--theme-to) 100%);
+  }
+  /* The theme's ArchRow edge rises into the hero, so it crossfades with the theme. */
+  .theme-layer-edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -16px;
+    background-color: var(--theme-from);
+    background-image: var(--grain-light);
+    background-size: 240px 240px;
+  }
+  .theme-layer-fill {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .theme-layer-kolam {
+    position: absolute;
+    right: -180px;
+    top: -120px;
+    max-width: none;
+    color: var(--accent);
+    opacity: 0.08;
+  }
+  @media (min-width: 1024px) {
+    .theme-layer-kolam {
+      right: -60px;
+      top: -40px;
+    }
+  }
+  .theme-grain {
+    z-index: 1;
+  }
+  .picker-body {
+    position: relative;
+    z-index: 2;
+  }
+  .picker-nav {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .picker-nav {
+      display: flex;
+      gap: 12px;
+      margin-left: auto;
+      padding-bottom: 6px;
+    }
+  }
+  /* The cards: a snap row that runs to the screen's edges, with room for the selected card's lift. */
+  .picker-rail {
+    margin-top: 36px;
+  }
+  .picker-track {
+    gap: 14px;
+    padding-block: 14px 8px;
+  }
+  @media (min-width: 1024px) {
+    .picker-rail {
+      margin-top: 48px;
+    }
+    .picker-track {
+      gap: 24px;
+    }
+  }
+  .occasion-card {
+    display: block;
+    width: 136px;
+    text-align: left;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+  }
+  @media (min-width: 768px) {
+    .occasion-card {
+      width: 168px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .occasion-card {
+      width: 200px;
+    }
+  }
+  .occasion-card-photo {
+    position: relative;
+    display: block;
+  }
+  .occasion-card-ring {
+    position: absolute;
+    inset: -5px;
+    box-shadow: 0 0 0 2px var(--accent);
+    pointer-events: none;
+  }
+  .occasion-card:focus-visible {
+    outline-offset: 8px;
+  }
+  /* The picks: always the full slot count, every cell the same height (review finding 9). */
+  .picks {
+    margin-top: 48px;
+  }
+  @media (min-width: 1024px) {
+    .picks {
+      margin-top: 64px;
+    }
+  }
+  .picks-title {
+    display: block;
+  }
+  .picks-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .picks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .picks-grid > li {
+    display: flex;
+    min-width: 0;
+  }
+  .picks-grid > li > * {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  @media (min-width: 768px) {
+    .picks-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .picks-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+  /* A pick sits on a noir-2 panel; its name keeps two lines and its local names one. */
+  .piece-card-pick,
+  .pick-panel {
+    padding: 10px 10px 16px;
+    border-radius: 12px;
+    background-color: rgb(26 19 15 / 0.9);
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.14);
+  }
+  @media (min-width: 1024px) {
+    .piece-card-pick,
+    .pick-panel {
+      padding: 14px 14px 20px;
+    }
+  }
+  .piece-card-pick > .piece-card-heart {
+    right: 2px;
+    top: 2px;
+  }
+  /* The name keeps to two lines and the local names to one, and the block under the photo is
+     always as tall as a code line, two name lines and a local-name line (the type tokens' sizes
+     and line heights), so the prices line up and every pick is the same height. */
+  .piece-card-name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .piece-card-local {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+  .piece-card-pick,
+  .pick-panel {
+    --pick-head: calc(clamp(12px, 0.093vw + 11.67px, 13px) * 1.3 + 8px + clamp(17px, 0.37vw + 15.67px, 21px) * 2.3);
+  }
+  .piece-card-pick .piece-card-link,
+  .pick-tile-link {
+    min-height: calc(var(--pick-head) + 4px + 14px * 1.45);
+  }
+  .pick-tile-link[data-compact] {
+    min-height: var(--pick-head);
+  }
+  .pick-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    color: #f7f1e6;
+  }
+  .pick-tile-link {
+    display: block;
+    margin-top: 16px;
+  }
+  .pick-tile-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 12px;
+  }
+  .pick-tile-link:focus-visible {
+    outline: none;
+  }
+  .pick-tile-link:focus-visible::after {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+  .pick-tile-badge {
+    position: absolute;
+    left: 9%;
+    top: 22%;
+  }
+  .pick-tile-price {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pick-tile-offer {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .ask-tile {
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .ask-tile:active {
+    transform: scale(0.98);
+  }
+  .ask-tile-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-radius: 50% 50% 2px 2px / 40% 40% 2px 2px;
+    background-image: radial-gradient(closest-side, rgb(var(--glow) / 0.16), rgb(var(--glow) / 0));
+    color: var(--accent);
+  }
+  .ask-tile-arch {
+    position: absolute;
+    left: 13%;
+    top: 7%;
+    width: 74%;
+    height: auto;
+  }
+  .ask-tile-kolam {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    width: 58%;
+    height: auto;
+    opacity: 0.3;
+    transform: translate(-50%, -50%);
+  }
+  .ask-tile-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-top: 14%;
+    border-radius: 999px;
+    background-color: var(--accent);
+    color: #0d0a08;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ask-tile:hover .ask-tile-icon {
+      transform: scale(1.08);
+    }
+  }
+  .ask-tile-body {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .ask-tile:focus-visible {
+    outline-offset: 4px;
+  }
+  .pick-quiet {
+    padding: 10px;
+  }
+  @media (min-width: 1024px) {
+    .pick-quiet {
+      padding: 14px;
+    }
+  }
+  .pick-quiet-art {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.1);
+    color: var(--accent);
+  }
+  .pick-quiet-kolam {
+    width: 84%;
+    height: auto;
+    opacity: 0.06;
+  }
+  /* Under the grid: the look pills and "See all", in room reserved for the most any occasion
+     needs at this size (--pills, --pill-row, --see-all from OccasionPicker), so it never moves. */
+  .picks-foot {
+    --pill-h: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: calc(var(--pills) * var(--pill-h) + max(0, var(--pills) - 1) * 10px + var(--see-all) * 52px);
+    margin-top: calc(min(1, var(--pills) + var(--see-all)) * 20px);
+  }
+  @media (min-width: 768px) {
+    .picks-foot {
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+      min-height: max(calc(var(--pill-row) * var(--pill-h)), calc(var(--see-all) * 44px));
+      margin-top: calc(min(1, var(--pill-row) + var(--see-all)) * 28px);
+    }
+  }
+  .look-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (min-width: 768px) {
+    .look-pills {
+      flex: 1 1 auto;
+      flex-direction: row;
+      gap: 12px;
+      min-width: 0;
+    }
+  }
+  /* A look pill on an explicit noir-2 ground (review finding 7), so all its text pairs are 1.3's. */
+  .look-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: var(--pill-h, 64px);
+    max-width: 480px;
+    padding: 0 20px 0 0;
+    border-radius: 999px;
+    background-color: rgb(26 19 15 / 0.9);
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.16);
+    color: #f7f1e6;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .look-pill:active {
+    transform: scale(0.98);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .look-pill:hover {
+      box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.4);
+    }
+  }
+  .look-pill-coins {
+    flex-shrink: 0;
+  }
+  .look-pill-coins .coin {
+    width: 44px;
+    height: 44px;
+  }
+  /* A phone-wide pill keeps one coin, so the look's name and its saving stay whole. */
+  @media (max-width: 767px) {
+    .look-pill-coins .coin:nth-child(n + 2) {
+      display: none;
+    }
+  }
+  .look-pill-text {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+  .look-pill-name {
+    overflow: hidden;
+    font: 600 15px/1.3 var(--font-sans);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .look-pill-offer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    overflow: hidden;
+    font: 500 13px/1.2 var(--font-sans);
+    white-space: nowrap;
+  }
+  .look-pill-offer .saving-pill {
+    height: 22px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .look-pill-arrow {
+    flex-shrink: 0;
+    color: var(--accent);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .look-pill:hover .look-pill-arrow {
+      transform: translateX(4px);
+    }
+  }
+  .picks-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #f7f1e6;
+    font: 600 15px/1.2 var(--font-sans);
+    text-decoration-line: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  .picks-all:hover {
+    text-decoration-thickness: 2px;
+  }
+  @media (min-width: 768px) {
+    .picks-all {
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+  }
+
+  /* -- 3. Gold vs rent -- */
+
+  .meter {
+    position: relative;
+    padding-block: 80px 96px;
+  }
+  @media (min-width: 768px) {
+    .meter {
+      padding-block: 96px 112px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .meter {
+      padding-block: 128px;
+    }
+  }
+  .meter-grid {
+    display: grid;
+    gap: 44px;
+  }
+  @media (min-width: 1024px) {
+    .meter-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .meter-intro {
+      grid-column: 1 / 6;
+      padding-top: 24px;
+    }
+    .meter-panel {
+      grid-column: 6 / 13;
+    }
+  }
+  /* The counters, stacked with the gold first, each right-aligned in a box sized for its widest
+     value (review finding 25); on phones the boxes sit at the left. */
+  .meter-counters {
+    display: grid;
+    justify-items: start;
+    gap: 26px;
+  }
+  @media (min-width: 1024px) {
+    .meter-counters {
+      justify-items: end;
+      gap: 30px;
+      text-align: right;
+    }
+  }
+  .meter-counter .t-label {
+    margin-bottom: 4px;
+  }
+  .meter-amount {
+    display: flex;
+    align-items: flex-start;
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .meter-amount {
+      font-size: min(clamp(48px, 5.926vw + 26.67px, 112px), 80px);
+    }
+  }
+  .meter-amount .rupee {
+    margin: 0.18em 0.08em 0 0;
+    font-size: 0.4em;
+    line-height: 1;
+    vertical-align: 0;
+  }
+  .meter-box {
+    display: inline-flex;
+    justify-content: flex-end;
+  }
+  .meter-amount-gold .digit-char,
+  .meter-amount-gold .digit-comma,
+  .meter-amount-gold .rupee {
+    background-image: var(--gold-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* The lanes: a still grain for the rent, a growing bar for the gold, and the bracket between. */
+  .meter-lanes {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    row-gap: 10px;
+    margin-top: 44px;
+  }
+  .meter-lane-label {
+    color: #a8977f;
+  }
+  .meter-lane {
+    position: relative;
+    display: block;
+    height: 6px;
+  }
+  .meter-lane::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background-color: rgb(243 222 154 / 0.18);
+  }
+  .meter-grain {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background-color: #f3de9a;
+  }
+  .meter-bar {
+    position: absolute;
+    inset: 0;
+    border-radius: 0 3px 3px 0;
+    background-image: var(--gold-metal);
+    transform-origin: left center;
+  }
+  .meter-bracket {
+    position: relative;
+    display: block;
+    height: 46px;
+  }
+  .meter-tick {
+    position: absolute;
+    left: 5px;
+    top: 4px;
+    width: 1px;
+    height: 7px;
+    background-color: rgb(243 222 154 / 0.6);
+  }
+  .meter-tick-end {
+    left: 0;
+  }
+  .meter-bracket-line {
+    position: absolute;
+    left: 6px;
+    top: 7px;
+    width: calc(100% - 6px);
+    height: 1px;
+    background-color: rgb(243 222 154 / 0.6);
+    transform-origin: left center;
+  }
+  .meter-bracket-caption {
+    position: absolute;
+    left: 6px;
+    top: 18px;
+    color: #cdbfa9;
+    line-height: 1.2;
+    white-space: pre;
+  }
+  /* The ratio's slots are 1.2em tall, like the caption's line, so they sit on it from the top. */
+  .meter-ratio {
+    vertical-align: top;
+    color: #f7f1e6;
+    font-weight: 700;
+  }
+  .meter-slider {
+    margin-top: 28px;
+  }
+  .meter-slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .meter-track {
+    position: relative;
+    height: 44px;
+    border-radius: 999px;
+  }
+  .meter-track:has(.meter-input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 6px;
+  }
+  .meter-track-line,
+  .meter-track-fill {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    pointer-events: none;
+  }
+  .meter-track-line {
+    top: calc(50% - 0.5px);
+    height: 1px;
+    background-image: var(--gold-metal);
+    opacity: 0.55;
+  }
+  .meter-track-fill {
+    top: calc(50% - 1.5px);
+    height: 3px;
+    border-radius: 3px;
+    background-color: #f3de9a;
+    transform-origin: left center;
+  }
+  .meter-input {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .meter-input:focus-visible {
+    outline: none;
+  }
+  .meter-input::-webkit-slider-runnable-track {
+    height: 44px;
+    background: transparent;
+  }
+  .meter-input::-moz-range-track {
+    height: 44px;
+    background: transparent;
+  }
+  .meter-input::-webkit-slider-thumb {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .meter-input::-moz-range-thumb {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+  }
+  .meter-coin {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background-image: radial-gradient(circle, #1a130f 0 64%, rgb(26 19 15 / 0) 65%);
+    box-shadow: 0 0 18px rgb(243 222 154 / 0.22);
+    pointer-events: none;
+  }
+  .meter-tier {
+    display: grid;
+    margin-top: 18px;
+  }
+  .meter-tier > * {
+    grid-area: 1 / 1;
+  }
+
+  /* -- 4. The collection runway -- */
+
+  .runway {
+    position: relative;
+  }
+  .runway-pinned {
+    /* The cover fits the frame under the header with the title row and its text (review finding 2). */
+    --cover-h: min(calc(100vh - var(--header-h) - 300px), 560px);
+  }
+  .runway-frame {
+    position: sticky;
+    top: var(--header-h);
+    display: flex;
+    height: calc(100vh - var(--header-h));
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding-block: 20px;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .runway-stage {
+    padding-inline: max(var(--margin), calc((100% - 1280px) / 2));
+  }
+  .runway-track {
+    position: relative;
+    display: flex;
+    width: max-content;
+    gap: 24px;
+    will-change: transform;
+  }
+  .runway-head {
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .runway-numeral {
+      align-self: center;
+      margin-top: 0;
+      font-size: 64px;
+    }
+  }
+  .runway-pinned .runway-card > .t-heading {
+    margin-top: 16px;
+  }
+  .runway-pinned .runway-story {
+    -webkit-line-clamp: 2;
+  }
+  .runway-progress {
+    position: relative;
+    display: none;
+    width: 180px;
+    height: 1px;
+    flex-shrink: 0;
+    background-color: rgb(243 222 154 / 0.18);
+  }
+  @media (min-width: 1024px) {
+    .runway-progress {
+      display: block;
+    }
+  }
+  .runway-progress-fill {
+    position: absolute;
+    inset: -0.5px 0;
+    background-image: var(--gold-metal);
+    transform-origin: left center;
+  }
+  .runway-card {
+    display: block;
+    flex-shrink: 0;
+  }
+  .runway-pinned .runway-card {
+    width: calc(var(--cover-h) * 0.8);
+  }
+  .runway-cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+  .runway-pinned .runway-cover {
+    height: var(--cover-h);
+  }
+  .runway-glow {
+    position: absolute;
+    inset: -8% -20% -2%;
+    pointer-events: none;
+    background-image: radial-gradient(closest-side, rgb(var(--glow) / 0.22), rgb(var(--glow) / 0));
+    opacity: 0.7;
+    transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .runway-card:hover .runway-glow {
+      opacity: 1;
+    }
+  }
+  .runway-photo {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    background-color: #241a14;
+  }
+  /* 48px wider than its arch, so the ±24px drift never shows an edge (review finding 2). */
+  .runway-parallax {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -24px;
+    right: -24px;
+    display: block;
+  }
+  .runway-story {
+    display: -webkit-box;
+    max-width: 40ch;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .runway-all-arch {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+  }
+  .runway-all-outline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .runway-all-numeral {
+    position: relative;
+    margin-top: 12%;
+    font-size: clamp(96px, 10vw, 168px);
+  }
+  /* Phones, tablets and calm mode: a native snap row. */
+  .runway-row {
+    padding-block: 80px 104px;
+  }
+  @media (min-width: 768px) {
+    .runway-row {
+      padding-block: 96px 120px;
+    }
+  }
+  /* Calm laptops (no pinned runway): the whole row fits one screen, as the pinned frame does, with
+     the cover from the same formula (review finding 2) and the title row on one line. */
+  @media (min-width: 1024px) {
+    .runway-row {
+      padding-block: 48px 72px;
+    }
+    .runway-row .runway-snap {
+      margin-top: 24px;
+    }
+    .runway-row .runway-card > .t-heading {
+      margin-top: 16px;
+    }
+    .runway-row .runway-story {
+      -webkit-line-clamp: 2;
+    }
+  }
+  .runway-snap {
+    margin-top: 36px;
+  }
+  .runway-snap:focus-visible {
+    outline-offset: -2px;
+  }
+  .runway-item {
+    width: 80vw;
+  }
+  @media (min-width: 768px) {
+    .runway-item {
+      width: 44vw;
+    }
+  }
+  @media (min-width: 1024px) {
+    .runway-item {
+      width: calc(min(calc(100vh - var(--header-h) - 300px), 560px) * 0.8);
+    }
+  }
+  .runway-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+  .runway-nav {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .runway-nav {
+      display: flex;
+      gap: 12px;
+    }
+  }
+
+
+  /* -- 6. How renting works (compact) -- */
+
+  .timeline {
+    position: relative;
+    margin-top: 48px;
+  }
+  @media (min-width: 1024px) {
+    .timeline {
+      margin-top: 72px;
+    }
+  }
+  .timeline-line {
+    position: absolute;
+    background-color: rgb(243 222 154 / 0.16);
+    pointer-events: none;
+  }
+  .timeline-line[data-axis="y"] {
+    width: 1px;
+    margin-left: -0.5px;
+  }
+  .timeline-line[data-axis="x"] {
+    height: 1px;
+    margin-top: -0.5px;
+  }
+  .timeline-line-fill {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(180deg, #7a5a22 0%, #c9a14a 35%, #f3de9a 50%, #b8893b 72%, #7a5a22 100%);
+    transform-origin: top center;
+  }
+  .timeline-line[data-axis="x"] .timeline-line-fill {
+    background-image: var(--gold-metal);
+    transform-origin: left center;
+  }
+  .timeline-steps {
+    position: relative;
+    display: grid;
+    gap: 36px;
+  }
+  .timeline-step {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    gap: 20px;
+  }
+  /* A disc of the section's colour behind each coin, so the line runs under it. */
+  .timeline-node {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background-color: #3a0b14;
+    box-shadow: 0 0 0 6px #3a0b14;
+  }
+  .timeline-text {
+    padding-top: 2px;
+  }
+  .timeline-body {
+    max-width: 30ch;
+  }
+  @media (min-width: 1024px) {
+    .timeline-steps {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .timeline-step {
+      grid-template-columns: none;
+      justify-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+    .timeline-body {
+      margin-inline: auto;
+    }
+  }
+
+  /* -- 7. Reviews -- */
+
+  .reviews {
+    position: relative;
+    padding-block: 80px 104px;
+  }
+  @media (min-width: 768px) {
+    .reviews {
+      padding-block: 96px 120px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .reviews {
+      padding-block: 128px 144px;
+    }
+  }
+  .reviews-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding-inline: 12px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(122 31 43 / 0.35);
+    color: #7a1f2b;
+  }
+  .reviews-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    column-gap: var(--gutter);
+  }
+  .reviews-side {
+    grid-column: 1 / 6;
+  }
+  .reviews-stack {
+    position: relative;
+    display: grid;
+    grid-column: 6 / 13;
+    justify-items: center;
+  }
+  .reviews-stack > * {
+    grid-area: 1 / 1;
+    width: min(100%, 520px);
+  }
+  .reviews-sizer {
+    visibility: hidden;
+  }
+  /* The still card edges behind the front card: plain sandal-2 arches, turned and dropped 10px. */
+  .reviews-edge {
+    border-radius: 260px 260px 16px 16px;
+    background-color: #e2cfb2;
+    box-shadow: 0 18px 40px -22px rgb(58 11 20 / 0.3);
+  }
+  .reviews-edge-a {
+    transform: translateY(10px) rotate(-2deg);
+  }
+  .reviews-edge-b {
+    transform: translateY(10px) rotate(1.5deg);
+  }
+  .reviews-front {
+    position: relative;
+  }
+  .coin-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    color: #7a5a22;
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .coin-btn:active {
+    transform: scale(0.94);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .coin-btn:hover {
+      color: #1a1410;
+    }
+  }
+  .reviews-row {
+    padding-block: 12px 4px;
+  }
+  .reviews-row:focus-visible {
+    outline-offset: -2px;
+  }
+  .reviews-item {
+    width: 86vw;
+  }
+  @media (min-width: 768px) {
+    .reviews-item {
+      width: calc((100vw - 2 * var(--margin) - 20px) / 2);
+    }
+  }
+  .reviews-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .reviews-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px #7a5a22;
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reviews-dot.is-current {
+    background-color: #7a5a22;
+    transform: scale(1.2);
+  }
+  /* The function card: an invitation with a true semicircle top at any height (radius 50cqi). */
+  .function-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    align-items: center;
+    padding: 22% 10% 72px;
+    text-align: center;
+    container-type: inline-size;
+  }
+  .function-card-ground {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50cqi 50cqi 16px 16px;
+    background-color: #eadbc4;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+    box-shadow:
+      0 1px 0 rgb(26 20 16 / 0.06),
+      0 18px 40px -18px rgb(58 11 20 / 0.28);
+  }
+  .function-card-door {
+    position: absolute;
+    inset: 10px;
+    z-index: -1;
+    border: 1px solid rgb(122 90 34 / 0.45);
+    border-bottom: 0;
+    border-radius: calc(50cqi - 10px) calc(50cqi - 10px) 0 0;
+  }
+  .function-card-border {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 24px;
+    opacity: 0.8;
+  }
+  .function-card-event {
+    color: #7a1f2b;
+  }
+  .function-card-mango {
+    margin-top: 14px;
+  }
+  .function-card-quote {
+    margin-top: 18px;
+    color: #1a1410;
+    font-family: var(--font-display);
+    font-size: clamp(30px, 2.222vw + 22px, 54px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .function-card-name {
+    margin-top: 18px;
+    color: #5a4c40;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 0.741vw + 19.33px, 30px);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  /* -- 8. The FAQ teaser -- */
+
+  /* It continues the reviews' ivory, so the divider, not more padding, marks the change. */
+  .home-faq {
+    padding-block: 8px 104px;
+  }
+  @media (min-width: 1024px) {
+    .home-faq {
+      padding-block: 16px 144px;
+    }
+  }
+  .home-faq-divider {
+    margin-bottom: 48px;
+  }
+  .home-faq-grid {
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 1024px) {
+    .home-faq-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+    .home-faq-grid > :first-child {
+      grid-column: 1 / 5;
+    }
+    .home-faq-grid > :last-child {
+      grid-column: 6 / 13;
+    }
+  }
+  /* An opening answer rises 6px and fades in; <details> itself toggles at once (design 7.3). */
+  details[open] > .faq-answer {
+    animation: faq-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* -- 9. The final call to action -- */
+
+  .final-cta {
+    position: relative;
+    overflow: hidden;
+    padding-block: 104px 96px;
+  }
+  @media (min-width: 1024px) {
+    .final-cta {
+      padding-block: 152px 128px;
+    }
+  }
+  .final-cta-wrap {
+    container-type: inline-size;
+  }
+  /* A doorway as wide as the copy needs; the dome's 40% top padding keeps the text inside it. */
+  .final-cta-door {
+    position: relative;
+    width: min(100cqi, 620px);
+    margin-inline: auto;
+    padding: min(38cqi, 236px) min(8cqi, 56px) 64px;
+    text-align: center;
+  }
+  .final-cta-arch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .final-cta-body {
+    position: relative;
+  }
+  .final-cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .final-cta-primary {
+    display: flex;
+  }
+  @media (min-width: 640px) {
+    .final-cta-actions {
+      flex-direction: row;
+      justify-content: center;
+      gap: 16px;
+    }
+    .final-cta-primary {
+      display: inline-flex;
+    }
+  }
 }
 
 /* CSS loops and their calm variants (design 7.1, 7.3). DEV ?motion=reduce sets data-motion too, so
    these follow the same switch as the components. */
+/* The hero's ambient loops (design 7.2 moment 1): transform and opacity only. */
+@keyframes dust-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--dx), calc(var(--rise) * -1), 0);
+    opacity: 0;
+  }
+}
+@keyframes glint-twinkle {
+  from {
+    transform: scale(0.6) rotate(0deg);
+  }
+  to {
+    transform: scale(1) rotate(45deg);
+  }
+}
+@keyframes cue-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(19px);
+    opacity: 0;
+  }
+}
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+:root[data-motion="calm"] .hero-cue-dot,
+:root[data-motion="calm"] details[open] > .faq-answer {
+  animation: none;
+}
 @keyframes sheen-window {
   from {
     transform: translateX(-100%);

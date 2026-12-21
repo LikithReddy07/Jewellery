@@ -4,7 +4,10 @@ import { site } from "../../config/catalog";
 import { BADGE_LABELS } from "../../config/vocab";
 import { copy, fill, plural } from "../../lib/copy";
 import { cx } from "../../lib/cx";
+import { handoff } from "../../lib/handoff";
 import { SIZES } from "../../lib/images";
+import { useCalmMotion } from "../../lib/motion";
+import { plainClick } from "../../lib/plain-click";
 import { useBag } from "../../state/bag-context";
 import type { SaveResult } from "../../state/saved-store";
 import { useUi } from "../../state/ui-context";
@@ -21,23 +24,30 @@ import { Price } from "../ui/Price";
 // for the rental period. The name is the card's one link, stretched over the whole card, so the
 // photo opens the piece too while the two buttons stay separate tab stops above it.
 // A booked-out card shows the ruby "Booked out" badge, and its add button is disabled.
+// A plain click on the link flies the card's photo into the piece page's main photo (design 7.2
+// moment 7, src/lib/handoff.ts), and the cursor ring says "View" over the card (moment 8).
+// The "pick" variant (the home picks, review finding 9) sits on a noir-2 panel and reserves two
+// lines for the name and one for the local names, so every pick has the same height.
 
 interface PieceCardProps {
   piece: Piece;
   /** "light" on ivory, "dark" on noir (the same layout in ivory and cream-2). */
   tone?: "light" | "dark";
+  variant?: "grid" | "pick";
   /** Adding from an occasion or look page fills the bag's occasion while it is empty (design 6.9). */
   occasion?: string;
   onToggleSaved?: (result: SaveResult) => void;
   className?: string;
 }
 
-export function PieceCard({ piece, tone = "light", occasion, onToggleSaved, className }: PieceCardProps) {
+export function PieceCard({ piece, tone = "light", variant = "grid", occasion, onToggleSaved, className }: PieceCardProps) {
   const bag = useBag();
   const { flyToBag, openBag } = useUi();
+  const calm = useCalmMotion();
   const photo = useRef<HTMLDivElement>(null);
   const inBag = bag.has(piece.code);
   const dark = tone === "dark";
+  const pick = variant === "pick";
 
   // Add flies the card's photo into the bag (design 7.2 moment 6); once added, the button opens the drawer.
   const onAdd = () => {
@@ -46,7 +56,11 @@ export function PieceCard({ piece, tone = "light", occasion, onToggleSaved, clas
   };
 
   return (
-    <div className={cx("piece-card group", dark ? "piece-card-dark" : "piece-card-light", className)} data-surface={dark ? "dark" : "light"}>
+    <div
+      className={cx("piece-card group", dark ? "piece-card-dark" : "piece-card-light", pick && "piece-card-pick", className)}
+      data-surface={dark ? "dark" : "light"}
+      data-cursor="view"
+    >
       {/* First in the DOM, so Tab runs top to bottom: the heart, the add button, then the link. */}
       <HeartButton piece={piece} tone={tone} className="piece-card-heart" onToggle={onToggleSaved} />
       <div ref={photo} className="relative">
@@ -71,11 +85,18 @@ export function PieceCard({ piece, tone = "light", occasion, onToggleSaved, clas
         </button>
       </div>
 
-      <PageLink to={`/${piece.path}`} className="piece-card-link">
+      <PageLink
+        to={`/${piece.path}`}
+        className="piece-card-link"
+        onClick={(e) => {
+          if (!calm && plainClick(e)) handoff.start(piece.code, `/${piece.path}`, photo.current?.querySelector(".picture") ?? null);
+        }}
+      >
         <span className={cx("t-label block", dark ? "text-cream-2" : "text-ink-2")}>{piece.code}</span>
-        <span className={cx("t-card mt-s2 block text-balance", dark ? "text-ivory" : "text-ink")}>{piece.name}</span>
-        {piece.localNames.length > 0 && (
-          <span className={cx("t-small mt-s1 block", dark ? "text-cream-2" : "text-ink-2")}>{piece.localNames.join(" · ")}</span>
+        {/* A pick clamps its lines (.piece-card-name/-local set their own display), so no `block` there. */}
+        <span className={cx("t-card mt-s2 text-balance", pick ? "piece-card-name" : "block", dark ? "text-ivory" : "text-ink")}>{piece.name}</span>
+        {(pick || piece.localNames.length > 0) && (
+          <span className={cx("t-small mt-s1", pick ? "piece-card-local" : "block", dark ? "text-cream-2" : "text-ink-2")}>{piece.localNames.join(" · ")}</span>
         )}
       </PageLink>
       <p className="mt-s3 flex items-baseline gap-s2">

@@ -3,6 +3,7 @@ import { copy, fill } from "../../lib/copy";
 import { cx } from "../../lib/cx";
 import { groupINR } from "../../lib/money";
 import { useBag } from "../../state/bag-context";
+import { Magnetic, MagneticLabel } from "../cursor/Magnetic";
 import { buttonClass } from "../ui/button-styles";
 import { IconCopy, IconShare, IconWhatsApp } from "../ui/icons";
 
@@ -61,12 +62,17 @@ export function BagActions({ variant, formId, onCopy, onShare, className }: BagA
       <p className="bag-actions-totals">
         {fill(copy.bag.totals, { rent: groupINR(estimate.rentTotal), deposit: groupINR(estimate.deposit) })}
       </p>
-      <button type="submit" form={formId} className={buttonClass({ surface: "light", block: true })}>
-        <span className="btn-label">
-          <IconWhatsApp size={20} className="text-gold-3" />
-          {copy.bag.send}
-        </span>
-      </button>
+      {/* Magnetic on laptops with a mouse (design 7.2 moment 8); the phone bar above isn't. */}
+      <Magnetic className="magnetic-block">
+        <button type="submit" form={formId} className={buttonClass({ surface: "light", block: true })}>
+          <span className="btn-label">
+            <MagneticLabel>
+              <IconWhatsApp size={20} className="text-gold-3" />
+              {copy.bag.send}
+            </MagneticLabel>
+          </span>
+        </button>
+      </Magnetic>
       <div className="bag-pill-row">{pills(false)}</div>
     </div>
   );

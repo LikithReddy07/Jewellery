@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type Ref } from "react";
 import type { Photo } from "../../config/content.types";
 import { cx } from "../../lib/cx";
 import { useCalmMotion } from "../../lib/motion";
@@ -22,11 +22,18 @@ interface PictureProps {
   className?: string;
   /** "" for a photo that only repeats what nearby text says. */
   alt?: string;
+  /** The box (the element that carries className), for callers that measure it. */
+  boxRef?: Ref<HTMLSpanElement>;
+  /**
+   * An already-loaded copy of the photo painted under it (the card-to-page handoff, design 7.2
+   * moment 7), so the box has pixels before its own size of the photo arrives.
+   */
+  underlay?: string | null;
 }
 
 type State = "loading" | "loaded" | "error";
 
-export function Picture({ photo, sizes, priority = false, tone = "light", className, alt }: PictureProps) {
+export function Picture({ photo, sizes, priority = false, tone = "light", className, alt, boxRef, underlay = null }: PictureProps) {
   const calm = useCalmMotion();
   const img = useRef<HTMLImageElement>(null);
   const [state, setState] = useState<State>(priority ? "loaded" : "loading");
@@ -41,7 +48,8 @@ export function Picture({ photo, sizes, priority = false, tone = "light", classN
   const fetchPriority = priority ? { fetchpriority: "high" } : {};
 
   return (
-    <span className={cx("picture", tone === "dark" ? "picture-dark" : "picture-light", className)} data-state={state} data-calm={calm || undefined}>
+    <span ref={boxRef} className={cx("picture", tone === "dark" ? "picture-dark" : "picture-light", className)} data-state={state} data-calm={calm || undefined}>
+      {underlay && <img src={underlay} alt="" aria-hidden="true" decoding="sync" draggable={false} className="picture-underlay" />}
       {state === "error" && (
         <span className="picture-fallback" aria-hidden="true">
           <Kolam size={72} tone={tone === "dark" ? "gold" : "ink"} className="opacity-25" />

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { Piece } from "../../config/content.types";
 import { copy, fill } from "../../lib/copy";
+import { cx } from "../../lib/cx";
+import { useHandoffArrival } from "../../lib/handoff";
 import { SIZES } from "../../lib/images";
 import { LAPTOP, useMediaQuery } from "../../lib/useMediaQuery";
 import { Arch } from "../motifs/Arch";
@@ -20,6 +22,8 @@ import { Loupe } from "./Loupe";
 //   slides min(62svh, 640px) tall, centred. Tapping a photo opens the zoom gallery.
 // The first photo is the route's LCP image: it renders eagerly with SIZES.pieceMain, the sizes the
 // route file preloads it with, in both layouts.
+// Arriving from a piece card (design 7.2 moment 7), the first photo mounts hidden over the card's
+// photo as an underlay, measures itself and lands the flying clone, then shows.
 
 interface GalleryProps {
   piece: Piece;
@@ -31,12 +35,24 @@ interface GalleryProps {
   onIntent?(): void;
 }
 
-export function Gallery({ piece, label, onZoom, onIntent }: GalleryProps) {
-  const laptop = useMediaQuery(LAPTOP);
-  return laptop ? <Stage piece={piece} label={label} onZoom={onZoom} onIntent={onIntent} /> : <Rail piece={piece} onZoom={onZoom} onIntent={onIntent} />;
+type Arrival = ReturnType<typeof useHandoffArrival>;
+
+/** The first photo's props for the handoff. */
+function arrivalProps(arrival: Arrival) {
+  return { boxRef: arrival.boxRef, underlay: arrival.underlay };
 }
 
-function Stage({ piece, label, onZoom, onIntent }: GalleryProps) {
+export function Gallery({ piece, label, onZoom, onIntent }: GalleryProps) {
+  const laptop = useMediaQuery(LAPTOP);
+  const arrival = useHandoffArrival(piece.code);
+  return laptop ? (
+    <Stage piece={piece} label={label} onZoom={onZoom} onIntent={onIntent} arrival={arrival} />
+  ) : (
+    <Rail piece={piece} onZoom={onZoom} onIntent={onIntent} arrival={arrival} />
+  );
+}
+
+function Stage({ piece, label, onZoom, onIntent, arrival }: GalleryProps & { arrival: Arrival }) {
   const [index, setIndex] = useState(0);
   const photos = piece.photos;
   const n = photos.length;
@@ -58,7 +74,13 @@ function Stage({ piece, label, onZoom, onIntent }: GalleryProps) {
             <Loupe photo={current} onOpen={() => onZoom(index)} className="piece-stage-photos">
               {photos.map((p, i) => (
                 <span key={p.src} className="piece-stage-photo" data-current={i === index || undefined} aria-hidden={i === index ? undefined : true}>
-                  <Picture photo={p} sizes={SIZES.pieceMain} priority={i === 0} className="arch block aspect-[4/5] w-full" />
+                  <Picture
+                    photo={p}
+                    sizes={SIZES.pieceMain}
+                    priority={i === 0}
+                    className={cx("arch block aspect-[4/5] w-full", i === 0 && "handoff-target", i === 0 && arrival.hidden && "is-arriving")}
+                    {...(i === 0 ? arrivalProps(arrival) : {})}
+                  />
                 </span>
               ))}
             </Loupe>
@@ -92,7 +114,7 @@ function Stage({ piece, label, onZoom, onIntent }: GalleryProps) {
   );
 }
 
-function Rail({ piece, onZoom, onIntent }: GalleryProps) {
+function Rail({ piece, onZoom, onIntent, arrival }: GalleryProps & { arrival: Arrival }) {
   const photos = piece.photos;
   const n = photos.length;
   const rail = useRef<HTMLDivElement>(null);
@@ -133,7 +155,13 @@ function Rail({ piece, onZoom, onIntent }: GalleryProps) {
               aria-label={`${p.alt}. ${fill(copy.gallery.zoomPhoto, { i: i + 1, n })}`}
               onClick={() => onZoom(i)}
             >
-              <Picture photo={p} sizes={SIZES.pieceMain} priority={i === 0} className="arch block aspect-[4/5] w-full" />
+              <Picture
+                photo={p}
+                sizes={SIZES.pieceMain}
+                priority={i === 0}
+                className={cx("arch block aspect-[4/5] w-full", i === 0 && "handoff-target", i === 0 && arrival.hidden && "is-arriving")}
+                {...(i === 0 ? arrivalProps(arrival) : {})}
+              />
               <span aria-hidden="true" className="piece-rail-hint">
                 <IconZoomIn size={18} />
               </span>

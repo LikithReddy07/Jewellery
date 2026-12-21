@@ -69,6 +69,12 @@ export function formatLong(date: IsoDate): string {
   return `${WEEKDAYS[t.getUTCDay()]} ${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
 }
 
+/** formatDay("2026-12-20") → "20 Dec 2026", for dates that aren't a booking day (the gold rate's date). */
+export function formatDay(date: IsoDate): string {
+  const t = new Date(toDay(date));
+  return `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
+}
+
 /**
  * formatShort("2027-02-12") → "Fri 12 Feb", for the collect and return dates next to the function
  * date. The year is added when it differs from the function date's: "Thu 31 Dec 2026".

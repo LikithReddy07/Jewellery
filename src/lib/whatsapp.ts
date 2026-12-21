@@ -47,6 +47,14 @@ export function askText(
   return lines.join("\n");
 }
 
+/**
+ * The home picker's "Ask us for {occasion}" tile (review finding 9). The occasion's bookingPhrase
+ * finishes the sentence, as it does in the booking message: "… for my mehendi and haldi."
+ */
+export function occasionEnquiryText(brand: string, bookingPhrase: string): string {
+  return `Hi ${brand}! I'd like some help choosing jewellery for ${bookingPhrase}.`;
+}
+
 /** The Visit page's "Book a trial visit". */
 export function trialVisitText(brand: string): string {
   return `Hi ${brand}! I'd like to visit the studio to try some pieces.`;
