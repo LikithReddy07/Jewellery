@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { useNavigate } from "react-router";
 import { site } from "../../config/catalog";
 import type { Piece } from "../../config/content.types";
 import { copy, fill, plural } from "../../lib/copy";
@@ -24,22 +23,22 @@ import { useAskLink } from "./use-ask-link";
 //   "Book on WhatsApp" as its accessible name, so the bar fits 360px (review finding 3; the review
 //   said 430px, but there the full pill left the price 75px and cut it, measured).
 // - A booked-out piece gets "Ask about this piece" instead, compact ("Ask") below 480px too.
-// Until the drawer arrives (build increment 8) the bag opens as its page, and the flight to the bag
-// is the toast (UiProvider.flyToBag).
+// - + flies a 40px kasu coin from the bar into the tab bar's Bag (7.2 moment 6); once the piece is
+//   in the bag it opens the drawer at the items. "Book on WhatsApp" adds the piece without a
+//   flight, since the drawer opens over everything at once, scrolled to "01 Your function" with
+//   focus on the first empty field (6.9).
 
 export function StickyBookBar({ piece }: { piece: Piece }) {
   const bag = useBag();
-  const { flyToBag } = useUi();
-  const navigate = useNavigate();
+  const { flyToBag, openBag } = useUi();
   const calm = useCalmMotion();
   const ask = useAskLink(piece);
   const addButton = useRef<HTMLButtonElement>(null);
   const inBag = bag.has(piece.code);
   const days = plural(site.booking.rentalDays, ...copy.piece.days);
-  const openBag = () => navigate("/bag/");
 
   const add = () => {
-    if (bag.add(piece.code) === "added") flyToBag(addButton.current, piece.code);
+    if (bag.add(piece.code) === "added") flyToBag(addButton.current);
   };
 
   return (
@@ -68,7 +67,7 @@ export function StickyBookBar({ piece }: { piece: Piece }) {
                 className="book-bar-add"
                 data-in-bag={inBag || undefined}
                 aria-label={inBag ? copy.piece.inBag : copy.piece.add}
-                onClick={inBag ? openBag : add}
+                onClick={inBag ? () => openBag() : add}
               >
                 {inBag ? <IconCheck size={22} /> : <IconPlus size={22} />}
               </button>
@@ -77,8 +76,8 @@ export function StickyBookBar({ piece }: { piece: Piece }) {
                 className={buttonClass({ className: "book-bar-cta book-bar-book" })}
                 aria-label={copy.piece.book}
                 onClick={() => {
-                  if (!bag.has(piece.code)) add();
-                  openBag();
+                  if (!bag.has(piece.code)) bag.add(piece.code);
+                  openBag("form");
                 }}
               >
                 <span className="btn-label">

@@ -252,6 +252,40 @@ export function IconZoomOut(props: IconProps) {
   );
 }
 
+// The bag's actions.
+
+/** Copy message: two sheets, one over the other. */
+export function IconCopy(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <rect x="8.25" y="8.25" width="11.5" height="11.5" rx="2.25" />
+      <path d="M15.75 8.25V6.5A2.25 2.25 0 0 0 13.5 4.25h-7A2.25 2.25 0 0 0 4.25 6.5v7a2.25 2.25 0 0 0 2.25 2.25h1.75" />
+    </Glyph>
+  );
+}
+
+/** Share with family: three linked dots, the family group. */
+export function IconShare(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="17.25" cy="5.75" r="2.5" />
+      <circle cx="6.75" cy="12" r="2.5" />
+      <circle cx="17.25" cy="18.25" r="2.5" />
+      <path d="m9 10.7 6-3.65M9 13.3l6 3.65" />
+    </Glyph>
+  );
+}
+
+/** Copy link: two chain links. */
+export function IconLink(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M10.6 13.4a3.75 3.75 0 0 0 5.3 0l2.8-2.8a3.75 3.75 0 0 0-5.3-5.3l-1.2 1.2" />
+      <path d="M13.4 10.6a3.75 3.75 0 0 0-5.3 0l-2.8 2.8a3.75 3.75 0 0 0 5.3 5.3l1.2-1.2" />
+    </Glyph>
+  );
+}
+
 export function IconPin(props: IconProps) {
   return (
     <Glyph {...props}>

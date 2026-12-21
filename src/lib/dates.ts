@@ -1,9 +1,8 @@
 import type { IsoDate } from "../config/content.types.ts";
 
 // Calendar dates (design 6.2). Dates are "YYYY-MM-DD" strings, and arithmetic runs on UTC day
-// numbers of 86,400,000 ms, so no time zone can shift a date. Pure. This holds what the bag store
-// and the piece page's "Ask about this piece" message need; formatShort and addMonths arrive with
-// the booking form.
+// numbers of 86,400,000 ms, so no time zone can shift a date. Pure: the bag store, the booking
+// rules, the estimate and the WhatsApp messages all use it.
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 86400000;
@@ -51,10 +50,33 @@ export function laterOf(a: IsoDate, b: IsoDate): IsoDate {
   return a >= b ? a : b;
 }
 
+/**
+ * addMonths("2026-12-21", 12) → "2027-12-21". The day is clamped to the target month's length,
+ * so addMonths("2027-01-31", 1) is "2027-02-28".
+ */
+export function addMonths(date: IsoDate, n: number): IsoDate {
+  const [y, m, d] = date.split("-").map(Number);
+  const months = y * 12 + (m - 1) + n;
+  const year = Math.floor(months / 12);
+  const month = months - year * 12; // 0-based
+  const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  return `${year}-${pad(month + 1)}-${pad(Math.min(d, last))}`;
+}
+
 /** formatLong("2027-02-13") → "Sat 13 Feb 2027". */
 export function formatLong(date: IsoDate): string {
   const t = new Date(toDay(date));
   return `${WEEKDAYS[t.getUTCDay()]} ${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
+}
+
+/**
+ * formatShort("2027-02-12") → "Fri 12 Feb", for the collect and return dates next to the function
+ * date. The year is added when it differs from the function date's: "Thu 31 Dec 2026".
+ */
+export function formatShort(date: IsoDate, functionDate: IsoDate | null = null): string {
+  const t = new Date(toDay(date));
+  const short = `${WEEKDAYS[t.getUTCDay()]} ${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]}`;
+  return functionDate !== null && functionDate.slice(0, 4) !== date.slice(0, 4) ? `${short} ${t.getUTCFullYear()}` : short;
 }
 
 /** The collect and return dates a function date suggests: the day before (never before today) and the day after. */

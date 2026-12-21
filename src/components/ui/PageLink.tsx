@@ -1,5 +1,6 @@
-import { forwardRef, useContext, type MouseEvent } from "react";
+import { forwardRef, useContext } from "react";
 import { Link, useLocation, useNavigate, type LinkProps } from "react-router";
+import { plainClick } from "../../lib/plain-click";
 import { prefetchPath } from "../../lib/prefetch";
 import { OverlayContext, useUi } from "../../state/ui-context";
 
@@ -11,8 +12,6 @@ export interface PageLinkProps extends Omit<LinkProps, "to" | "target"> {
   /** A path inside the app with a trailing slash, for example "/collections/temple-kemp/". */
   to: string;
 }
-
-const plainClick = (e: MouseEvent) => e.button === 0 && !e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey;
 
 export const PageLink = forwardRef<HTMLAnchorElement, PageLinkProps>(function PageLink(
   { to, onClick, onPointerEnter, onFocus, onTouchStart, ...rest },

@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import { useNavigate } from "react-router";
 import type { Piece } from "../../config/content.types";
 import { site } from "../../config/catalog";
 import { BADGE_LABELS } from "../../config/vocab";
@@ -35,16 +34,15 @@ interface PieceCardProps {
 
 export function PieceCard({ piece, tone = "light", occasion, onToggleSaved, className }: PieceCardProps) {
   const bag = useBag();
-  const { flyToBag } = useUi();
-  const navigate = useNavigate();
+  const { flyToBag, openBag } = useUi();
   const photo = useRef<HTMLDivElement>(null);
   const inBag = bag.has(piece.code);
   const dark = tone === "dark";
 
+  // Add flies the card's photo into the bag (design 7.2 moment 6); once added, the button opens the drawer.
   const onAdd = () => {
-    // Until the drawer arrives (build increment 8), the bag opens as its page.
-    if (inBag) navigate("/bag/");
-    else if (bag.add(piece.code, { occasion }) === "added") flyToBag(photo.current, piece.code);
+    if (inBag) openBag();
+    else if (bag.add(piece.code, { occasion }) === "added") flyToBag(photo.current);
   };
 
   return (

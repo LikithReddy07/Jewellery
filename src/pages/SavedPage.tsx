@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from "react";
-import { useNavigate } from "react-router";
 import { pieceByCode } from "../config/catalog";
 import { gridColumns } from "../components/catalogue/grid-layout";
 import { PieceGrid } from "../components/catalogue/PieceGrid";
@@ -20,9 +19,9 @@ import { useUi } from "../state/ui-context";
 export default function SavedPage() {
   const saved = useSaved();
   const bag = useBag();
-  const { toast } = useUi();
-  const navigate = useNavigate();
+  const { flyToBag, openBag } = useUi();
   const grid = useRef<HTMLDivElement>(null);
+  const addAll = useRef<HTMLButtonElement>(null);
   const pieces = saved.codes.flatMap((code) => pieceByCode(code) ?? []);
   const free = pieces.filter((p) => p.available).map((p) => p.code);
   const missing = free.filter((code) => !bag.has(code));
@@ -46,17 +45,18 @@ export default function SavedPage() {
         {free.length > 0 &&
           (missing.length > 0 ? (
             <Button
+              ref={addAll}
               icon={<IconPlus size={20} />}
               onClick={() => {
+                // Up to 6 coins fly from the button, with one announcement (design 7.2 moment 6).
                 const added = bag.addMany(free);
-                if (added > 0) toast(plural(added, ...copy.toasts.addedMany));
+                if (added > 0) flyToBag(addAll.current, { count: added, toast: plural(added, ...copy.toasts.addedMany) });
               }}
             >
               {copy.saved.addAll}
             </Button>
           ) : (
-            // Until the drawer arrives (build increment 8), the bag opens as its page.
-            <Button icon={<IconCheck size={20} />} onClick={() => navigate("/bag/")}>
+            <Button icon={<IconCheck size={20} />} onClick={() => openBag()}>
               {copy.piece.inBag}
             </Button>
           ))}

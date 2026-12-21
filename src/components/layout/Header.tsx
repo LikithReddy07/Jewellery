@@ -6,12 +6,15 @@ import { cx } from "../../lib/cx";
 import { useCalmMotion } from "../../lib/motion";
 import { LAPTOP, matchesNow } from "../../lib/useMediaQuery";
 import { enquiryText, waUrl } from "../../lib/whatsapp";
+import { useHeldCount } from "../../lib/fly";
 import { useBag } from "../../state/bag-context";
 import { useSaved } from "../../state/saved-context";
-import { useUi } from "../../state/ui-context";
+import { BAG_OVERLAY, useUi } from "../../state/ui-context";
+import { BAG_DRAWER_ID } from "../bag/BagDrawer";
 import { CountBadge } from "../ui/CountBadge";
 import { ExternalLink } from "../ui/ExternalLink";
 import { IconHeart, IconMenu, IconPotli, IconWhatsApp } from "../ui/icons";
+import { plainClick } from "../../lib/plain-click";
 import { PageLink } from "../ui/PageLink";
 import { CollectionsMenu, MoreMenu } from "./CollectionsMenu";
 import { headerVisibility } from "./header-events";
@@ -23,6 +26,7 @@ import { MENU_SHEET_ID } from "./MobileMenu";
 //   (review finding 6); then Chat on WhatsApp, Saved and Bag.
 // - Phone and tablet (60px): the wordmark, a WhatsApp button and Menu. It slides away while you
 //   scroll down and comes back when you scroll up or reach the top. Calm mode keeps it in place.
+// - Bag opens the bag drawer (design 6.9); on /bag/ it returns to the page's top.
 // Its background is its own layer: transparent over the top of the home page, so the header reads
 // as part of the hero, and noir at 96% with a hairline once you scroll 24px, and on other pages.
 
@@ -52,9 +56,13 @@ export function Header() {
   const { pathname } = useLocation();
   const calm = useCalmMotion();
   const { count } = useBag();
+  // Pieces still flying into the bag reach the badge as they land (design 7.2 moment 6).
+  const held = useHeldCount();
   const saved = useSaved();
-  const { openOverlay, isOpen } = useUi();
+  const { openOverlay, isOpen, openBag } = useUi();
   const header = useRef<HTMLElement>(null);
+  const bagOpen = isOpen(BAG_OVERLAY);
+  const onBagPage = pathname === "/bag/";
   const home = pathname === "/";
   const [solid, setSolid] = useState(!home);
   const [hidden, setHidden] = useState(false);
@@ -141,16 +149,26 @@ export function Header() {
               <CountBadge count={saved.count} tone="ruby" className="absolute -right-2.5 -top-1.5" />
             </span>
           </PageLink>
+          {/* A link to /bag/ that opens the drawer on a plain click (design 6.9); a modified click
+              still opens the page in a new tab. On /bag/ it brings the page back to its top. */}
           <PageLink
             to="/bag/"
-            aria-current={pathname === "/bag/" ? "page" : undefined}
+            aria-current={onBagPage ? "page" : undefined}
             aria-label={plural(count, ...copy.bag.buttonName)}
+            aria-haspopup={onBagPage ? undefined : "dialog"}
+            aria-expanded={onBagPage ? undefined : bagOpen}
+            aria-controls={bagOpen ? BAG_DRAWER_ID : undefined}
             data-bag-target=""
             className="header-icon"
+            onClick={(e) => {
+              if (!plainClick(e)) return;
+              e.preventDefault();
+              openBag();
+            }}
           >
             <span className="relative">
               <IconPotli size={22} />
-              <CountBadge count={count} className="absolute -right-2.5 -top-1.5" />
+              <CountBadge count={Math.max(0, count - held)} className="absolute -right-2.5 -top-1.5" />
             </span>
           </PageLink>
         </div>

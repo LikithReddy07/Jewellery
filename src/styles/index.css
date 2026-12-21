@@ -2681,6 +2681,818 @@
   .zoom-nav-next {
     right: max(16px, env(safe-area-inset-right));
   }
+
+  /* ---- The bag (design 1.10 Bag drawer and Bag page, 6.3–6.10, 7.2 moment 6) ---- */
+
+  /* The drawer: a 440px panel from the right on laptops (.sheet-right), a 92dvh sheet on phones
+     and tablets. Its top, the handle and "Your bag (n)", is sandal, closed by a row of ivory
+     arches; the footer pads the home indicator, so the sheet itself doesn't. */
+  .bag-drawer {
+    --bag-pad: var(--margin);
+    overflow: hidden;
+  }
+  .bag-drawer.sheet-right {
+    --bag-pad: 24px;
+  }
+  .bag-drawer.sheet-bottom {
+    height: 92dvh;
+    padding-bottom: 0;
+  }
+  .bag-drawer-frame {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .bag-drawer-top {
+    position: relative;
+    flex-shrink: 0;
+    padding-bottom: 14px;
+    background-color: #eadbc4;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+  }
+  .sheet-right .bag-drawer-top {
+    padding-top: calc(8px + env(safe-area-inset-top));
+  }
+  .bag-drawer-handle {
+    display: flex;
+    justify-content: center;
+    height: 24px;
+    padding-top: 10px;
+    touch-action: none;
+    cursor: grab;
+  }
+  .bag-drawer-handle::before {
+    content: "";
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: rgb(26 20 16 / 0.25);
+  }
+  /* Lined up with the content column below it (.bag-drawer-col), which tablets centre at 600px. */
+  .bag-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: calc(600px + 2 * var(--bag-pad));
+    min-height: 56px;
+    margin-inline: auto;
+    padding-inline: max(var(--bag-pad), env(safe-area-inset-left)) max(var(--bag-pad), env(safe-area-inset-right));
+  }
+  .bag-drawer-scroll {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px max(var(--bag-pad), env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(var(--bag-pad), env(safe-area-inset-left));
+  }
+  /* On tablets the sheet runs the full width; its content keeps a phone-like column. */
+  .bag-drawer-col {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .bag-drawer-footer {
+    flex-shrink: 0;
+    padding: 14px max(var(--bag-pad), env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(var(--bag-pad), env(safe-area-inset-left));
+    background-color: #f7f1e6;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+    box-shadow:
+      0 -1px 0 rgb(26 20 16 / 0.12),
+      0 -18px 32px -24px rgb(58 11 20 / 0.35);
+  }
+  .bag-drawer-footer:empty {
+    display: none;
+  }
+
+  /* The items: small-caps captions over hairlines (design 1.1 rule 6). */
+  .bag-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bag-caption > :first-child {
+    outline-offset: 4px;
+  }
+  .bag-items {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bag-item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 16px;
+    padding-block: 16px;
+  }
+  .bag-item + .bag-item {
+    border-top: 1px solid rgb(26 20 16 / 0.12);
+  }
+  .bag-item-thumb {
+    width: 64px;
+  }
+  .bag-item[data-out] .bag-item-thumb {
+    opacity: 0.55;
+  }
+  .bag-item-name {
+    display: block;
+    text-wrap: balance;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bag-item-name:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  /* The complete-the-look hint: a dashed gold-1 line, like a coupon (gold-1 is line art on light). */
+  .bag-hint {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 12px 12px 14px;
+    border: 1px dashed rgb(122 90 34 / 0.7);
+    border-radius: 12px;
+    background-color: rgb(234 219 196 / 0.5);
+  }
+  .bag-hint-coin {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+  }
+  .bag-set-line {
+    display: flex;
+    gap: 8px;
+    font: 600 14px/1.45 var(--font-sans);
+    color: #0e5e4a;
+  }
+
+  /* The 44px action pills with an icon and a short label (review finding 3). */
+  .bag-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bag-pill:active {
+    transform: scale(0.96);
+  }
+  .bag-pill-light {
+    color: #1a1410;
+    box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.55);
+  }
+  .bag-pill-dark {
+    color: #f7f1e6;
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.6);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bag-pill-light:hover {
+      background-color: rgb(26 20 16 / 0.05);
+    }
+    .bag-pill-dark:hover {
+      background-color: rgb(243 222 154 / 0.08);
+    }
+  }
+  .bag-actions-totals {
+    margin: 0 0 10px;
+    text-align: center;
+    font: 600 14px/1.45 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    color: #1a1410;
+  }
+  .bag-pill-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  /* The bag page's action bar on phones: Send in gold, then the two pills. "Send" alone below
+     560px; the full label needs about 520px beside the pills. */
+  .bag-bar {
+    gap: 8px;
+  }
+  .bag-bar-send {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 16px;
+  }
+  .bag-bar .bag-pill {
+    flex-shrink: 0;
+    padding-inline: 14px;
+  }
+  .bag-bar .cta-full {
+    display: none;
+  }
+  @media (min-width: 560px) {
+    .bag-bar-send {
+      padding-inline: 24px;
+    }
+    .bag-bar .cta-short {
+      display: none;
+    }
+    .bag-bar .cta-full {
+      display: inline;
+    }
+  }
+
+  /* The estimate: a receipt on sandal, with dotted leaders from each label to its amount. */
+  .estimate {
+    padding: 18px 20px 20px;
+    border-radius: 12px;
+    background-color: #eadbc4;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+  }
+  .estimate-rows {
+    margin: 10px 0 0;
+  }
+  .estimate-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-block: 5px;
+    font: 500 15px/1.4 var(--font-sans);
+    color: #1a1410;
+  }
+  .estimate-row dt {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+  }
+  .estimate-row dt::after {
+    content: "";
+    flex: 1 1 auto;
+    min-width: 12px;
+    border-bottom: 1px dotted rgb(26 20 16 / 0.4);
+    transform: translateY(-4px);
+  }
+  .estimate-row dd {
+    flex-shrink: 0;
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .estimate-row[data-kind="saving"] dd {
+    color: #0e5e4a;
+  }
+  .estimate-row[data-kind="total"] {
+    margin-top: 6px;
+    padding-top: 11px;
+    border-top: 1px solid rgb(26 20 16 / 0.22);
+    font-size: 17px;
+  }
+  .estimate-row[data-kind="total"] dt {
+    font-weight: 700;
+  }
+
+  /* The booking form (design 1.8 inputs, 6.4): ivory fields on a sandal panel. */
+  .booking-panel {
+    padding: 22px 18px 26px;
+    border-radius: 20px;
+    background-color: #eadbc4;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+  }
+  @media (min-width: 390px) {
+    .booking-panel {
+      padding-inline: 20px;
+    }
+  }
+  .form-block {
+    outline: none;
+  }
+  .form-block + .form-block {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(26 20 16 / 0.12);
+  }
+  .form-block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .form-numeral {
+    font-size: 44px;
+    line-height: 0.9;
+  }
+  .field {
+    min-width: 0;
+    margin: 16px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .field-label {
+    display: block;
+    padding: 0;
+    font: 600 14px/1.4 var(--font-sans);
+    color: #1a1410;
+  }
+  .field-optional {
+    font-weight: 500;
+    color: #5a4c40;
+  }
+  .field-control {
+    position: relative;
+    margin-top: 8px;
+  }
+  .field-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #f7f1e6;
+    box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.35);
+    color: #1a1410;
+    font: 500 16px/1.4 var(--font-sans);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .field-input[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 1.5px #a3172c;
+  }
+  .field-select {
+    padding-right: 48px;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .field-chevron {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    margin-top: -10px;
+    color: #1a1410;
+    pointer-events: none;
+  }
+  /* Two date fields share a row even on a 360px phone (140px each), so they keep their padding
+     tight, and on touch, where a tap opens the system picker anyway, drop the picker icon. */
+  .field-date {
+    padding-inline: 14px 10px;
+    cursor: pointer;
+  }
+  .field-date::-webkit-date-and-time-value {
+    text-align: left;
+  }
+  .field-date::-webkit-calendar-picker-indicator {
+    margin-left: 4px;
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    .field-date::-webkit-calendar-picker-indicator {
+      display: none;
+    }
+  }
+  .field-textarea {
+    min-height: 112px;
+    padding: 13px 16px 30px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .field-count {
+    position: absolute;
+    right: 12px;
+    bottom: 9px;
+    font: 600 12px/1 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    color: #5a4c40;
+    pointer-events: none;
+  }
+  .field-count[data-over] {
+    color: #a3172c;
+  }
+  .field-hint {
+    margin: 8px 0 0;
+    font: 500 14px/1.45 var(--font-sans);
+    color: #5a4c40;
+  }
+  .field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 8px 0 0;
+    font: 600 14px/1.45 var(--font-sans);
+    color: #a3172c;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .field-static {
+    margin: 14px 0 0;
+    font: 500 16px/1.5 var(--font-sans);
+    color: #1a1410;
+  }
+  .choice-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background-color: #f7f1e6;
+    box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.35);
+    font: 600 15px/1.25 var(--font-sans);
+    color: #1a1410;
+    cursor: pointer;
+  }
+  .choice:has(input:checked) {
+    box-shadow: inset 0 0 0 1.5px #1a1410;
+  }
+  .choice:has(input[aria-invalid="true"]) {
+    box-shadow: inset 0 0 0 1.5px #a3172c;
+  }
+  .choice input {
+    -webkit-appearance: none;
+    appearance: none;
+    display: grid;
+    flex-shrink: 0;
+    place-content: center;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px rgb(26 20 16 / 0.45);
+    cursor: pointer;
+  }
+  .choice input::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background-color: #1a1410;
+    transform: scale(0);
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .choice input:checked {
+    box-shadow: inset 0 0 0 1.5px #1a1410;
+  }
+  .choice input:checked::before {
+    transform: scale(1);
+  }
+  .area-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The summary after a blocked send: error text on ivory (6.88:1), an icon, never colour alone. */
+  .error-summary {
+    margin-bottom: 20px;
+    padding: 14px 16px 10px;
+    border-radius: 12px;
+    background-color: #f7f1e6;
+    box-shadow: inset 0 0 0 1.5px #a3172c;
+  }
+  .error-summary-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font: 700 15px/1.4 var(--font-sans);
+    color: #a3172c;
+  }
+  .error-summary-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 28px;
+    list-style: none;
+  }
+  .error-summary-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    font: 500 14px/1.4 var(--font-sans);
+    color: #a3172c;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .bag-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font: 500 14px/1.5 var(--font-sans);
+    color: #5a4c40;
+  }
+  .bag-open-page {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 12px;
+    font: 600 14px/1 var(--font-sans);
+    color: #7a1f2b;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  /* The bag page (review finding 30): on laptops the form panel sticks under the header, is never
+     taller than the screen, and scrolls inside itself, with its actions in a footer that sticks to
+     the panel's bottom, so Send is always in view. */
+  .bag-page-grid {
+    display: grid;
+    gap: 40px;
+  }
+  .bag-panel {
+    border-radius: 20px;
+    background-color: #eadbc4;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+  }
+  .bag-panel-body {
+    padding: 24px 18px 28px;
+  }
+  @media (min-width: 390px) {
+    .bag-panel-body {
+      padding-inline: 20px;
+    }
+  }
+  @media (min-width: 768px) {
+    .bag-panel-body {
+      padding: 32px;
+    }
+  }
+  @media (min-width: 1024px) {
+    /* The title heads the left column, so the panel starts 24px under the header, in the first
+       screen. With shared picks, the title and the picks run the full width above both. */
+    .bag-page-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+      gap: 0 24px;
+    }
+    .bag-page-title,
+    .bag-page-main {
+      grid-column: 1 / span 7;
+      padding-right: 24px;
+    }
+    .bag-page-title {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .bag-page-grid[data-shared] .bag-page-title {
+      grid-column: 1 / -1;
+    }
+    .bag-page-shared {
+      grid-column: 1 / -1;
+      margin-bottom: 48px;
+    }
+    /* Finding 30's height, less the demo notice (0px once it's off): at the top of the page the
+       notice still sits above the header, and the panel's foot would run 8px off the screen. */
+    .bag-panel {
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
+      display: flex;
+      flex-direction: column;
+      grid-column: 8 / span 5;
+      grid-row: 1 / span 2;
+      max-height: calc(100vh - var(--notice-h) - var(--header-h) - 48px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .bag-page-grid[data-shared] .bag-page-main,
+    .bag-page-grid[data-shared] .bag-panel {
+      grid-row: 3;
+    }
+    .bag-panel-body {
+      flex-shrink: 0;
+      padding: 28px 28px 12px;
+    }
+    .bag-panel-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      flex-shrink: 0;
+      margin-top: auto;
+      padding: 16px 28px 24px;
+      background-color: #eadbc4;
+      background-image: var(--grain-dark);
+      background-size: 240px 240px;
+      box-shadow:
+        0 -1px 0 rgb(26 20 16 / 0.12),
+        0 -18px 28px -22px rgb(58 11 20 / 0.3);
+    }
+  }
+
+  /* "Picked for you": a noir card on the ivory page, a hairline edge instead of a shadow. */
+  .shared-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 20px;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.14);
+  }
+  @media (min-width: 768px) {
+    .shared-panel {
+      padding: 32px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .shared-panel {
+      padding: 40px 48px;
+    }
+  }
+  .shared-kolam {
+    position: absolute;
+    top: -48px;
+    right: -48px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .shared-head {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .shared-list {
+    position: relative;
+    display: grid;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 1024px) {
+    .shared-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 40px;
+    }
+  }
+  .shared-item {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding-block: 14px;
+    border-top: 1px solid rgb(243 222 154 / 0.14);
+  }
+  .shared-item-name {
+    display: block;
+  }
+  .shared-add,
+  .shared-in {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+  }
+  .shared-add {
+    color: #f7f1e6;
+    box-shadow: inset 0 0 0 1px rgb(243 222 154 / 0.45);
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .shared-add:active {
+    transform: scale(0.94);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .shared-add:hover {
+      background-color: #241a14;
+    }
+  }
+  .shared-in {
+    background-image: var(--gold-button);
+    color: #0d0a08;
+  }
+  .shared-foot {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(243 222 154 / 0.14);
+  }
+
+  /* The copy dialog and the share fallback (design 6.7, 6.8). */
+  .copy-dialog {
+    padding: 28px 24px 24px;
+  }
+  .copy-dialog-text {
+    min-height: 0;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    resize: none;
+  }
+  .dialog-popover {
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow:
+      inset 0 0 0 1px rgb(26 20 16 / 0.08),
+      0 1px 0 rgb(26 20 16 / 0.06),
+      0 24px 48px -20px rgb(58 11 20 / 0.45);
+  }
+  .overlay-scrim-clear {
+    background-color: transparent;
+  }
+  .share-options {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .share-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font: 600 15px/1.2 var(--font-sans);
+    color: #1a1410;
+    text-align: left;
+    cursor: pointer;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .share-option:hover {
+      background-color: #eadbc4;
+    }
+  }
+  .share-sheet-body {
+    padding-bottom: 16px;
+  }
+  .share-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px max(var(--margin), env(safe-area-inset-right)) 10px max(var(--margin), env(safe-area-inset-left));
+  }
+  .share-sheet .share-options {
+    padding-inline: max(calc(var(--margin) - 14px), env(safe-area-inset-left)) max(calc(var(--margin) - 14px), env(safe-area-inset-right));
+  }
+  .share-sheet .share-option {
+    min-height: 60px;
+  }
+
+  /* The flight into the bag (design 7.2 moment 6): WAAPI clones and the landing spark. */
+  .fly-x {
+    position: fixed;
+    z-index: 85;
+    pointer-events: none;
+  }
+  .fly-y,
+  .fly-s {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  img.fly-s {
+    max-width: none;
+    object-fit: cover;
+  }
+  .fly-coin-fallback {
+    border-radius: 999px;
+    background-image: var(--gold-button);
+  }
+  .fly-spark {
+    position: fixed;
+    z-index: 85;
+    margin: -30px 0 0 -30px;
+    pointer-events: none;
+  }
 }
 
 /* CSS loops and their calm variants (design 7.1, 7.3). DEV ?motion=reduce sets data-motion too, so

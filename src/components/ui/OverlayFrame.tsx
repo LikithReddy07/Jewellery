@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, m, type TargetAndTransition, type Transition } from "framer-motion";
 import { cx } from "../../lib/cx";
@@ -26,9 +26,13 @@ interface OverlayFrameProps {
   labelledBy?: string;
   initialFocus?: RefObject<HTMLElement | null>;
   panelClassName: string;
+  /** Placement worked out at open time (a popover anchored to its button), set through CSSOM. */
+  panelStyle?: CSSProperties;
   panelMotion: OverlayMotion;
   /** The scrim under the panel. Full-screen panels cover it anyway. */
   scrim?: boolean;
+  /** A clear scrim still catches the outside click, for popovers. */
+  scrimClassName?: string;
   /** Content after the toast slot (an action footer). */
   footer?: ReactNode;
   children: ReactNode;
@@ -36,7 +40,20 @@ interface OverlayFrameProps {
 
 const SCRIM_MOTION = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.24 } } as const;
 
-export function OverlayFrame({ name, kind, label, labelledBy, initialFocus, panelClassName, panelMotion, scrim = true, footer, children }: OverlayFrameProps) {
+export function OverlayFrame({
+  name,
+  kind,
+  label,
+  labelledBy,
+  initialFocus,
+  panelClassName,
+  panelStyle,
+  panelMotion,
+  scrim = true,
+  scrimClassName,
+  footer,
+  children,
+}: OverlayFrameProps) {
   const { isOpen, isTop, registerOverlay, closeOverlay } = useUi();
   const open = isOpen(name);
   const live = isTop(name);
@@ -58,7 +75,14 @@ export function OverlayFrame({ name, kind, label, labelledBy, initialFocus, pane
     <AnimatePresence>
       {open && [
         scrim && (
-          <m.div key="scrim" aria-hidden="true" data-overlay-kind={kind} className="overlay-scrim" onClick={() => closeOverlay(name)} {...SCRIM_MOTION} />
+          <m.div
+            key="scrim"
+            aria-hidden="true"
+            data-overlay-kind={kind}
+            className={cx("overlay-scrim", scrimClassName)}
+            onClick={() => closeOverlay(name)}
+            {...SCRIM_MOTION}
+          />
         ),
         <m.div
           key="panel"
@@ -70,6 +94,7 @@ export function OverlayFrame({ name, kind, label, labelledBy, initialFocus, pane
           tabIndex={-1}
           data-overlay-kind={kind}
           className={cx("overlay-panel", panelClassName)}
+          style={panelStyle}
           {...panelMotion}
         >
           <OverlayContext.Provider value={name}>

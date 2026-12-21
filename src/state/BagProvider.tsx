@@ -3,6 +3,7 @@ import { catalog, pieceByCode } from "../config/catalog";
 import type { IsoDate } from "../config/content.types";
 import { today } from "../lib/clock";
 import { copy, fill, plural } from "../lib/copy";
+import { estimate } from "../lib/estimate";
 import { readKey, removeKey, storageNotes, writeKey } from "../lib/storage";
 import { BagContext, type AddOptions, type AddResult, type BagContextValue } from "./bag-context";
 import { BAG_KEY, MAX_ITEMS, bagReducer, parseBag, serializeBag, type BagAction, type BagState } from "./bag-store";
@@ -10,7 +11,8 @@ import { useUi } from "./ui-context";
 
 // The bag's side effects (design 6.1, 6.9): load once from localStorage, write the six stored
 // fields after every change, follow other tabs through the `storage` event, and announce adds and
-// removals in the live region. Storage failures leave the bag working in memory.
+// removals in the live region. Storage failures leave the bag working in memory. The estimate
+// (6.3) follows the stored codes and dates.
 
 const countLine = (n: number): string => plural(n, ...copy.bag.count);
 
@@ -96,9 +98,11 @@ export function BagProvider({ children }: { children: ReactNode }) {
       if (fits.length === 0) return 0;
       const next = apply({ type: "ADD_MANY", codes: fits });
       if (options.occasion && next.occasion === null) apply({ type: "SET_OCCASION", slug: options.occasion });
+      // One announcement for the lot (design 7.2 moment 6); the flight or its toast stays silent.
+      announce(fill(plural(fits.length, ...copy.live.addedMany), { count: countLine(next.items.length) }));
       return fits.length;
     },
-    [apply, toast],
+    [apply, announce, toast],
   );
 
   const remove = useCallback(
@@ -121,6 +125,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
     return {
       state,
       pieces,
+      estimate: estimate(state.items, { collect: state.collectDate, return: state.returnDate }, catalog),
       count: state.items.length,
       has: (code) => state.items.includes(code),
       add,

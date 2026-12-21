@@ -1,9 +1,10 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import issues from "virtual:catalog-issues";
 import { catalog } from "../config/catalog";
 import { removeKey, storageNotes } from "../lib/storage";
 import type { PreviewParams } from "../state/preview-params";
+import { useUi } from "../state/ui-context";
 
 // DEV-only pill (design 3.5). Inline styles only: Tailwind scans src/, so classes used only here
 // would otherwise land in the production CSS. Reached only through a DEV-gated lazy import.
@@ -69,6 +70,15 @@ interface DevPanelProps {
 export default function DevPanel({ preview }: DevPanelProps) {
   const [open, setOpen] = useState(false);
   const root = document.getElementById("overlay-root");
+  const { openBag } = useUi();
+
+  // ?drawer=open (design 3.5): the bag drawer on load, with no history entry of its own.
+  const drawerOpened = useRef(false);
+  useEffect(() => {
+    if (preview?.drawer !== "open" || drawerOpened.current) return;
+    drawerOpened.current = true;
+    openBag("items", { history: false });
+  }, [preview, openBag]);
 
   if ((preview && !preview.panel) || !root) return null;
 
@@ -87,6 +97,7 @@ export default function DevPanel({ preview }: DevPanelProps) {
     ...one("a look", catalog.looks[0]?.path),
     ...one("a piece", catalog.pieces[0]?.path),
     ["bag", "bag/"],
+    ["bag drawer", `${catalog.pieces[0]?.path ?? ""}?drawer=open`],
     ["shared bag", "bag/?items=KN-H012,KN-E004,KN-ZZ999"],
     ["saved", "saved/"],
     ["how it works", "how-it-works/"],

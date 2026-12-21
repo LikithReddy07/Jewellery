@@ -1,6 +1,8 @@
 import { Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Location } from "react-router";
 import { pageForPath, prefetchWhenIdle, type PageKey } from "../../lib/prefetch";
+import { BagDrawer } from "../bag/BagDrawer";
+import { FlyLayer } from "../bag/FlyLayer";
 import { Toasts } from "../ui/Toasts";
 import { BottomStack } from "./BottomStack";
 import { DemoNotice } from "./DemoNotice";
@@ -18,7 +20,8 @@ import { SkipLink } from "./SkipLink";
 import { TrailingSlash } from "./TrailingSlash";
 
 // The shell around every page (design 3.2, 1.10 Shell). It sits on surface-noir, so the notice,
-// the header and a noir page top read as one continuous surface.
+// the header and a noir page top read as one continuous surface. The menu sheet, the bag drawer,
+// the toasts, the fly layer and the live region portal into #overlay-root.
 
 const SKELETON: Record<PageKey, SkeletonKind> = {
   home: "home",
@@ -84,7 +87,9 @@ export function AppShell({ routes, dev }: AppShellProps) {
         <BottomStack actionSlotRef={setActionSlot} toastSlotRef={setToastSlot} />
       </div>
       <MobileMenu />
+      <BagDrawer />
       <Toasts />
+      <FlyLayer />
       <LiveRegion />
       {dev}
     </ShellSlotsContext.Provider>

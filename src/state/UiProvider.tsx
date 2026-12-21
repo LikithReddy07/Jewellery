@@ -1,7 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLocation } from "react-router";
 import { copy } from "../lib/copy";
+import { flyToBag as fly } from "../lib/fly";
+import { useCalmMotion } from "../lib/motion";
 import { useOverlayHistory } from "../lib/useOverlayHistory";
-import { UiContext, UiLiveContext, type OverlayKind, type Toast, type ToastOptions, type UiContextValue } from "./ui-context";
+import {
+  BAG_OVERLAY,
+  UiContext,
+  UiLiveContext,
+  type BagFocus,
+  type OverlayKind,
+  type Toast,
+  type ToastOptions,
+  type UiContextValue,
+} from "./ui-context";
 
 // The overlay stack, toasts and the live region (design 3.3, 3.4). The stack alone decides which
 // overlay is live: only the top one traps focus and answers Esc, everything under it is inert, and
@@ -91,7 +103,7 @@ export function UiProvider({ children }: { children: ReactNode }) {
   historyRef.current = history;
 
   const openOverlay = useCallback<UiContextValue["openOverlay"]>(
-    ({ name, kind }) => {
+    ({ name, kind, history = true }) => {
       const current = stackRef.current;
       if (current.some((e) => e.name === name)) return;
       const recorded = historyRef.current.current();
@@ -109,7 +121,8 @@ export function UiProvider({ children }: { children: ReactNode }) {
           return;
         }
         commit([{ name, kind, opener }]);
-        historyRef.current.push([name]);
+        // DEV ?drawer=open opens the drawer on load without an entry; it then closes directly.
+        if (history) historyRef.current.push([name]);
         return;
       }
 
@@ -205,11 +218,38 @@ export function UiProvider({ children }: { children: ReactNode }) {
     [announce, dismissToast],
   );
 
-  // The flight (design 7.2 moment 6) arrives with the bag; it falls back to this toast whenever it
-  // can't fly. BagProvider has already announced the add, so the toast stays silent.
-  const flyToBag = useCallback(() => {
-    toast(copy.toasts.added, { announce: false });
-  }, [toast]);
+  // The flight into the bag (design 7.2 moment 6). Calm mode never flies; it, and every case the
+  // flight can't handle, falls back to the toast. The add was announced already, so it is silent.
+  const calm = useCalmMotion();
+  const flyToBag = useCallback<UiContextValue["flyToBag"]>(
+    (source, options = {}) => {
+      if (!calm && fly(source, options.count ?? 1)) return;
+      toast(options.toast ?? copy.toasts.added, { announce: false });
+    },
+    [calm, toast],
+  );
+
+  // The bag drawer (design 6.9). On /bag/ itself the Bag buttons go to the top of the page and its
+  // <h1> instead: the page already shows everything the drawer would.
+  const { pathname } = useLocation();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+  const calmRef = useRef(calm);
+  calmRef.current = calm;
+  const [bagFocus, setBagFocus] = useState<{ focus: BagFocus; seq: number }>({ focus: "items", seq: 0 });
+  const openBag = useCallback<UiContextValue["openBag"]>(
+    (focus = "items", options = {}) => {
+      if (pathnameRef.current === "/bag/") {
+        window.scrollTo({ top: 0, behavior: calmRef.current ? "instant" : "smooth" });
+        document.querySelector<HTMLElement>("#main h1")?.focus({ preventScroll: true });
+        return;
+      }
+      setBagFocus((prev) => ({ focus, seq: prev.seq + 1 }));
+      openOverlay({ name: BAG_OVERLAY, kind: "base", history: options.history });
+    },
+    [openOverlay],
+  );
+  const closeBag = useCallback(() => closeOverlay(BAG_OVERLAY), [closeOverlay]);
 
   const value = useMemo<UiContextValue>(() => {
     const names = stack.map((e) => e.name);
@@ -227,8 +267,11 @@ export function UiProvider({ children }: { children: ReactNode }) {
       dismissToast,
       announce,
       flyToBag,
+      openBag,
+      closeBag,
+      bagFocus,
     };
-  }, [stack, slots, openOverlay, closeOverlay, closeAll, registerOverlay, toast, dismissToast, announce, flyToBag]);
+  }, [stack, slots, openOverlay, closeOverlay, closeAll, registerOverlay, toast, dismissToast, announce, flyToBag, openBag, closeBag, bagFocus]);
 
   const live = useMemo(() => ({ toasts, liveText }), [toasts, liveText]);
 

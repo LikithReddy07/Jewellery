@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useMemo, useRef } from "react";
+import { useParams } from "react-router";
 import { catalog, lookBySlug, occasionBySlug, pieceByCode } from "../config/catalog";
 import type { Look, LookOffer } from "../config/content.types";
 import { gridColumns } from "../components/catalogue/grid-layout";
@@ -31,7 +31,7 @@ import NotFoundPage from "./NotFoundPage";
 // - partial: "{free} of {count} pieces free right now" in cream-2, and "Add the {n} free pieces";
 // - out: "Booked out right now…" and a disabled "Booked out" button.
 // Then the pieces as cards on ivory. On phones and tablets the bands stack and the add button sits
-// in the page action bar, on the tab bar.
+// in the page action bar, on the tab bar. Adding fills the bag's occasion while it is empty (6.9).
 
 /** "₹{setRent} for the set" → " for the set": the amount and its ₹ render through <Price display>. */
 const SET_SUFFIX = copy.look.setPrice.split("{setRent}")[1] ?? "";
@@ -60,10 +60,15 @@ function PriceBlock({ look, offer }: { look: Look; offer: LookOffer }) {
   return <p className="t-lead text-cream-2">{copy.look.allOut}</p>;
 }
 
+/**
+ * The look's add button (design 6.10): every piece, or only the free ones, in look order, within
+ * the 20-piece limit and with the occasion pre-fill. Up to 6 coins fly from it into the bag, with
+ * one announcement (7.2 moment 6). Once they are all in the bag it opens the drawer.
+ */
 function AddLookButton({ look, offer, block = false }: { look: Look; offer: LookOffer; block?: boolean }) {
   const bag = useBag();
-  const { toast } = useUi();
-  const navigate = useNavigate();
+  const { flyToBag, openBag } = useUi();
+  const button = useRef<HTMLButtonElement>(null);
   if (offer.kind === "out") {
     return (
       <Button block={block} disabled>
@@ -73,9 +78,8 @@ function AddLookButton({ look, offer, block = false }: { look: Look; offer: Look
   }
   const free = offer.free;
   if (free.every((code) => bag.has(code))) {
-    // Until the drawer arrives (build increment 8), the bag opens as its page.
     return (
-      <Button block={block} icon={<IconCheck size={20} />} onClick={() => navigate("/bag/")}>
+      <Button block={block} icon={<IconCheck size={20} />} onClick={() => openBag()}>
         {copy.piece.inBag}
       </Button>
     );
@@ -83,11 +87,12 @@ function AddLookButton({ look, offer, block = false }: { look: Look; offer: Look
   const label = offer.kind === "partial" ? plural(free.length, ...copy.look.addFree) : copy.look.addAll;
   return (
     <Button
+      ref={button}
       block={block}
       icon={<IconPlus size={20} />}
       onClick={() => {
         const added = bag.addMany(free, { occasion: look.occasion });
-        if (added > 0) toast(plural(added, ...copy.toasts.addedMany));
+        if (added > 0) flyToBag(button.current, { count: added, toast: plural(added, ...copy.toasts.addedMany) });
       }}
     >
       {label}

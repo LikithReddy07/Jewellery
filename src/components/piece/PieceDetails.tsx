@@ -11,7 +11,7 @@ import { useUi } from "../../state/ui-context";
 import { PageTitle } from "../layout/PageTitle";
 import { KasuCoin } from "../motifs/KasuCoin";
 import { Badge } from "../ui/Badge";
-import { Button, ButtonLink } from "../ui/Button";
+import { Button } from "../ui/Button";
 import { buttonClass } from "../ui/button-styles";
 import { ChipLink } from "../ui/Chip";
 import { ExternalLink } from "../ui/ExternalLink";
@@ -80,7 +80,7 @@ interface PieceDetailsProps {
 
 export function PieceDetails({ piece, collection }: PieceDetailsProps) {
   const bag = useBag();
-  const { flyToBag } = useUi();
+  const { flyToBag, openBag } = useUi();
   const ask = useAskLink(piece);
   const root = useRef<HTMLDivElement>(null);
   const addButton = useRef<HTMLButtonElement>(null);
@@ -141,10 +141,9 @@ export function PieceDetails({ piece, collection }: PieceDetailsProps) {
           <div className="piece-actions mt-s6">
             <div className="piece-actions-add">
               {inBag ? (
-                // Until the drawer arrives (build increment 8), the bag opens as its page.
-                <ButtonLink to="/bag/" surface="light" block icon={<IconCheck size={20} />}>
+                <Button surface="light" block icon={<IconCheck size={20} />} onClick={() => openBag()}>
                   {copy.piece.inBag}
-                </ButtonLink>
+                </Button>
               ) : (
                 <Button
                   ref={addButton}
@@ -152,7 +151,8 @@ export function PieceDetails({ piece, collection }: PieceDetailsProps) {
                   block
                   icon={<IconPlus size={20} />}
                   onClick={() => {
-                    if (bag.add(piece.code) === "added") flyToBag(addButton.current, piece.code);
+                    // The gallery's photo flies into the bag (design 7.2 moment 6); without one, a coin from the button.
+                    if (bag.add(piece.code) === "added") flyToBag(document.querySelector(".piece-stage-photo[data-current] img") ?? addButton.current);
                   }}
                 >
                   {copy.piece.add}

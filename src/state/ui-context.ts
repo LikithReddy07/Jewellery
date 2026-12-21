@@ -24,9 +24,20 @@ export interface ToastOptions {
   announce?: boolean;
 }
 
+/** Where the bag drawer opens (design 6.9): at the items, or at "01 Your function" with focus on the first empty field. */
+export type BagFocus = "items" | "form";
+
+export interface FlyOptions {
+  /** How many pieces were added; up to 6 clones fly. */
+  count?: number;
+  /** Shown, silently, when the flight can't run. Defaults to toasts.added. */
+  toast?: string;
+}
+
 export interface UiContextValue {
-  /** Opens an overlay on the stack and records it in history. The opener is the focused element. */
-  openOverlay(entry: { name: string; kind: OverlayKind }): void;
+  /** Opens an overlay on the stack and records it in history (unless `history` is false, for the
+   * DEV ?drawer=open load). The opener is the focused element. */
+  openOverlay(entry: { name: string; kind: OverlayKind; history?: boolean }): void;
   /** A UI close (Esc, close button, scrim, drag). Goes back through the overlay's history entry
    * when it has one, so the POP closes it; `onClosed` runs once it has closed. */
   closeOverlay(name: string, options?: { onClosed?: () => void }): void;
@@ -45,10 +56,23 @@ export interface UiContextValue {
   dismissToast(id: number): void;
   /** A polite announcement in the shell's live region. */
   announce(text: string): void;
-  /** Feedback for a piece added to the bag from `source`. The flight to the bag arrives with the
-   * bag (build increment 8); until then this is the documented fallback, the toast. */
-  flyToBag(source: Element | null, code: string): void;
+  /**
+   * Feedback for pieces added to the bag from `source` (design 7.2 moment 6): the flight into the
+   * bag, or, in calm mode or when it can't fly, a silent toast. The add itself has been announced.
+   */
+  flyToBag(source: Element | null, options?: FlyOptions): void;
+  /**
+   * The Bag buttons, "In your bag · Open" and "Book on WhatsApp" (design 6.9). On /bag/ itself it
+   * scrolls to the top and focuses the page's <h1> instead, as the page shows everything already.
+   */
+  openBag(focus?: BagFocus, options?: { history?: boolean }): void;
+  closeBag(): void;
+  /** Where the drawer should open; `seq` changes with every openBag(). */
+  bagFocus: { focus: BagFocus; seq: number };
 }
+
+/** The bag drawer's name on the overlay stack. */
+export const BAG_OVERLAY = "bag";
 
 export interface UiLiveValue {
   toasts: Toast[];
