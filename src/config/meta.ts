@@ -173,7 +173,8 @@ export function routeMeta(route: Route, catalog: Catalog): RouteMeta {
     case "visit": {
       const { enabled, address, hours } = site.studio;
       if (!enabled || address === undefined || hours === undefined) return notFound();
-      return meta(`Visit the studio · ${brand}`, `${address}. ${hours}.`, hero, "home.jpg");
+      // The page opens with the hero photo in its header band (VisitPage), so the route file preloads it.
+      return meta(`Visit the studio · ${brand}`, `${address}. ${hours}.`, hero, "home.jpg", { lcp: SIZES.headerCover });
     }
     case "404":
       return notFound();

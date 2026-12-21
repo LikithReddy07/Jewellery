@@ -104,6 +104,8 @@ export default function DevPanel({ preview }: DevPanelProps) {
     ["faq", "faq/"],
     ...one("visit", catalog.site.studio.enabled ? "visit/" : undefined),
     ["404", "nope/"],
+    // What npm run og-base captures (design 5.4).
+    ["og template", "?og=template&panel=0"],
   ];
   const toggle = (key: string, values: Array<string | null>, labels: string[]) => {
     const current = new URLSearchParams(window.location.search).get(key);

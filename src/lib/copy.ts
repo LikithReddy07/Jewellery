@@ -360,6 +360,7 @@ export const copy = {
     sorts: { featured: "Featured", "price-asc": "Price: low to high", "price-desc": "Price: high to low", newest: "Newest" },
   },
   notFound: {
+    kicker: "404 · Page not found",
     title: "This one isn't in the showcase",
     body: "The link may be old, or the piece has gone back to the locker.",
   },
@@ -416,10 +417,21 @@ export const copy = {
     looksFor: "Looks for {occasion}",
     piecesFor: "Pieces for {occasion}",
     faqTitle: "Questions",
+    faqSub: "Deposits, delivery, cleaning and more.",
+    faqAsk: "Ask us on WhatsApp",
     visitTitle: "Visit the studio",
+    visitAddress: "Address",
+    visitHours: "Hours",
     openInMaps: "Open in Maps",
     trialVisit: "Book a trial visit",
     depositsLink: "How deposits work",
+    /** Over the How it works title: {n} is the number of steps (always more than 1), {days} booking.rentalDays. */
+    howItWorksKicker: "{n} steps · {days}-day rental",
+    howItWorksSub: "Your bag writes the WhatsApp message. We confirm the pieces and your dates in the chat.",
+    policiesTitle: "The fine print",
+    policiesSub: "Deposits, damage, late returns and the rest, in plain words.",
+    /** The sticky index's accessible name. */
+    policiesNav: "Policies",
   },
   /** From 768px. */
   demoNotice: "Demo catalogue · Photos, prices and policies are placeholders.",

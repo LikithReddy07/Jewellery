@@ -81,9 +81,10 @@ export const BADGE_LABELS = {
   featherlight: "Featherlight",
 } as const satisfies Record<(typeof BADGES)[number], string>;
 
+/** The FAQ page's group titles (design 1.10 FAQ). */
 export const FAQ_GROUP_LABELS = {
   booking: "Booking",
   money: "Money",
-  delivery: "Delivery",
+  delivery: "Delivery and returns",
   care: "Care",
 } as const satisfies Record<(typeof FAQ_GROUPS)[number], string>;

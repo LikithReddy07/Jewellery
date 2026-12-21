@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type RefObject } from "react";
+import { useRef, useState, type ComponentType, type CSSProperties } from "react";
 import { site } from "../../config/catalog";
 import { copy } from "../../lib/copy";
 import { SIZES } from "../../lib/images";
 import { previewLampSweep, useCalmMotion } from "../../lib/motion";
 import { LAPTOP, POINTER_FX, useMediaQuery } from "../../lib/useMediaQuery";
+import { useOnScreen } from "../../lib/useOnScreen";
 import { Magnetic } from "../cursor/Magnetic";
 import { archInsetPath, archPath, kalasamPath } from "../motifs/paths";
 import { GOLD_BEAD_ID, GOLD_GRADIENT_ID } from "../motifs/tone";
@@ -87,19 +88,6 @@ function KolamRow() {
   );
 }
 
-/** True while the hero is on screen; ambient loops and the sweep stop otherwise. */
-function useOnScreen(ref: RefObject<HTMLElement | null>): boolean {
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return undefined;
-    const io = new IntersectionObserver((entries) => setVisible(entries.some((e) => e.isIntersecting)));
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref]);
-  return visible;
-}
-
 function dustCount(): number {
   if (typeof navigator !== "undefined" && (navigator.hardwareConcurrency ?? 8) <= 4) return DUST_LOW_POWER;
   try {
@@ -116,6 +104,7 @@ export function LampHero() {
   const pointerFx = useMediaQuery(POINTER_FX);
   const hero = useRef<HTMLElement>(null);
   const photo = useRef<HTMLDivElement>(null);
+  // Ambient loops and the sweep stop while the hero is offscreen.
   const visible = useOnScreen(hero);
   const geo = useHeroGeometry(hero, photo, laptop);
   const mode = calm ? "still" : pointerFx && !previewLampSweep() ? "follow" : "sweep";
