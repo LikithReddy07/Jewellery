@@ -145,6 +145,17 @@ export function IconClose(props: IconProps) {
   );
 }
 
+/** Filter and sort: two sliders. */
+export function IconFilter(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M4 8h9M17 8h3M4 16h3M11 16h9" />
+      <circle cx="15" cy="8" r="2" />
+      <circle cx="9" cy="16" r="2" />
+    </Glyph>
+  );
+}
+
 // Direction and state.
 
 export function IconArrowRight(props: IconProps) {

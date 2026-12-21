@@ -59,6 +59,10 @@ export const copy = {
     allOut: "Booked out right now. Ask us for the next free date.",
     addAll: "Add the whole look",
     addFree: ["Add the free piece", "Add the {n} free pieces"],
+    /** The saving on a set price: emerald text on ivory and sandal, an emerald pill with ivory text on dark grounds (review finding 7). */
+    saving: "Save ₹{saving}",
+    /** The heading over a look's pieces on its page. */
+    inThisLook: "In this look",
   },
   /** Any bare piece count: occasion cards, look cards, the collection header. */
   pieces: { count: ["1 piece", "{n} pieces"] },
@@ -90,6 +94,8 @@ export const copy = {
     /** When minRent is null (no pieces yet), use pieces.count instead. */
     stats: ["1 piece · from ₹{min}", "{n} pieces · from ₹{min}"],
     empty: "New pieces are on their way.",
+    /** After the stats in the collection header: "6 pieces · from ₹349 · 3-day rental". */
+    rental: "{n}-day rental",
   },
   piece: {
     add: "Add to bag",
@@ -108,6 +114,10 @@ export const copy = {
     perDays: ["/ 1 day", "/ {n} days"],
     extraLine: "+₹{extra} for each extra day",
     depositLine: "Refundable deposit ₹{deposit}",
+    /** A piece card's add button. */
+    addNamed: "Add {name} to bag",
+    /** A piece card's add button once the piece is in the bag. */
+    inBagNamed: "{name} is in your bag · Open",
   },
   bag: {
     title: "Your bag",
@@ -120,10 +130,15 @@ export const copy = {
     remove: "Remove {name}",
   },
   /** The polite live region in the shell (design 6.9). {count} is bag.count. */
-  live: { added: "Added {name}. {count}.", removed: "Removed {name}. {count}." },
+  live: { added: "Added {name}. {count}.", removed: "Removed {name}. {count}.", saved: "Saved {name}." },
   saved: {
     empty: { title: "Nothing saved yet", body: "Tap the heart on any piece to keep it here for later." },
     full: "You can save up to 100 pieces. Remove one first.",
+    /** The heart's accessible name; aria-pressed carries the state. */
+    save: "Save {name}",
+    /** The header and tab bar Saved link's accessible name. */
+    buttonName: ["Saved, 1 piece", "Saved, {n} pieces"],
+    addAll: "Add all to bag",
   },
   filters: {
     empty: { title: "Nothing matches all of these", body: "Try removing a filter or two." },
@@ -131,6 +146,15 @@ export const copy = {
     showing: ["Showing 1 piece", "Showing {n} pieces"],
     show: ["Show 1 piece", "Show {n} pieces"],
     dropped: "Some filters in this link don't apply here, so we left them out.",
+    /** The phone and tablet button and the sheet's title (design 1.10 Collection). */
+    title: "Filter and sort",
+    close: "Close filters",
+    clearAll: "Clear all",
+    /** An active chip's accessible name. */
+    remove: "Remove {label}",
+    sort: "Sort",
+    facets: { type: "Type", style: "Style", stone: "Stone", price: "Price", occasion: "Occasion" },
+    sorts: { featured: "Featured", "price-asc": "Price: low to high", "price-desc": "Price: high to low", newest: "Newest" },
   },
   notFound: {
     title: "This one isn't in the showcase",
@@ -163,6 +187,7 @@ export const copy = {
     chatOnWhatsApp: "Chat on WhatsApp",
     allCollections: "All collections",
     home: "{brand} home",
+    breadcrumb: "Breadcrumb",
   },
   footer: {
     shop: "Shop",

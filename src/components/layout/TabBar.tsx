@@ -5,6 +5,7 @@ import { copy, plural } from "../../lib/copy";
 import { cx } from "../../lib/cx";
 import { springs, useCalmMotion } from "../../lib/motion";
 import { useBag } from "../../state/bag-context";
+import { useSaved } from "../../state/saved-context";
 import { CountBadge } from "../ui/CountBadge";
 import { IconArches, IconHeart, IconHome, IconMarigold, IconPotli, type IconProps } from "../ui/icons";
 import { PageLink } from "../ui/PageLink";
@@ -29,11 +30,13 @@ const TABS: Tab[] = [
   { to: "/bag/", label: copy.nav.bag, Icon: IconPotli, active: (p) => p === "/bag/" },
 ];
 
+const SAVED_TAB = 3;
 const BAG_TAB = 4;
 
 export const TabBar = forwardRef<HTMLElement>(function TabBar(_props, ref) {
   const { pathname } = useLocation();
   const { count } = useBag();
+  const saved = useSaved();
   const calm = useCalmMotion();
   const index = TABS.findIndex((tab) => tab.active(pathname));
 
@@ -51,7 +54,8 @@ export const TabBar = forwardRef<HTMLElement>(function TabBar(_props, ref) {
       <ul className="grid h-[64px] grid-cols-5">
         {TABS.map((tab, i) => {
           const current = i === index;
-          const label = i === BAG_TAB ? plural(count, ...copy.bag.buttonName) : undefined;
+          const label =
+            i === BAG_TAB ? plural(count, ...copy.bag.buttonName) : i === SAVED_TAB ? plural(saved.count, ...copy.saved.buttonName) : undefined;
           return (
             <li key={tab.to} className="flex">
               <PageLink
@@ -63,6 +67,7 @@ export const TabBar = forwardRef<HTMLElement>(function TabBar(_props, ref) {
               >
                 <span className="relative">
                   <tab.Icon size={24} />
+                  {i === SAVED_TAB && <CountBadge count={saved.count} tone="ruby" className="absolute -right-2.5 -top-1.5" />}
                   {i === BAG_TAB && <CountBadge count={count} className="absolute -right-2.5 -top-1.5" />}
                 </span>
                 <span className="text-[12px] font-semibold leading-none tracking-[0.02em]">{tab.label}</span>

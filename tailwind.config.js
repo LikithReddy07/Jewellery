@@ -3,7 +3,9 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      // Temple Noir palette (design 1.2). Allowed text pairs are in design 1.3.
+      // Temple Noir palette (design 1.2). Allowed text pairs are in design 1.3, plus one added by
+      // review finding 7: ivory on emerald, 6.87:1, body (the look saving as a pill on dark grounds,
+      // where emerald text would be 2.56:1 on noir). Emerald text stays on ivory (6.87) and sandal (5.67).
       colors: {
         noir: { DEFAULT: "#0D0A08", 2: "#1A130F", 3: "#241A14" },
         kumkum: { DEFAULT: "#3A0B14", 2: "#5C1222" },

@@ -1,64 +1,63 @@
+import { useMemo } from "react";
 import { useParams } from "react-router";
 import { lookBySlug, occasionBySlug, pieceByCode } from "../config/catalog";
-import { HeaderBand } from "../components/layout/HeaderBand";
-import { PieceTile } from "../components/catalogue/PieceTile";
+import { LooksPattern } from "../components/catalogue/LookCard";
+import { PieceBrowser } from "../components/catalogue/PieceBrowser";
+import { CoverHeader } from "../components/layout/CoverHeader";
 import { ButtonLink } from "../components/ui/Button";
 import { EmptyState } from "../components/ui/EmptyState";
-import { PageLink } from "../components/ui/PageLink";
+import type { Facet } from "../lib/filters";
 import { copy, fill, plural } from "../lib/copy";
-import { SIZES } from "../lib/images";
 import NotFoundPage from "./NotFoundPage";
 
-// One occasion (design 1.10). Its looks and matched pieces from the catalog; the themed header and
-// the filter bar arrive with the catalogue increment.
+// One occasion (design 1.10 Occasion): the header in the occasion's theme with its accent Kolam,
+// then "Looks for {occasion}" in the looks pattern (left out when it has no looks), then "Pieces
+// for {occasion}" with the same filter bar and grid as a collection, without the Occasion facet.
+// Adding a piece here fills the bag's occasion while it is still empty.
+
+const NO_OCCASION_FACET: readonly Facet[] = ["occasion"];
 
 export default function OccasionPage() {
   const { slug = "" } = useParams();
   const occasion = occasionBySlug(slug);
+  const pieces = useMemo(() => (occasion ? occasion.pieceCodes.flatMap((code) => pieceByCode(code) ?? []) : []), [occasion]);
   if (!occasion) return <NotFoundPage />;
-  const pieces = occasion.pieceCodes.flatMap((code) => pieceByCode(code) ?? []);
   const looks = occasion.lookSlugs.flatMap((s) => lookBySlug(s) ?? []);
 
   return (
     <>
-      <HeaderBand
-        surface="kumkum"
-        kicker={occasion.localName}
+      <CoverHeader
+        theme={occasion.theme}
+        crumbs={[{ label: copy.nav.home, to: "/" }, { label: copy.nav.occasions, to: "/occasions/" }, { label: occasion.name }]}
         title={occasion.name}
-        sub={occasion.blurb}
-        photo={{ photo: occasion.image, sizes: SIZES.headerCover }}
-      >
-        <p className="t-small text-gold-ink">{plural(pieces.length, ...copy.pieces.count)}</p>
-      </HeaderBand>
+        subtitle={occasion.localName}
+        lead={occasion.blurb}
+        meta={plural(pieces.length, ...copy.pieces.count)}
+        photo={occasion.image}
+      />
 
-      <section data-surface="light" className="surface-ivory">
-        <div className="wrap py-s11 lg:py-s12">
-          {looks.length > 0 && (
-            <div className="mb-s12">
-              <h2 className="t-title text-ink">{fill(copy.pages.looksFor, { occasion: occasion.name })}</h2>
-              <ul className="mt-s6 flex flex-wrap gap-x-s6">
-                {looks.map((l) => (
-                  <li key={l.slug}>
-                    <PageLink to={`/${l.path}`} className="link-light t-lead inline-flex min-h-[44px] items-center">
-                      {l.name}
-                    </PageLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <h2 className="t-title text-ink">{fill(copy.pages.piecesFor, { occasion: occasion.name })}</h2>
-          {pieces.length > 0 ? (
-            <ul className="mt-s8 grid grid-cols-2 gap-x-s3 gap-y-s9 md:grid-cols-3 lg:gap-x-s6">
-              {pieces.map((p) => (
-                <li key={p.code}>
-                  <PieceTile piece={p} />
-                </li>
-              ))}
-            </ul>
-          ) : (
+      {looks.length > 0 && (
+        <section data-surface="light" aria-labelledby="occasion-looks" className="surface-ivory">
+          <div className="wrap pt-s11 lg:pt-s13">
+            <h2 id="occasion-looks" className="t-title text-ink">
+              {fill(copy.pages.looksFor, { occasion: occasion.name })}
+            </h2>
+            <LooksPattern looks={looks} className="mt-s8 lg:mt-s9" />
+          </div>
+        </section>
+      )}
+
+      <section data-surface="light" aria-labelledby="occasion-pieces" className="surface-ivory relative">
+        <div className="wrap pt-s11 lg:pt-s12">
+          <h2 id="occasion-pieces" className="t-title text-ink">
+            {fill(copy.pages.piecesFor, { occasion: occasion.name })}
+          </h2>
+        </div>
+        {pieces.length > 0 ? (
+          <PieceBrowser pieces={pieces} exclude={NO_OCCASION_FACET} occasion={occasion.slug} />
+        ) : (
+          <div className="wrap pb-s12 pt-s9 lg:pb-s13">
             <EmptyState
-              className="mt-s9"
               title={copy.collection.empty}
               actions={
                 <ButtonLink to="/collections/" surface="light">
@@ -66,8 +65,8 @@ export default function OccasionPage() {
                 </ButtonLink>
               }
             />
-          )}
-        </div>
+          </div>
+        )}
       </section>
     </>
   );

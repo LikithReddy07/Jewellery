@@ -1230,6 +1230,848 @@
   .faq-summary::-webkit-details-marker {
     display: none;
   }
+
+  /* ---- The catalogue (design 1.8, 1.10) ---- */
+
+  /* Occasion themes (design 1.2): the gradient's stops, the accent for motifs and small text, and
+     the accent as RGB for glows. Ivory, cream-2 and the accent all hold on the lighter stop (1.3). */
+  .theme-kumkum {
+    --theme-from: #3a0b14;
+    --theme-to: #5c1222;
+    --accent: #e8b85c;
+    --glow: 232 184 92;
+  }
+  .theme-rani {
+    --theme-from: #3a0a28;
+    --theme-to: #661040;
+    --accent: #f2a9c9;
+    --glow: 242 169 201;
+  }
+  .theme-haldi {
+    --theme-from: #33200a;
+    --theme-to: #5e3b0e;
+    --accent: #f2c14e;
+    --glow: 242 193 78;
+  }
+  .theme-peacock {
+    --theme-from: #06272b;
+    --theme-to: #0c4a50;
+    --accent: #86d6cb;
+    --glow: 134 214 203;
+  }
+  .theme-mehendi {
+    --theme-from: #142510;
+    --theme-to: #2a4519;
+    --accent: #cbd98e;
+    --glow: 203 217 142;
+  }
+  .theme-night {
+    --theme-from: #0d0a08;
+    --theme-to: #21180f;
+    --accent: #f3de9a;
+    --glow: 243 222 154;
+  }
+  .theme-lotus {
+    --theme-from: #2e0f1c;
+    --theme-to: #55203a;
+    --accent: #f0b7a8;
+    --glow: 240 183 168;
+  }
+  /* A themed ground: grain over the gradient, darkest at the top edge, where the ArchRow of the
+     section above it meets it. */
+  .theme-ground {
+    --focus: #f3de9a;
+    position: relative;
+    background-color: var(--theme-from);
+    background-image: var(--grain-light), linear-gradient(180deg, var(--theme-from), var(--theme-to));
+    background-size:
+      240px 240px,
+      100% 100%;
+    color: #f7f1e6;
+  }
+  /* An ArchRow leading into a themed section: that theme's top colour, with grain. */
+  .theme-edge {
+    background-color: var(--theme-from);
+    background-image: var(--grain-light);
+    background-size: 240px 240px;
+  }
+
+  /* Collection accents (design 1.2) as RGB, for the glow behind a cover (22% at most). */
+  .accent-ruby {
+    --glow: 176 33 58;
+  }
+  .accent-emerald {
+    --glow: 14 94 74;
+  }
+  .accent-pearl {
+    --glow: 233 226 211;
+  }
+  .accent-gold {
+    --glow: 201 161 74;
+  }
+  .accent-rani {
+    --glow: 194 24 91;
+  }
+  .accent-peacock {
+    --glow: 15 110 115;
+  }
+
+  /* A link stretched over its positioned ancestor (occasion bands): the whole band opens it. */
+  .stretched-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .stretched-link:focus-visible {
+    outline: none;
+  }
+  .stretched-link:focus-visible::after {
+    outline: 2px solid var(--focus);
+    outline-offset: -12px;
+  }
+
+  /* CoverHeader (design 1.10 Collection and Occasion): one photo, two layouts. Phones and tablets:
+     a 160px strip at 35% that fades into the ground, behind the title. Laptops: a gold-framed arch
+     window with the accent glowing behind it (the .framed-wide geometry). */
+  .cover-slot {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 160px;
+    opacity: 0.35;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 20%, transparent);
+    mask-image: linear-gradient(#000 20%, transparent);
+  }
+  .cover-window {
+    position: relative;
+    height: 100%;
+  }
+  .cover-picture {
+    width: 100%;
+    height: 100%;
+  }
+  .cover-glow {
+    display: none;
+  }
+  .cover-kolam {
+    position: absolute;
+    right: -170px;
+    top: -150px;
+    color: var(--accent);
+    opacity: 0.09;
+    pointer-events: none;
+  }
+  @media (min-width: 1024px) {
+    /* The frame is 1.611 times as tall as it is wide (the 28.9% finial overhang, the 4:5 photo,
+       the 7.2% base), so its width is capped by the height left on the first screen once the
+       band's 144px of padding and the 65px filter bar are counted: the bar always shows on the
+       first screen. Width and paddings both resolve 100% against the grid area. */
+    .cover-slot {
+      --cover-w: min(100%, max(240px, calc((100svh - var(--notice-h) - var(--header-h) - 209px) / 1.611)));
+      position: relative;
+      inset: auto;
+      justify-self: end;
+      width: var(--cover-w);
+      height: auto;
+      opacity: 1;
+      padding-top: calc(var(--cover-w) * 0.289);
+      padding-bottom: calc(var(--cover-w) * 0.072);
+      pointer-events: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .cover-window {
+      height: auto;
+    }
+    .cover-picture {
+      height: auto;
+      aspect-ratio: 4 / 5;
+      border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    }
+    .cover-window .framed-arch {
+      left: -7%;
+      top: -23.1%;
+      width: 114%;
+    }
+    .cover-glow {
+      display: block;
+      position: absolute;
+      inset: 6% -30% -12%;
+      pointer-events: none;
+      background-image: radial-gradient(closest-side, rgb(var(--glow) / 0.22), transparent);
+    }
+    .cover-kolam {
+      left: -150px;
+      right: auto;
+      top: auto;
+      bottom: -170px;
+    }
+  }
+
+  /* The look page's cover (design 1.10 Look page). On laptops it takes 5 columns up to 460px, and
+     its frame (1.611 times its width, as above) never outgrows the first screen once the band's
+     144px of padding is counted, so the price block and the add button stay in view at 1280×800. */
+  .look-cover {
+    width: min(70vw, 340px);
+  }
+  @media (min-width: 1024px) {
+    .look-cover {
+      width: min(100%, 460px, max(260px, calc((100svh - var(--notice-h) - var(--header-h) - 144px) / 1.611)));
+    }
+  }
+
+  /* The piece card (design 1.8). The name's link is stretched over the whole card; the heart and
+     the add button sit above it, so each stays its own tab stop. */
+  .piece-card {
+    position: relative;
+  }
+  .piece-card-link {
+    display: block;
+    margin-top: 16px;
+  }
+  .piece-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 12px;
+  }
+  .piece-card-link:focus-visible {
+    outline: none;
+  }
+  .piece-card-link:focus-visible::after {
+    outline: 2px solid var(--focus);
+    outline-offset: 6px;
+  }
+  /* Badges at the photo's top left, low enough to stay inside the arch's curve. */
+  .piece-card-badges {
+    position: absolute;
+    left: 9%;
+    top: 22%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    pointer-events: none;
+  }
+  @media (max-width: 767px) {
+    .piece-card-badges .badge {
+      height: 24px;
+      padding-inline: 8px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+  }
+  /* The heart lives in the top right corner the arch leaves free, just off the photo. (The child
+     selector outranks .heart-btn's own position: relative.) */
+  .piece-card > .piece-card-heart {
+    position: absolute;
+    right: -6px;
+    top: -6px;
+    z-index: 2;
+  }
+  .piece-card-add {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background-color: rgb(13 10 8 / 0.62);
+    color: #f7f1e6;
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .piece-card-add:active {
+    transform: scale(0.94);
+  }
+  .piece-card-add[data-in-bag] {
+    background-image: var(--gold-button);
+    color: #0d0a08;
+  }
+  .piece-card-add:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    transform: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .piece-card-add:not(:disabled):not([data-in-bag]):hover {
+      background-color: rgb(13 10 8 / 0.84);
+    }
+  }
+
+  /* The heart (design 1.8, 7.3): ink on light grounds, ivory on dark; saved is a ruby fill. */
+  .heart-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .heart-btn:active {
+    transform: scale(0.92);
+  }
+  .heart-btn-light {
+    color: #1a1410;
+  }
+  .heart-btn-light[data-on] {
+    color: #b0213a;
+  }
+  .heart-btn-dark {
+    color: #f7f1e6;
+  }
+  .heart-btn-dark[data-on] .heart-glyph path {
+    fill: #b0213a;
+  }
+  .heart-glyph {
+    display: inline-flex;
+  }
+  .heart-spark {
+    position: absolute;
+    inset: 0;
+    color: #c9a14a;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .heart-btn-light:hover {
+      background-color: rgb(226 207 178 / 0.7);
+    }
+    .heart-btn-dark:hover {
+      background-color: #241a14;
+    }
+  }
+
+  /* The story tile (design 1.10 Collection): a sandal panel holding the story in display italic.
+     On phones it is a wide panel across both columns; from tablets it is an arch the size of a
+     card's photo, so the row's photos stay in line. The type scales with the tile's width. */
+  .story-tile-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 28px;
+    border-radius: 12px;
+    background-color: #eadbc4;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+    text-align: center;
+    container-type: inline-size;
+  }
+  .story-tile-panel p {
+    font-size: clamp(22px, 6.2cqi, 28px);
+    line-height: 1.2;
+  }
+  .story-tile-arch {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .story-tile-panel {
+      aspect-ratio: 4 / 5;
+      padding: 24% 13% 14%;
+      border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    }
+    /* --story-size follows the story's length (PieceGrid), so a short story fills the arch. The
+       14px floor (the `small` size) lets the longest story the schema allows (160 characters) fit
+       the narrowest tile, 212px wide at 1024px. */
+    .story-tile-panel p {
+      font-size: clamp(14px, var(--story-size, 7.4cqi), 30px);
+      line-height: 1.18;
+    }
+    .story-tile-arch {
+      display: block;
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      width: calc(100% - 20px);
+    }
+  }
+
+  /* The filter bar (design 1.10 Collection): sticky at the top of the grid section, under the
+     header. Below 1024px it moves to the top edge while the phone header is tucked away. */
+  .filter-bar {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    background-color: #f7f1e6;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+    border-bottom: 1px solid rgb(26 20 16 / 0.1);
+  }
+  @media (max-width: 1023px) {
+    .filter-bar[data-header-hidden] {
+      top: env(safe-area-inset-top);
+    }
+  }
+  .filter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 16px 12px;
+    border-radius: 999px;
+    font: 500 14px/1 var(--font-sans);
+    color: #1a1410;
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.25);
+    cursor: pointer;
+  }
+  .filter-button[data-active] {
+    box-shadow: inset 0 0 0 1.5px #1a1410;
+  }
+  .filter-button-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 6px;
+    border-radius: 999px;
+    background-color: #1a1410;
+    color: #f7f1e6;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .filter-chevron {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .filter-button.is-open .filter-chevron {
+    transform: rotate(180deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .filter-button:not([data-active]):hover {
+      box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.55);
+    }
+  }
+  /* The laptop popovers: opacity and a 6px drop, 180ms (design 7.3). */
+  .filter-popover {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    width: max-content;
+    min-width: 240px;
+    max-width: min(460px, 70vw);
+    padding: 16px;
+    border-radius: 12px;
+    background-color: #f7f1e6;
+    box-shadow:
+      0 0 0 1px rgb(26 20 16 / 0.08),
+      0 1px 0 rgb(26 20 16 / 0.06),
+      0 18px 40px -18px rgb(58 11 20 / 0.28);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 180ms;
+  }
+  .filter-popover[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  /* The phone and tablet "Filter and sort" button: a small noir pill on ivory. */
+  .filter-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding-inline: 16px 20px;
+    border-radius: 999px;
+    background-color: #1a1410;
+    color: #f7f1e6;
+    font: 600 14px/1 var(--font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .filter-trigger:active {
+    transform: scale(0.97);
+  }
+  .sort-select {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 44px;
+    padding: 0 44px 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.25);
+    font: 500 14px/1 var(--font-sans);
+    color: #1a1410;
+    cursor: pointer;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sort-select:hover {
+      box-shadow: inset 0 0 0 1px rgb(26 20 16 / 0.55);
+    }
+  }
+
+  /* The filter sheet (design 1.10 Collection): a bottom sheet with a fixed head and footer. */
+  .sheet-handle {
+    display: block;
+    flex-shrink: 0;
+    width: 36px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 999px;
+    background-color: rgb(26 20 16 / 0.2);
+  }
+  .filter-sheet-head {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px max(var(--margin), env(safe-area-inset-right)) 6px max(var(--margin), env(safe-area-inset-left));
+    border-bottom: 1px solid rgb(26 20 16 / 0.1);
+  }
+  .filter-sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px max(var(--margin), env(safe-area-inset-right)) 24px max(var(--margin), env(safe-area-inset-left));
+  }
+  .filter-group {
+    min-width: 0;
+    margin: 0;
+    padding: 20px 0 0;
+    border: 0;
+  }
+  .filter-group + .filter-group {
+    margin-top: 20px;
+    border-top: 1px solid rgb(26 20 16 / 0.1);
+  }
+  .filter-group legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+  }
+  .filter-group legend + * {
+    clear: both;
+  }
+  .filter-sheet-footer {
+    flex-shrink: 0;
+    padding: 12px max(var(--margin), env(safe-area-inset-right)) 12px max(var(--margin), env(safe-area-inset-left));
+    border-top: 1px solid rgb(26 20 16 / 0.1);
+  }
+  .radio-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    cursor: pointer;
+  }
+  .radio-row input {
+    -webkit-appearance: none;
+    appearance: none;
+    display: grid;
+    flex-shrink: 0;
+    place-content: center;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px rgb(26 20 16 / 0.45);
+    cursor: pointer;
+  }
+  .radio-row input::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background-color: #1a1410;
+    transform: scale(0);
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .radio-row input:checked {
+    box-shadow: inset 0 0 0 1.5px #1a1410;
+  }
+  .radio-row input:checked::before {
+    transform: scale(1);
+  }
+
+  /* Pieces as coins (design 1.10 Home §5): overlapping 48px rounds with a hairline between them. */
+  .coin-row {
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+  }
+  .coin {
+    position: relative;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    margin-left: -10px;
+    border-radius: 999px;
+  }
+  .coin-row-light .coin {
+    box-shadow:
+      0 0 0 2px #eadbc4,
+      0 0 0 3px rgb(122 90 34 / 0.45);
+  }
+  .coin-row-dark .coin {
+    box-shadow:
+      0 0 0 2px rgb(13 10 8 / 0.55),
+      0 0 0 3px rgb(243 222 154 / 0.45);
+  }
+  .coin-dot {
+    position: absolute;
+    right: -1px;
+    top: -1px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background-color: #b0213a;
+    box-shadow: 0 0 0 2px #eadbc4;
+  }
+  .coin-row-dark .coin-dot {
+    box-shadow: 0 0 0 2px #0d0a08;
+  }
+
+  /* The saving on dark grounds (review finding 7): an emerald pill with ivory text, 6.87:1. */
+  .saving-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding-inline: 12px;
+    border-radius: 999px;
+    background-color: #0e5e4a;
+    color: #f7f1e6;
+    font: 650 13px/1 var(--font-sans);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* Look cards (design 1.10 Home §5, Looks index): sandal cards in the looks pattern. Below 1024px
+     every card stacks; on laptops the first is a tall shrine, the next two sit beside their
+     covers, and the fourth runs the full row. A lone look takes the row from 768px. */
+  .look-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 16px 24px;
+    border-radius: 12px;
+    background-color: #eadbc4;
+    background-image: var(--grain-dark);
+    background-size: 240px 240px;
+    box-shadow:
+      0 1px 0 rgb(26 20 16 / 0.06),
+      0 18px 40px -18px rgb(58 11 20 / 0.28);
+  }
+  .look-card-body {
+    margin-top: 20px;
+    padding-inline: 4px;
+  }
+  .look-card-link {
+    display: block;
+  }
+  .look-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+  }
+  .look-card-link:focus-visible {
+    outline: none;
+  }
+  .look-card-link:focus-visible::after {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+  @media (min-width: 768px) {
+    .look-card {
+      padding: 20px 20px 28px;
+    }
+    .look-card-solo {
+      flex-direction: row;
+      align-items: center;
+      gap: 40px;
+      padding: 28px;
+    }
+    .look-card-solo .look-card-cover {
+      width: 40%;
+      max-width: 340px;
+      flex-shrink: 0;
+    }
+    .look-card-solo .look-card-body {
+      margin-top: 0;
+    }
+  }
+  @media (min-width: 1024px) {
+    .look-card-tall {
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+    }
+    .look-card-tall .look-card-cover {
+      width: min(54%, 400px);
+    }
+    .look-card-tall .look-card-body {
+      margin-top: 28px;
+    }
+    .look-card-tall .coin-row,
+    .look-card-tall .look-price {
+      justify-content: center;
+    }
+    .look-card-stacked {
+      flex-direction: row;
+      align-items: center;
+      gap: 28px;
+      padding: 24px;
+    }
+    .look-card-stacked .look-card-cover {
+      width: 40%;
+      flex-shrink: 0;
+    }
+    .look-card-wide,
+    .look-card-solo {
+      flex-direction: row;
+      align-items: center;
+      gap: 56px;
+      padding: 40px;
+    }
+    .look-card-wide .look-card-cover,
+    .look-card-solo .look-card-cover {
+      width: 30%;
+      max-width: 340px;
+      flex-shrink: 0;
+    }
+    .look-card-stacked .look-card-body,
+    .look-card-wide .look-card-body {
+      margin-top: 0;
+    }
+  }
+
+  /* The Collections index lookbook (design 1.10): the accent glows behind each cover and comes up
+     on hover; the outline numeral sits centred on an ivory disc over the arch on phones, and over
+     the arch's top left, half outside it, from tablets up. */
+  .lookbook-glow {
+    position: absolute;
+    inset: -6% -16% -2%;
+    pointer-events: none;
+    background-image: radial-gradient(closest-side, rgb(var(--glow) / 0.22), transparent);
+    opacity: 0.55;
+    transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lookbook-card:hover .lookbook-glow {
+      opacity: 1;
+    }
+  }
+  .lookbook-numeral {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 1.75em;
+    height: 1.75em;
+    border-radius: 999px;
+    background-color: #f7f1e6;
+    transform: translate(-50%, -42%);
+  }
+  @media (min-width: 768px) {
+    .lookbook-numeral {
+      left: -0.3em;
+      top: 9%;
+      display: block;
+      width: auto;
+      height: auto;
+      background: none;
+      transform: none;
+    }
+  }
+
+  /* The occasions index (review finding 10): one full-width band per occasion. */
+  .occasion-band {
+    overflow: hidden;
+  }
+  .occasion-band-photo {
+    width: min(62vw, 290px);
+  }
+  .occasion-band-kolam {
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    max-width: none;
+    color: var(--accent);
+    opacity: 0.08;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+  @media (min-width: 1024px) {
+    .occasion-band-photo {
+      width: min(36vh, 340px);
+    }
+  }
+
+  /* "Other collections" (design 1.10 Collection): a snap row whose cards line up with the content
+     column and run to the screen edge. */
+  .snap-row {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--margin), env(safe-area-inset-left));
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .snap-row::-webkit-scrollbar {
+    display: none;
+  }
+  .snap-row-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    padding-inline: max(var(--margin), env(safe-area-inset-left)) max(var(--margin), env(safe-area-inset-right));
+  }
+  .snap-row-item {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 1024px) {
+    .snap-row {
+      scroll-padding-inline: max(var(--margin), calc((100% - 1280px) / 2));
+    }
+    .snap-row-track {
+      gap: 24px;
+      /* % of the scroller's width, so the first card lines up with the 1280px content column. */
+      padding-inline: max(var(--margin), calc((100% - 1280px) / 2));
+    }
+  }
+
+  /* A page action bar in the phone BottomStack (design 1.7): 64px, on the tab bar. */
+  .action-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 64px;
+    padding: 8px max(var(--margin), env(safe-area-inset-right)) 8px max(var(--margin), env(safe-area-inset-left));
+    background-color: rgb(13 10 8 / 0.96);
+    border-top: 1px solid rgb(243 222 154 / 0.14);
+  }
+  .action-bar .btn {
+    min-height: 48px;
+  }
+
+  .count-badge-ruby {
+    background-color: #b0213a;
+    color: #f7f1e6;
+  }
 }
 
 /* CSS loops and their calm variants (design 7.1, 7.3). DEV ?motion=reduce sets data-motion too, so
@@ -1269,7 +2111,8 @@
   opacity: 0;
 }
 :root[data-motion="calm"] .menu-panel,
-:root[data-motion="calm"] .more-panel {
+:root[data-motion="calm"] .more-panel,
+:root[data-motion="calm"] .filter-popover {
   transform: none;
 }
 :root[data-motion="calm"] .site-header-bg {

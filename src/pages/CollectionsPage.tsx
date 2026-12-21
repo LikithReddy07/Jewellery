@@ -1,39 +1,45 @@
-import { catalog, collectionStats } from "../config/catalog";
+import { catalog } from "../config/catalog";
+import { CollectionCard } from "../components/catalogue/CollectionCard";
 import { HeaderBand } from "../components/layout/HeaderBand";
-import { IconArrowRight } from "../components/ui/icons";
-import { PageLink } from "../components/ui/PageLink";
-import { Picture } from "../components/ui/Picture";
 import { copy, plural } from "../lib/copy";
-import { SIZES } from "../lib/images";
+import { cx } from "../lib/cx";
 
-// The collections index (design 1.10). Numbered collections from the catalog; the catalogue
-// increment turns this into the staggered lookbook rows.
+// The collections index (design 1.10): a lookbook, not a grid.
+// - Laptop: rows of two collections in `order`. Rows alternate a 7-column and a 5-column card and
+//   swap sides every row (7 + 5, then 5 + 7); the 5-column card starts 128px lower, so the page
+//   reads as a staggered spread. A last row with one collection holds a 7-column card on the
+//   row's start side.
+// - Tablet: two equal cards per row, every second one 64px lower.
+// - Phone: one full-width arch card per collection.
+
+/** Grid placement for the card at `i`: the tablet stagger, then the laptop spans and stagger. */
+function placement(i: number, count: number): { className: string; wide: boolean } {
+  const row = Math.floor(i / 2);
+  const first = i % 2 === 0;
+  const alone = first && i === count - 1;
+  const wide = alone || (row % 2 === 0 ? first : !first);
+  return {
+    wide,
+    className: cx(!first && "md:mt-s10", wide ? "lg:col-span-7 lg:mt-0" : "lg:col-span-5 lg:mt-s13", alone && "lg:col-start-1"),
+  };
+}
 
 export default function CollectionsPage() {
+  const { collections } = catalog;
   return (
     <>
-      <HeaderBand kicker={copy.nav.collections} title={plural(catalog.collections.length, ...copy.collections.count)} sub={copy.pages.collectionsSub} />
-      <section data-surface="light" className="surface-ivory">
-        <ol className="wrap grid gap-s11 py-s11 md:grid-cols-2 md:gap-x-s6 lg:py-s13">
-          {catalog.collections.map((c, i) => (
-            <li key={c.slug} className="md:even:mt-s10">
-              <PageLink to={`/${c.path}`} className="group block">
-                <span className="relative block">
-                  <Picture photo={c.cover} sizes={SIZES.collectionCard} className="arch block aspect-[4/5] w-full" />
-                  <span aria-hidden="true" className="numeral-outline absolute -left-s2 -top-s6">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </span>
-                <h2 className="t-title mt-s6 text-ink">{c.name}</h2>
-                <p className="t-lead mt-s3 max-w-[38ch] text-ink-2">{c.story}</p>
-                <p className="t-small mt-s4 text-ink-2">{collectionStats(c)}</p>
-                <span className="link-light t-small mt-s4 inline-flex min-h-[44px] items-center gap-s2">
-                  {copy.pages.seeCollection}
-                  <IconArrowRight size={16} />
-                </span>
-              </PageLink>
-            </li>
-          ))}
+      <HeaderBand tall kicker={copy.nav.collections} title={plural(collections.length, ...copy.collections.count)} sub={copy.pages.collectionsSub} />
+      <section data-surface="light" className="surface-ivory overflow-hidden">
+        {/* The accent glows reach past the content column; the section keeps them off the scroll width. */}
+        <ol className="wrap grid gap-y-s11 pb-s12 pt-s11 md:grid-cols-2 md:gap-x-s5 md:gap-y-s12 lg:grid-cols-12 lg:gap-x-s6 lg:gap-y-s12 lg:pb-s14 lg:pt-s13">
+          {collections.map((c, i) => {
+            const { className, wide } = placement(i, collections.length);
+            return (
+              <li key={c.slug} className={className}>
+                <CollectionCard collection={c} index={i + 1} wide={wide} />
+              </li>
+            );
+          })}
         </ol>
       </section>
     </>

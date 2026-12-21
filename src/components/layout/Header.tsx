@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { site } from "../../config/catalog";
 import { copy, fill, plural } from "../../lib/copy";
@@ -7,12 +7,14 @@ import { useCalmMotion } from "../../lib/motion";
 import { LAPTOP, matchesNow } from "../../lib/useMediaQuery";
 import { enquiryText, waUrl } from "../../lib/whatsapp";
 import { useBag } from "../../state/bag-context";
+import { useSaved } from "../../state/saved-context";
 import { useUi } from "../../state/ui-context";
 import { CountBadge } from "../ui/CountBadge";
 import { ExternalLink } from "../ui/ExternalLink";
 import { IconHeart, IconMenu, IconPotli, IconWhatsApp } from "../ui/icons";
 import { PageLink } from "../ui/PageLink";
 import { CollectionsMenu, MoreMenu } from "./CollectionsMenu";
+import { headerVisibility } from "./header-events";
 import { MENU_SHEET_ID } from "./MobileMenu";
 
 // The site header (design 1.10 Shell). Sticky, in normal flow, its height from --header-h.
@@ -50,11 +52,15 @@ export function Header() {
   const { pathname } = useLocation();
   const calm = useCalmMotion();
   const { count } = useBag();
+  const saved = useSaved();
   const { openOverlay, isOpen } = useUi();
   const header = useRef<HTMLElement>(null);
   const home = pathname === "/";
   const [solid, setSolid] = useState(!home);
   const [hidden, setHidden] = useState(false);
+
+  // The sticky filter bar follows the header (header-events.ts), starting in this same frame.
+  useLayoutEffect(() => headerVisibility.set(hidden), [hidden]);
   const menuOpen = isOpen("menu");
   const chat = waUrl(site.contact.whatsapp, enquiryText(site.brand.name));
   const folded = [
@@ -124,8 +130,16 @@ export function Header() {
             <IconWhatsApp size={20} />
             <span>{copy.shell.chat}</span>
           </ExternalLink>
-          <PageLink to="/saved/" aria-current={pathname === "/saved/" ? "page" : undefined} aria-label={copy.nav.saved} className="header-icon">
-            <IconHeart size={22} />
+          <PageLink
+            to="/saved/"
+            aria-current={pathname === "/saved/" ? "page" : undefined}
+            aria-label={plural(saved.count, ...copy.saved.buttonName)}
+            className="header-icon"
+          >
+            <span className="relative">
+              <IconHeart size={22} />
+              <CountBadge count={saved.count} tone="ruby" className="absolute -right-2.5 -top-1.5" />
+            </span>
           </PageLink>
           <PageLink
             to="/bag/"

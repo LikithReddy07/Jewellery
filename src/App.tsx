@@ -8,6 +8,7 @@ import { CalmMotionContext, usePrefersReducedMotion } from "./lib/motion";
 import { PAGE_ROUTES, routeLoaders, type PageKey } from "./lib/prefetch";
 import { BagProvider } from "./state/BagProvider";
 import type { PreviewParams } from "./state/preview-params";
+import { SavedProvider } from "./state/SavedProvider";
 import { UiProvider } from "./state/UiProvider";
 
 // Every page is its own lazy chunk (design 3.2), loaded through the same functions the prefetches
@@ -60,20 +61,24 @@ function App({ preview }: AppProps) {
       <LazyMotion features={domAnimation} strict>
         <CalmMotionContext.Provider value={calm}>
           <BrowserRouter basename={basename}>
+            {/* UiProvider sits outside the stores (design 3.2 draws it inside), because both
+                stores confirm changes with its toasts and live region. */}
             <UiProvider>
-              <BagProvider>
-                <GoldDefs />
-                <AppShell
-                  routes={routes}
-                  dev={
-                    LazyDevPanel && (
-                      <Suspense fallback={null}>
-                        <LazyDevPanel preview={preview} />
-                      </Suspense>
-                    )
-                  }
-                />
-              </BagProvider>
+              <SavedProvider>
+                <BagProvider>
+                  <GoldDefs />
+                  <AppShell
+                    routes={routes}
+                    dev={
+                      LazyDevPanel && (
+                        <Suspense fallback={null}>
+                          <LazyDevPanel preview={preview} />
+                        </Suspense>
+                      )
+                    }
+                  />
+                </BagProvider>
+              </SavedProvider>
             </UiProvider>
           </BrowserRouter>
         </CalmMotionContext.Provider>

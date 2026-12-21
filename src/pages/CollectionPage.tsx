@@ -1,46 +1,41 @@
+import { useMemo } from "react";
 import { useParams } from "react-router";
-import { catalog, collectionBySlug, collectionStats, pieceByCode } from "../config/catalog";
-import { HeaderBand } from "../components/layout/HeaderBand";
-import { PieceTile } from "../components/catalogue/PieceTile";
+import { catalog, collectionBySlug, collectionStats, pieceByCode, site } from "../config/catalog";
+import { CollectionCard } from "../components/catalogue/CollectionCard";
+import { PieceBrowser } from "../components/catalogue/PieceBrowser";
+import { CoverHeader } from "../components/layout/CoverHeader";
 import { ButtonLink } from "../components/ui/Button";
 import { EmptyState } from "../components/ui/EmptyState";
-import { PageLink } from "../components/ui/PageLink";
-import { copy } from "../lib/copy";
-import { SIZES } from "../lib/images";
+import { copy, fill } from "../lib/copy";
 import NotFoundPage from "./NotFoundPage";
 
-// One collection (design 1.10). Its pieces from the catalog; filters, sort and the story tile
-// arrive with the catalogue increment.
+// One collection (design 1.10 Collection): the noir header band with the cover, the sticky filter
+// bar and the grid with its story tile (PieceBrowser), then "Other collections" as a snap row.
 
 export default function CollectionPage() {
   const { slug = "" } = useParams();
   const collection = collectionBySlug(slug);
+  const pieces = useMemo(() => (collection ? collection.pieceCodes.flatMap((code) => pieceByCode(code) ?? []) : []), [collection]);
   if (!collection) return <NotFoundPage />;
-  const pieces = collection.pieceCodes.flatMap((code) => pieceByCode(code) ?? []);
   const others = catalog.collections.filter((c) => c.slug !== collection.slug);
+  const rental = fill(copy.collection.rental, { n: site.booking.rentalDays });
 
   return (
     <>
-      <HeaderBand
-        kicker={copy.nav.collections}
+      <CoverHeader
+        accent={collection.accent}
+        crumbs={[{ label: copy.nav.home, to: "/" }, { label: copy.nav.collections, to: "/collections/" }, { label: collection.name }]}
         title={collection.name}
-        sub={collection.story}
-        photo={{ photo: collection.cover, sizes: SIZES.headerCover }}
-      >
-        <p className="t-small text-gold-ink">{collectionStats(collection)}</p>
-      </HeaderBand>
+        lead={collection.story}
+        meta={`${collectionStats(collection)} · ${rental}`}
+        photo={collection.cover}
+      />
 
-      <section data-surface="light" className="surface-ivory">
-        <div className="wrap py-s11 lg:py-s12">
-          {pieces.length > 0 ? (
-            <ul className="grid grid-cols-2 gap-x-s3 gap-y-s9 md:grid-cols-3 lg:gap-x-s6">
-              {pieces.map((p) => (
-                <li key={p.code}>
-                  <PieceTile piece={p} />
-                </li>
-              ))}
-            </ul>
-          ) : (
+      <section data-surface="light" className="surface-ivory relative">
+        {pieces.length > 0 ? (
+          <PieceBrowser pieces={pieces} story={collection.story} />
+        ) : (
+          <div className="wrap py-s12 lg:py-s13">
             <EmptyState
               title={copy.collection.empty}
               actions={
@@ -49,26 +44,28 @@ export default function CollectionPage() {
                 </ButtonLink>
               }
             />
-          )}
-
-          {others.length > 0 && (
-            <nav aria-labelledby="other-collections" className="mt-s12 border-t border-ink/15 pt-s8">
-              <h2 id="other-collections" className="t-heading text-ink">
-                {copy.pages.otherCollections}
-              </h2>
-              <ul className="mt-s4 flex flex-wrap gap-x-s6">
-                {others.map((c) => (
-                  <li key={c.slug}>
-                    <PageLink to={`/${c.path}`} className="link-light t-body inline-flex min-h-[44px] items-center">
-                      {c.name}
-                    </PageLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
-        </div>
+          </div>
+        )}
       </section>
+
+      {others.length > 0 && (
+        <section data-surface="light" aria-labelledby="other-collections" className="surface-ivory border-t border-ink/10">
+          <div className="wrap pt-s11 lg:pt-s12">
+            <h2 id="other-collections" className="t-title text-ink">
+              {copy.pages.otherCollections}
+            </h2>
+          </div>
+          <div role="region" aria-labelledby="other-collections" tabIndex={0} className="snap-row mt-s7 pb-s12 lg:mt-s8 lg:pb-s13">
+            <ul className="snap-row-track">
+              {others.map((c) => (
+                <li key={c.slug} className="snap-row-item w-[160px] lg:w-[200px]">
+                  <CollectionCard collection={c} variant="compact" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </>
   );
 }

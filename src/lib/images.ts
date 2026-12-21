@@ -13,6 +13,15 @@ export const SIZES = {
   grid: "(min-width: 1024px) 23vw, (min-width: 768px) 30vw, 46vw",
   /** Collection cards. */
   collectionCard: "(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw",
+  /** The Collections index lookbook: 7-column and 5-column cards on laptops, two per row on tablets. */
+  lookbookWide: "(min-width: 1024px) 51vw, (min-width: 768px) 45vw, 90vw",
+  lookbookNarrow: "(min-width: 1024px) 36vw, (min-width: 768px) 45vw, 90vw",
+  /** The "Other collections" row. */
+  compactCard: "(min-width: 1024px) 200px, 160px",
+  /** Look cards in the looks pattern. */
+  lookCard: "(min-width: 1024px) 28vw, (min-width: 768px) 45vw, 90vw",
+  /** The arch photo in an occasion's band on the Occasions index. */
+  band: "(min-width: 1024px) 24vw, 64vw",
   /** The laptop Collections menu and the menu sheet: 96px arch thumbnails, so the 240w variant. */
   menuThumb: "96px",
   /** Thumbnails in the bag. */
