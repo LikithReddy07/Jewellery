@@ -3,8 +3,9 @@
   "name": "Kasu & Mango Malas",
   "story": "Long malas of coins and mangoes that sit right on a pattu saree.",
   "cover": {
-    "src": "photos/kasu-mango/lakshmi-kasu-haram-1.webp",
-    "alt": "Illustration of a long gold haram of Lakshmi coins (placeholder)"
+    "src": "photos/kasu-mango/gold-bead-pendant-chain-1.webp",
+    "alt": "Gold bead chain with a round domed pendant and a fringe of pink and green beads, on black",
+    "credit": "Photo: Vaibhav Nagare on Unsplash (placeholder)"
   },
   "accent": "gold",
   "order": 20,

@@ -1,0 +1,24 @@
+{
+  "code": "KN-H018",
+  "slug": "ruby-pendant-pearl-haram",
+  "name": "Ruby Pendant Pearl Haram",
+  "collection": "kasu-mango",
+  "type": "long-haram",
+  "styles": ["guttapusalu", "ad-cz"],
+  "occasions": ["muhurtham", "reception"],
+  "stones": ["pearl", "ruby", "white"],
+  "photos": [
+    {
+      "src": "photos/kasu-mango/ruby-pendant-pearl-haram-1.webp",
+      "alt": "Gold haram edged with pearl drops, with a white-stone pendant around a ruby, on red",
+      "credit": "Photo: NEXARO STUDIO on Unsplash (placeholder)"
+    }
+  ],
+  "rent": 1999,
+  "extraDayRent": 339,
+  "deposit": 6000,
+  "description": "A woven gold haram with pearl drops all along its edge, and a pendant of white stones around one ruby. Wear it on its own over a reception saree.",
+  "available": true,
+  "addedOn": "2026-11-15",
+  "demo": true
+}

@@ -1,0 +1,24 @@
+{
+  "code": "KN-S010",
+  "slug": "starlight-ad-set",
+  "name": "Starlight AD Set",
+  "collection": "reception-ad",
+  "type": "full-set",
+  "styles": ["ad-cz"],
+  "occasions": ["reception", "engagement"],
+  "stones": ["white"],
+  "photos": [
+    {
+      "src": "photos/reception-ad/starlight-ad-set-1.webp",
+      "alt": "Illustration of an AD necklace set with white stones (placeholder)"
+    }
+  ],
+  "rent": 2499,
+  "extraDayRent": 419,
+  "deposit": 7500,
+  "includes": ["Necklace", "Earrings", "Maang tikka"],
+  "description": "A necklace, earrings and a maang tikka in white AD stones. Every stone catches the stage lights at the reception.",
+  "available": true,
+  "addedOn": "2026-11-15",
+  "demo": true
+}

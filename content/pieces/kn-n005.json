@@ -1,0 +1,30 @@
+{
+  "code": "KN-N005",
+  "slug": "gold-bead-pendant-chain",
+  "name": "Gold Bead Pendant Chain",
+  "collection": "kasu-mango",
+  "type": "necklace",
+  "styles": ["antique"],
+  "occasions": ["festivals", "seemantham"],
+  "stones": ["ruby"],
+  "photos": [
+    {
+      "src": "photos/kasu-mango/gold-bead-pendant-chain-1.webp",
+      "alt": "Gold bead chain with a round domed pendant and a fringe of pink and green beads, on black",
+      "credit": "Photo: Vaibhav Nagare on Unsplash (placeholder)"
+    },
+    {
+      "src": "photos/kasu-mango/gold-bead-pendant-chain-2.webp",
+      "alt": "Gold bead chain with a round pendant, worn over pale lilac silk",
+      "credit": "Photo: Vaibhav Nagare on Unsplash (placeholder)"
+    }
+  ],
+  "rent": 499,
+  "extraDayRent": 89,
+  "deposit": 1500,
+  "description": "Strands of small gold beads and a round domed pendant with a ruby at the centre and a fringe of pink and green beads. Light enough for a three-hour pooja.",
+  "badges": ["featherlight"],
+  "available": true,
+  "addedOn": "2026-10-18",
+  "demo": true
+}

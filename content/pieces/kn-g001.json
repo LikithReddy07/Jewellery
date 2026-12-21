@@ -1,0 +1,24 @@
+{
+  "code": "KN-G001",
+  "slug": "grooms-pearl-mala",
+  "name": "Groom's Pearl Mala",
+  "collection": "kasu-mango",
+  "type": "groom-mala",
+  "styles": ["ad-cz"],
+  "occasions": ["muhurtham", "reception"],
+  "stones": ["pearl", "white"],
+  "photos": [
+    {
+      "src": "photos/kasu-mango/grooms-pearl-mala-1.webp",
+      "alt": "Three-strand mala of cream and grey pearls with crystal spacers, on black",
+      "credit": "Photo: Andrea Guidera on Unsplash (placeholder)"
+    }
+  ],
+  "rent": 899,
+  "extraDayRent": 149,
+  "deposit": 3000,
+  "description": "Three strands of cream and grey pearls with small crystal spacers. It sits over a sherwani or a silk kurta and matches the bride's pearls in the photos.",
+  "available": true,
+  "addedOn": "2026-11-22",
+  "demo": true
+}

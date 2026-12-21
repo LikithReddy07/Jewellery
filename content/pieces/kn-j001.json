@@ -1,0 +1,25 @@
+{
+  "code": "KN-J001",
+  "slug": "jada-billa-kunjalam",
+  "name": "Jada Billa with Kunjalam",
+  "localNames": ["Jada billa", "Jadanagam"],
+  "collection": "dance",
+  "type": "jada-billa",
+  "styles": ["temple"],
+  "occasions": ["arangetram", "half-saree"],
+  "stones": ["ruby"],
+  "photos": [
+    {
+      "src": "photos/dance/jada-billa-kunjalam-1.webp",
+      "alt": "Illustration of a jada billa with ruby stones and a kunjalam tassel (placeholder)"
+    }
+  ],
+  "rent": 699,
+  "extraDayRent": 119,
+  "deposit": 2000,
+  "description": "Seven gold discs that run down the braid, a ruby in each, with a kunjalam tassel at the end. It pins in at the top and stays put through a full margam.",
+  "badges": ["dance-ready"],
+  "available": true,
+  "addedOn": "2026-10-11",
+  "demo": true
+}

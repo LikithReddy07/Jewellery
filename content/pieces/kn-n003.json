@@ -1,0 +1,31 @@
+{
+  "code": "KN-N003",
+  "slug": "ruby-kemp-choker",
+  "name": "Ruby Kemp Choker",
+  "localNames": ["Choker", "Addigai", "Kanti"],
+  "collection": "temple-kemp",
+  "type": "necklace",
+  "styles": ["temple", "kemp"],
+  "occasions": ["half-saree", "engagement", "festivals"],
+  "stones": ["ruby"],
+  "photos": [
+    {
+      "src": "photos/temple-kemp/ruby-kemp-choker-1.webp",
+      "alt": "Gold kemp necklace with ruby-pink stones and matching earrings on black",
+      "credit": "Photo: Vaibhav Nagare on Unsplash (placeholder)"
+    },
+    {
+      "src": "photos/temple-kemp/ruby-kemp-choker-2.webp",
+      "alt": "Gold kemp choker with ruby-pink stones and a fringe of gold drops, on dark blue",
+      "credit": "Photo: Vaibhav Nagare on Unsplash (placeholder)"
+    }
+  ],
+  "rent": 899,
+  "extraDayRent": 149,
+  "deposit": 3000,
+  "includes": ["Choker", "Pair of matching earrings"],
+  "description": "Ruby-pink kemp stones in a row of gold flowers, each with a small gold drop below. The matching earrings come with it. It sits close at the neck, so it shows above any blouse.",
+  "available": true,
+  "addedOn": "2026-10-04",
+  "demo": true
+}

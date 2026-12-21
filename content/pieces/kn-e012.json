@@ -1,0 +1,24 @@
+{
+  "code": "KN-E012",
+  "slug": "ruby-drop-earrings",
+  "name": "Ruby Drop Earrings",
+  "collection": "reception-ad",
+  "type": "earrings",
+  "styles": ["victorian", "ad-cz"],
+  "occasions": ["reception", "engagement"],
+  "stones": ["ruby", "white"],
+  "photos": [
+    {
+      "src": "photos/reception-ad/ruby-drop-earrings-1.webp",
+      "alt": "Drop earrings with ruby-red teardrops ringed in white stones, on dark wood",
+      "credit": "Photo: fatemeh zakeri on Unsplash (placeholder)"
+    }
+  ],
+  "rent": 499,
+  "extraDayRent": 89,
+  "deposit": 1500,
+  "description": "A ruby-red teardrop ringed with white stones, hanging from a small ruby stud. Long enough to show with your hair up or down.",
+  "available": true,
+  "addedOn": "2026-11-15",
+  "demo": true
+}

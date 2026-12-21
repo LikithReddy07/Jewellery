@@ -1,0 +1,16 @@
+{
+  "slug": "engagement",
+  "name": "Engagement",
+  "localName": "Nischitartham · Nichayathartham",
+  "blurb": "Rings, both families and a lot of photos. A choker and jhumkas that look right on the stage and up close.",
+  "image": {
+    "src": "photos/temple-kemp/ruby-kemp-choker-2.webp",
+    "alt": "Gold kemp choker with ruby-pink stones and a fringe of gold drops, on dark blue",
+    "credit": "Photo: Vaibhav Nagare on Unsplash (placeholder)"
+  },
+  "bookingPhrase": "my engagement",
+  "theme": "rani",
+  "order": 20,
+  "featured": false,
+  "demo": true
+}

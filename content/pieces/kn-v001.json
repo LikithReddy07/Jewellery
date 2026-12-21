@@ -1,0 +1,25 @@
+{
+  "code": "KN-V001",
+  "slug": "lakshmi-vaddanam",
+  "name": "Lakshmi Vaddanam",
+  "localNames": ["Vaddanam", "Oddiyanam", "Kamarbandh"],
+  "collection": "temple-kemp",
+  "type": "vaddanam",
+  "styles": ["temple", "kemp"],
+  "occasions": ["muhurtham", "half-saree", "seemantham"],
+  "stones": ["ruby", "emerald"],
+  "photos": [
+    {
+      "src": "photos/temple-kemp/lakshmi-vaddanam-1.webp",
+      "alt": "Illustration of a gold vaddanam with ruby and emerald stones (placeholder)"
+    }
+  ],
+  "rent": 1299,
+  "extraDayRent": 219,
+  "deposit": 4000,
+  "description": "A broad gold waist belt with Lakshmi at the centre, set with ruby and emerald kemp. The hook adjusts, so it sits right over the pleats of a pattu saree.",
+  "badges": ["bridal-favourite"],
+  "available": true,
+  "addedOn": "2026-11-08",
+  "demo": true
+}

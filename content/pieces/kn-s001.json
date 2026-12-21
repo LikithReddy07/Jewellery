@@ -1,0 +1,25 @@
+{
+  "code": "KN-S001",
+  "slug": "kemp-peacock-bridal-set",
+  "name": "Kemp Peacock Bridal Set",
+  "collection": "temple-kemp",
+  "type": "full-set",
+  "styles": ["temple", "kemp"],
+  "occasions": ["muhurtham", "engagement"],
+  "stones": ["ruby", "emerald"],
+  "photos": [
+    {
+      "src": "photos/temple-kemp/kemp-peacock-bridal-set-1.webp",
+      "alt": "Illustration of a kemp bridal necklace with ruby and emerald drops (placeholder)"
+    }
+  ],
+  "rent": 5999,
+  "extraDayRent": 999,
+  "deposit": 18000,
+  "includes": ["Peacock necklace", "Long haram", "Jhumkas", "Papidi billa", "Vaddanam", "Pair of vankis"],
+  "description": "Six pieces for the muhurtham: a peacock necklace, a long haram, jhumkas, a papidi billa, a vaddanam and a pair of vankis. Ruby and emerald kemp all through, packed in one box the evening before.",
+  "badges": ["bridal-favourite"],
+  "available": true,
+  "addedOn": "2026-10-04",
+  "demo": true
+}

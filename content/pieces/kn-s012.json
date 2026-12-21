@@ -1,0 +1,28 @@
+{
+  "code": "KN-S012",
+  "slug": "arangetram-temple-set",
+  "name": "Arangetram Temple Set, 10 pieces",
+  "localNames": ["Dance set"],
+  "collection": "dance",
+  "type": "full-set",
+  "styles": ["temple", "kemp"],
+  "occasions": ["arangetram"],
+  "stones": ["ruby", "pearl"],
+  "photos": [
+    {
+      "src": "photos/dance/arangetram-temple-set-1.webp",
+      "alt": "Illustration of a temple dance set with ruby and pearl stones (placeholder)"
+    }
+  ],
+  "rent": 3499,
+  "extraDayRent": 599,
+  "deposit": 10000,
+  "includes": ["Rakodi", "Nethi chutti", "Surya and chandra", "Jhumkas", "Mattal", "Choker", "Long haram", "Oddiyanam", "Pair of vankis", "Bangles"],
+  "description": "Everything your guru asks for, in one box. Light enough for a two-hour margam and secure enough for every adavu.",
+  "badges": ["dance-ready"],
+  "pairsWith": ["KN-J001", "KN-AN001"],
+  "available": true,
+  "addedOn": "2026-10-11",
+  "order": 10,
+  "demo": true
+}

@@ -1,0 +1,25 @@
+{
+  "code": "KN-S008",
+  "slug": "meenakari-kundan-set",
+  "name": "Meenakari Kundan Set",
+  "collection": "kundan-jadau",
+  "type": "full-set",
+  "styles": ["kundan-jadau"],
+  "occasions": ["mehendi-haldi", "sangeet"],
+  "stones": ["multi"],
+  "photos": [
+    {
+      "src": "photos/kundan-jadau/meenakari-kundan-set-1.webp",
+      "alt": "Illustration of a kundan necklace set with multicoloured stones (placeholder)"
+    }
+  ],
+  "rent": 2499,
+  "extraDayRent": 419,
+  "deposit": 7500,
+  "includes": ["Necklace", "Earrings"],
+  "description": "Kundan stones in front and painted meenakari on the back, in pink, green and white. Bright enough for the mehendi photos, light enough to dance in.",
+  "badges": ["new"],
+  "available": true,
+  "addedOn": "2026-12-13",
+  "demo": true
+}

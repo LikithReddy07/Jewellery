@@ -1,0 +1,24 @@
+{
+  "code": "KN-AN001",
+  "slug": "temple-anklets",
+  "name": "Temple Anklets",
+  "localNames": ["Pattilu", "Kolusu", "Payal"],
+  "collection": "dance",
+  "type": "anklets",
+  "styles": ["temple"],
+  "occasions": ["arangetram", "half-saree"],
+  "stones": [],
+  "photos": [
+    {
+      "src": "photos/dance/temple-anklets-1.webp",
+      "alt": "Illustration of a pair of gold anklets with a temple motif (placeholder)"
+    }
+  ],
+  "rent": 349,
+  "extraDayRent": 59,
+  "deposit": 1000,
+  "description": "A pair of gold anklets with a temple motif and a row of small bells that ring with every step of the dance.",
+  "available": false,
+  "addedOn": "2026-10-11",
+  "demo": true
+}

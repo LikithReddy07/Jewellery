@@ -1,0 +1,16 @@
+{
+  "slug": "mehendi-haldi",
+  "name": "Mehendi & haldi",
+  "localName": "Pasupu · Manjal",
+  "blurb": "An afternoon of turmeric and an evening of henna. Light, bright pieces that keep up with the dancing.",
+  "image": {
+    "src": "photos/occasions/mehendi-hands-1.webp",
+    "alt": "Hands with fresh mehendi held open, with red and silver bangles at the wrists",
+    "credit": "Photo: Ravi Sharma on Unsplash (placeholder)"
+  },
+  "bookingPhrase": "my mehendi and haldi",
+  "theme": "mehendi",
+  "order": 50,
+  "featured": false,
+  "demo": true
+}

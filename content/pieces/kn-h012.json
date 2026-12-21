@@ -6,7 +6,7 @@
   "collection": "kasu-mango",
   "type": "kasu-mala",
   "styles": ["temple", "antique"],
-  "occasions": ["muhurtham", "half-saree"],
+  "occasions": ["muhurtham", "half-saree", "festivals"],
   "stones": [],
   "photos": [
     {
@@ -19,6 +19,7 @@
   "deposit": 4000,
   "description": "Fifty-one Lakshmi coins on a long chain, the kind amma wore at her wedding. Sits right on a pattu saree and pairs with a kemp choker.",
   "badges": ["bridal-favourite"],
+  "pairsWith": ["KN-N003", "KN-E004"],
   "available": true,
   "addedOn": "2026-12-01",
   "order": 10,

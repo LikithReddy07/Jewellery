@@ -1,0 +1,24 @@
+{
+  "code": "KN-H015",
+  "slug": "mango-mala-long",
+  "name": "Mango Mala, long",
+  "localNames": ["Mamidi pindela haram", "Manga malai"],
+  "collection": "kasu-mango",
+  "type": "mango-mala",
+  "styles": ["antique", "nakshi"],
+  "occasions": ["muhurtham", "seemantham"],
+  "stones": ["ruby", "emerald"],
+  "photos": [
+    {
+      "src": "photos/kasu-mango/mango-mala-long-1.webp",
+      "alt": "Illustration of a long gold mango mala with ruby and emerald stones (placeholder)"
+    }
+  ],
+  "rent": 1799,
+  "extraDayRent": 299,
+  "deposit": 5000,
+  "description": "A long mala of gold mangoes, each with a ruby or an emerald at its heart. It falls below the waist, the way the old mamidi pindela harams do.",
+  "available": true,
+  "addedOn": "2026-10-18",
+  "demo": true
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "sangeet",
+  "name": "Sangeet",
+  "blurb": "A night of songs and dancing. Kundan and jadau that light up in the photos and stay put through every dance.",
+  "image": {
+    "src": "photos/kundan-jadau/jadau-rani-haar-set-1.webp",
+    "alt": "Jadau choker and long rani haar of green beads and pearls, worn with a mint green saree",
+    "credit": "Photo: Ardy Arjun on Unsplash (placeholder)"
+  },
+  "bookingPhrase": "my sangeet",
+  "theme": "peacock",
+  "order": 40,
+  "featured": false,
+  "demo": true
+}

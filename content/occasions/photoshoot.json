@@ -1,0 +1,17 @@
+{
+  "slug": "photoshoot",
+  "name": "Photoshoots",
+  "localName": "Pre-wedding · Maternity · Farewell",
+  "blurb": "Pieces that look as good in a close-up as in a wide shot. For the pre-wedding shoot, the maternity shoot or a college farewell.",
+  "image": {
+    "src": "photos/antique-nakshi/surya-pendant-necklace-1.webp",
+    "alt": "Gold sun pendant with a red stone and a red drop, on a fine chain over an orange saree",
+    "credit": "Photo: M Kamran Arvi on Pexels (placeholder)"
+  },
+  "bookingPhrase": "a photoshoot",
+  "theme": "night",
+  "pulls": { "types": ["necklace", "earrings"], "styles": ["antique", "victorian"] },
+  "order": 100,
+  "featured": false,
+  "demo": true
+}

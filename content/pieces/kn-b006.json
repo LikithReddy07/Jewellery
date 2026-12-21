@@ -1,0 +1,24 @@
+{
+  "code": "KN-B006",
+  "slug": "antique-gold-bangles",
+  "name": "Antique Gold Bangles, set of 6",
+  "collection": "antique-nakshi",
+  "type": "bangles",
+  "styles": ["antique"],
+  "occasions": ["festivals", "half-saree", "seemantham"],
+  "stones": [],
+  "photos": [
+    {
+      "src": "photos/antique-nakshi/antique-gold-bangles-1.webp",
+      "alt": "A stack of ornate gold bangles on a dark, mirrored surface",
+      "credit": "Photo: Zayed Ahmed Zadu on Unsplash (placeholder)"
+    }
+  ],
+  "rent": 449,
+  "extraDayRent": 79,
+  "deposit": 1500,
+  "description": "Six gold bangles with raised, hand-chased patterns all the way round. Wear all six on one wrist, or three on each.",
+  "available": true,
+  "addedOn": "2026-11-01",
+  "demo": true
+}

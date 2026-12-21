@@ -1,0 +1,14 @@
+{
+  "slug": "reception-ad",
+  "name": "AD & Reception",
+  "story": "White stones that catch every light at the reception.",
+  "cover": {
+    "src": "photos/reception-ad/ruby-drop-earrings-1.webp",
+    "alt": "Drop earrings with ruby-red teardrops ringed in white stones, on dark wood",
+    "credit": "Photo: fatemeh zakeri on Unsplash (placeholder)"
+  },
+  "accent": "pearl",
+  "order": 50,
+  "featured": false,
+  "demo": true
+}

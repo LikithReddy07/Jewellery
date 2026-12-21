@@ -172,7 +172,7 @@ export const copy = {
     /** Shown while contact.instagram is the placeholder, so the site never links to a stranger. */
     instagramSoon: "Instagram: coming soon",
     copyright: "© 2026 {brand}",
-    credits: "Demo photos from Unsplash. Credits are in the project repository.",
+    credits: "Demo photos from Unsplash and Pexels. Credits are in the project repository.",
   },
   actions: {
     goHome: "Go home",

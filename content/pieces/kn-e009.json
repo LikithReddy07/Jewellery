@@ -1,0 +1,24 @@
+{
+  "code": "KN-E009",
+  "slug": "antique-mango-jhumkas",
+  "name": "Antique Mango Jhumkas",
+  "collection": "antique-nakshi",
+  "type": "earrings",
+  "styles": ["antique"],
+  "occasions": ["sangeet", "festivals"],
+  "stones": [],
+  "photos": [
+    {
+      "src": "photos/antique-nakshi/antique-mango-jhumkas-1.webp",
+      "alt": "Gold jhumkas with filigree mango tops and ear chains, on black cloth",
+      "credit": "Photo: Subham Hait on Unsplash (placeholder)"
+    }
+  ],
+  "rent": 449,
+  "extraDayRent": 79,
+  "deposit": 1500,
+  "description": "Filigree mango tops over small jhumka bells, with chains that hook into your hair. All gold and no stones, so they go with any saree.",
+  "available": true,
+  "addedOn": "2026-10-25",
+  "demo": true
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "antique-nakshi",
+  "name": "Antique Nakshi",
+  "story": "Matte gold with hand-chased detail. Quiet in the room, loud in photos.",
+  "cover": {
+    "src": "photos/antique-nakshi/antique-gold-bangles-1.webp",
+    "alt": "A stack of ornate gold bangles on a dark, mirrored surface",
+    "credit": "Photo: Zayed Ahmed Zadu on Unsplash (placeholder)"
+  },
+  "accent": "gold",
+  "order": 30,
+  "featured": true,
+  "demo": true
+}

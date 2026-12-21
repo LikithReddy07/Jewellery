@@ -1,0 +1,24 @@
+{
+  "code": "KN-N007",
+  "slug": "surya-pendant-necklace",
+  "name": "Surya Pendant Necklace",
+  "collection": "antique-nakshi",
+  "type": "necklace",
+  "styles": ["antique", "nakshi"],
+  "occasions": ["engagement", "festivals", "seemantham"],
+  "stones": ["ruby"],
+  "photos": [
+    {
+      "src": "photos/antique-nakshi/surya-pendant-necklace-1.webp",
+      "alt": "Gold sun pendant with a red stone and a red drop, on a fine chain over an orange saree",
+      "credit": "Photo: M Kamran Arvi on Pexels (placeholder)"
+    }
+  ],
+  "rent": 1199,
+  "extraDayRent": 199,
+  "deposit": 3500,
+  "description": "A gold sun with chased rays around a red stone, and a red drop below, on a fine chain. Small enough for every day of a festival, clear in every photo.",
+  "available": true,
+  "addedOn": "2026-10-25",
+  "demo": true
+}
