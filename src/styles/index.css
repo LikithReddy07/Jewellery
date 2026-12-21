@@ -3967,6 +3967,9 @@
     .hero-sub {
       grid-column: 1 / 7;
       grid-row: 4;
+      /* 36ch, not 34: with "one-gram" kept whole (KeepHyphens) the demo sub needs a third line at
+         34ch, which pushed the promises strip 30px below the fold at 1024x768. */
+      max-width: 36ch;
       margin-top: 28px;
     }
     .hero-ctas {
