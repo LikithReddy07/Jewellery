@@ -5,6 +5,7 @@ import { ArchRow } from "../motifs/ArchRow";
 import { Kolam } from "../motifs/Kolam";
 import { FramedPhoto } from "../ui/FramedPhoto";
 import { GoldText } from "../ui/GoldText";
+import { KeepHyphens } from "../ui/KeepHyphens";
 import { PageTitle } from "./PageTitle";
 
 // The dark band that opens a page (design 1.10: the collections, occasions, looks and saved
@@ -44,7 +45,7 @@ export function HeaderBand({ surface = "noir", kicker, title, sub, photo, next =
         <PageTitle className={cx("t-display max-w-[15em]", kicker && "mt-s5")}>
           <GoldText>{title}</GoldText>
         </PageTitle>
-        {sub && <div className="t-lead mt-s6 max-w-[46ch] text-pretty text-cream-2">{sub}</div>}
+        {sub && <div className="t-lead mt-s6 max-w-[46ch] text-pretty text-cream-2">{typeof sub === "string" ? <KeepHyphens text={sub} /> : sub}</div>}
         {children && <div className="mt-s7">{children}</div>}
       </div>
       {photo && (

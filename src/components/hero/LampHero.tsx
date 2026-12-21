@@ -10,6 +10,7 @@ import { archInsetPath, archPath, kalasamPath } from "../motifs/paths";
 import { GOLD_BEAD_ID, GOLD_GRADIENT_ID } from "../motifs/tone";
 import { Button, ButtonLink } from "../ui/Button";
 import { IconCalendar, IconRefund, IconSeal, IconWhatsApp, type IconProps } from "../ui/icons";
+import { KeepHyphens } from "../ui/KeepHyphens";
 import { Picture } from "../ui/Picture";
 import { Glints } from "./Glints";
 import { GoldDust } from "./GoldDust";
@@ -50,8 +51,15 @@ const DEFAULT_GLINTS: ReadonlyArray<readonly [number, number]> = [
 /** One glyph per promise position (the four lines are content, so the glyphs go by place). */
 const PROMISE_ICONS: ReadonlyArray<ComponentType<IconProps>> = [IconSeal, IconCalendar, IconRefund, IconWhatsApp];
 
-/** The doorway frame around the window: two gold lines and a kalasam, drawn over the 100×125 photo box. */
-function HeroFrame() {
+const FRAME_FADE_ID = "kn-hero-frame-fade";
+const FRAME_FADE_GRADIENT_ID = "kn-hero-frame-fade-g";
+
+/**
+ * The doorway frame around the window: two gold lines and a kalasam, drawn over the 100×125 photo
+ * box. Below 1024px (`fade`) the headline sits on the window's base, so the lines fade out between
+ * half and 90% of the height, the way the photo falls into noir, and no base line runs behind the type.
+ */
+function HeroFrame({ fade }: { fade: boolean }) {
   const gap = 1.8; // the outer line's distance from the photo, in photo-width percent
   const inner = 0.9;
   const finial = 5;
@@ -60,9 +68,22 @@ function HeroFrame() {
   const line = { stroke: `url(#${GOLD_GRADIENT_ID})`, vectorEffect: "non-scaling-stroke" } as const;
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 100 125" className="hero-frame" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path {...outer} {...line} strokeWidth={1.25} />
-      <path {...inset} {...line} strokeWidth={0.9} strokeOpacity={0.7} />
-      <path d={kalasamPath(finial)} transform={`translate(50 ${-gap - finial})`} {...line} strokeWidth={1.1} />
+      {fade && (
+        <defs>
+          <linearGradient id={FRAME_FADE_GRADIENT_ID} gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="112">
+            <stop offset="0" stopColor="#fff" />
+            <stop offset="1" stopColor="#000" />
+          </linearGradient>
+          <mask id={FRAME_FADE_ID} maskUnits="userSpaceOnUse" x={-10} y={-20} width={120} height={160}>
+            <rect x={-10} y={-20} width={120} height={160} fill={`url(#${FRAME_FADE_GRADIENT_ID})`} />
+          </mask>
+        </defs>
+      )}
+      <g mask={fade ? `url(#${FRAME_FADE_ID})` : undefined}>
+        <path {...outer} {...line} strokeWidth={1.25} />
+        <path {...inset} {...line} strokeWidth={0.9} strokeOpacity={0.7} />
+        <path d={kalasamPath(finial)} transform={`translate(50 ${-gap - finial})`} {...line} strokeWidth={1.1} />
+      </g>
     </svg>
   );
 }
@@ -125,18 +146,22 @@ export function LampHero() {
       <div aria-hidden="true" className="hero-bg" />
       <div className="wrap hero-body">
         <div className="hero-main">
-          <p className="hero-eyebrow t-label text-gold-ink">{home.eyebrow}</p>
+          <p className="hero-eyebrow t-label text-gold-ink">
+            <KeepHyphens text={home.eyebrow} />
+          </p>
           <div className="hero-shrine">
             <div ref={photo} className="hero-window">
               <Picture photo={home.heroPhoto} sizes={SIZES.hero} priority tone="dark" className="arch hero-photo" />
-              <HeroFrame />
+              <HeroFrame fade={!laptop} />
             </div>
             <KolamRow />
           </div>
           <div className="hero-title-box">
             <HeadlineReveal lines={home.headline} />
           </div>
-          <p className="hero-sub t-lead text-cream-2">{home.sub}</p>
+          <p className="hero-sub t-lead text-cream-2">
+            <KeepHyphens text={home.sub} />
+          </p>
           <div className="hero-ctas">
             <Magnetic className="hero-cta-primary">
               <Button className="w-full lg:w-auto" onClick={findFunction}>
