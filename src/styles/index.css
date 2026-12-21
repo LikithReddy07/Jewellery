@@ -4594,6 +4594,9 @@
 
   .meter {
     position: relative;
+    /* The title's sheen (GoldText) slides a full title width past its right edge; clip it so the
+       page never widens while it plays (up to 312px at 360 wide before this rule). */
+    overflow-x: clip;
     padding-block: 80px 96px;
   }
   @media (min-width: 768px) {
@@ -4982,6 +4985,8 @@
   }
   /* Phones, tablets and calm mode: a native snap row. */
   .runway-row {
+    /* Clips the title's sheen, as on .meter; the snap row scrolls inside its own box. */
+    overflow-x: clip;
     padding-block: 80px 104px;
   }
   @media (min-width: 768px) {
