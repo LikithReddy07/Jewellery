@@ -6,6 +6,7 @@ import "./styles/index.css";
 import App from "./App";
 import { setPreviewToday } from "./lib/clock";
 import { setPreviewLampSweep } from "./lib/motion";
+import { loadFirstPage } from "./lib/prefetch";
 import type { PreviewParams } from "./state/preview-params";
 
 // DEV preview first (design 3.5). Vite turns import.meta.env.DEV into false in the build,
@@ -14,7 +15,11 @@ const boot: Promise<PreviewParams | null> = import.meta.env.DEV
   ? import("./dev/preview").then((m) => m.readPreview(window.location.search))
   : Promise.resolve(null);
 
-void boot.then((preview) => {
+// The first page's chunk as well, so the first commit holds the page rather than its skeleton
+// (src/lib/prefetch.ts). A failed import still renders; the route's error boundary handles it.
+const firstPage = loadFirstPage(window.location.pathname).catch(() => undefined);
+
+void Promise.all([boot, firstPage]).then(([preview]) => {
   const container = document.getElementById("root");
   if (!container) return;
 

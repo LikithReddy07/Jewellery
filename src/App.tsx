@@ -1,11 +1,11 @@
-import { lazy, Suspense, useLayoutEffect } from "react";
+import { lazy, Suspense, useLayoutEffect, useState, type ComponentType } from "react";
 import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { BrowserRouter, Route, Routes, type Location } from "react-router";
 import { AppShell } from "./components/layout/AppShell";
 import { GoldDefs } from "./components/motifs/GoldDefs";
 import { site } from "./config/catalog";
 import { CalmMotionContext, usePrefersReducedMotion } from "./lib/motion";
-import { PAGE_ROUTES, routeLoaders, type PageKey } from "./lib/prefetch";
+import { PAGE_ROUTES, routeLoaders, type PageKey, type PageLoader } from "./lib/prefetch";
 import { BagProvider } from "./state/BagProvider";
 import type { PreviewParams } from "./state/preview-params";
 import { SavedProvider } from "./state/SavedProvider";
@@ -14,10 +14,24 @@ import { UiProvider } from "./state/UiProvider";
 // Every page is its own lazy chunk (design 3.2), loaded through the same functions the prefetches
 // use (src/lib/prefetch.ts). Each route's HTML file modulepreloads its page's chunk
 // (configs/plugins/pages.ts), so it arrives with the entry instead of after it.
-const pages = Object.fromEntries(Object.entries(routeLoaders).map(([key, load]) => [key, lazy(load)])) as Record<
-  PageKey,
-  ReturnType<typeof lazy>
->;
+
+/**
+ * A page whose chunk has already loaded renders at once instead of suspending for a tick behind
+ * the shell's skeleton. main.tsx loads the first page's chunk before the first render, so the
+ * first commit holds the page and its LCP photo. The choice is made once per mount, so a chunk
+ * that finishes loading later never swaps the component under a mounted page.
+ */
+function page(load: PageLoader): ComponentType {
+  const Lazy = lazy(load);
+  return function Page() {
+    const [ready] = useState(() => load.loaded);
+    if (!ready) return <Lazy />;
+    const Loaded = ready.default;
+    return <Loaded />;
+  };
+}
+
+const pages = Object.fromEntries(Object.entries(routeLoaders).map(([key, load]) => [key, page(load)])) as Record<PageKey, ComponentType>;
 const NotFound = pages.notFound;
 
 // DEV-only panel (design 3.5). In production the expression is `null`, so no chunk is emitted.

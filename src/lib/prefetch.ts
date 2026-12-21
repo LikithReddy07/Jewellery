@@ -7,20 +7,33 @@ import { site } from "../config/catalog";
 
 type PageModule = { default: ComponentType };
 type Loader = () => Promise<PageModule>;
+export interface PageLoader extends Loader {
+  /** The module once its import has resolved, so its page can render without suspending (src/App.tsx). */
+  loaded: PageModule | null;
+}
 
 /** Idempotent. A failed import is forgotten, so a later navigation tries again. */
-function once(load: Loader): Loader {
+function once(load: Loader): PageLoader {
   let pending: Promise<PageModule> | null = null;
-  return () => {
-    if (!pending) {
-      const attempt = load();
-      pending = attempt;
-      attempt.catch(() => {
-        if (pending === attempt) pending = null;
-      });
-    }
-    return pending;
-  };
+  const loader: PageLoader = Object.assign(
+    () => {
+      if (!pending) {
+        const attempt = load();
+        pending = attempt;
+        attempt.then(
+          (module) => {
+            loader.loaded = module;
+          },
+          () => {
+            if (pending === attempt) pending = null;
+          },
+        );
+      }
+      return pending;
+    },
+    { loaded: null },
+  );
+  return loader;
 }
 
 export const routeLoaders = {
@@ -71,6 +84,17 @@ export function pageForPath(pathname: string): PageKey {
 function load(page: PageKey): void {
   // A failed prefetch is not an error. The navigation itself shows RouteErrorBoundary if it fails.
   routeLoaders[page]().catch(() => undefined);
+}
+
+/**
+ * The chunk for the document's own page, before the first render (src/main.tsx). The route file
+ * modulepreloads it, so this rarely waits, and the first commit then holds the page and its LCP
+ * photo instead of the skeleton, which painted first and pushed the photo a commit later (design
+ * 10.1). `pathname` includes the base.
+ */
+export function loadFirstPage(pathname: string): Promise<unknown> {
+  const inApp = pathname.startsWith(site.base) ? pathname.slice(site.base.length - 1) : pathname;
+  return routeLoaders[pageForPath(inApp)]();
 }
 
 /** Starts loading the chunk for an in-app path ("/collections/temple-kemp/?type=earrings" works too). */
