@@ -39,16 +39,29 @@ export function PageSkeleton({ kind }: { kind: SkeletonKind }) {
     );
   }
   if (kind === "piece") {
+    // The piece page's own layout classes: the full-bleed slide below 1024px (centred and capped on
+    // tablets), the framed stage on laptops.
     return (
       <div aria-hidden="true" className="surface-ivory">
-        <div className="wrap grid gap-s8 py-s8 lg:grid-cols-12 lg:py-s12">
-          <Skeleton className="arch aspect-[4/5] w-full lg:col-span-6" />
-          <div className="lg:col-span-5 lg:col-start-8">
+        <div className="wrap piece-layout">
+          <div className="piece-gallery-col">
+            <div className="piece-rail lg:hidden">
+              <div className="piece-rail-slide">
+                <Skeleton className="arch block aspect-[4/5] w-full" />
+              </div>
+            </div>
+            <div className="piece-stage hidden lg:block">
+              <div className="framed-tight">
+                <Skeleton className="arch block aspect-[4/5] w-full" />
+              </div>
+            </div>
+          </div>
+          <div className="piece-details-col">
             <Skeleton className="h-3 w-24 rounded-pill" />
             <Skeleton className="mt-s5 h-12 w-4/5 rounded-card" />
-            <Skeleton className="mt-s4 h-5 w-1/2 rounded-pill" />
-            <Skeleton className="mt-s8 h-7 w-40 rounded-pill" />
-            <Skeleton className="mt-s8 h-14 w-full rounded-pill" />
+            <Skeleton className="mt-s4 h-6 w-1/2 rounded-pill" />
+            <Skeleton className="mt-s6 h-[132px] w-full rounded-card" />
+            <Skeleton className="mt-s6 h-14 w-full rounded-pill" />
           </div>
         </div>
       </div>

@@ -1,111 +1,81 @@
-import { useRef } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router";
-import { collectionBySlug, occasionBySlug, pieceBySlug, site } from "../config/catalog";
-import { PageTitle } from "../components/layout/PageTitle";
-import { Badge } from "../components/ui/Badge";
-import { Button, ButtonLink } from "../components/ui/Button";
-import { ChipLink } from "../components/ui/Chip";
-import { FramedPhoto } from "../components/ui/FramedPhoto";
-import { IconCheck, IconPlus } from "../components/ui/icons";
-import { PageLink } from "../components/ui/PageLink";
-import { Price } from "../components/ui/Price";
-import { BADGE_LABELS } from "../config/vocab";
-import { copy, fill, plural } from "../lib/copy";
-import { SIZES } from "../lib/images";
-import { groupINR } from "../lib/money";
-import { useBag } from "../state/bag-context";
+import { catalog, collectionBySlug, pieceBySlug } from "../config/catalog";
+import { ArchRow } from "../components/motifs/ArchRow";
+import { CompleteTheLook, MoreFromCollection } from "../components/piece/CompleteTheLook";
+import { Gallery } from "../components/piece/Gallery";
+import { PieceDetails } from "../components/piece/PieceDetails";
+import { StickyBookBar } from "../components/piece/StickyBookBar";
+import { completeTheLook, moreFromCollection } from "../lib/filters";
 import { useUi } from "../state/ui-context";
 import NotFoundPage from "./NotFoundPage";
 
-// One piece (design 1.10 Piece). The main photo, the details in the laptop column order of review
-// finding 5 and a working Add to bag on the bag store. The gallery, loupe, zoom gallery, pairings
-// and the phone booking bar arrive with the piece increment.
+// One piece (design 1.10 Piece). On ivory: the gallery and the details, side by side on laptops
+// (columns 1–7 and 8–12) and stacked below 1024px, where the gallery runs the full width under the
+// header. Then "Complete the look" in a noir band and "More from {collection}" on ivory (2.4), and
+// on phones and tablets the sticky booking bar on the tab bar. The zoom gallery is its own chunk,
+// fetched when the browser is idle or on the first sign it is wanted.
+
+const ZOOM = "gallery";
+
+const loadZoom = () => import("../components/piece/ZoomGallery");
+const LazyZoomGallery = lazy(loadZoom);
 
 export default function PiecePage() {
   const { slug = "" } = useParams();
   const piece = pieceBySlug(slug);
-  const bag = useBag();
-  const { flyToBag } = useUi();
-  const photo = useRef<HTMLDivElement>(null);
-  if (!piece) return <NotFoundPage />;
+  const { openOverlay } = useUi();
+  const complete = useMemo(() => (piece ? completeTheLook(piece, catalog) : []), [piece]);
+  const more = useMemo(() => (piece ? moreFromCollection(piece, catalog, complete) : []), [piece, complete]);
+  const [zoomMounted, setZoomMounted] = useState(false);
+  const [zoomStart, setZoomStart] = useState(0);
 
+  const prefetchZoom = useCallback(() => {
+    loadZoom().catch(() => undefined);
+  }, []);
+  useEffect(() => {
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(prefetchZoom, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = window.setTimeout(prefetchZoom, 1500);
+    return () => window.clearTimeout(t);
+  }, [prefetchZoom]);
+
+  if (!piece) return <NotFoundPage />;
   const collection = collectionBySlug(piece.collection);
-  const days = site.booking.rentalDays;
-  const inBag = bag.has(piece.code);
-  const occasions = piece.occasions.flatMap((s) => occasionBySlug(s) ?? []);
+
+  const openZoom = (start: number) => {
+    setZoomStart(start);
+    setZoomMounted(true);
+    // A failed load opens nothing; the photo stays where it was.
+    loadZoom().then(
+      () => openOverlay({ name: ZOOM, kind: "base" }),
+      () => undefined,
+    );
+  };
 
   return (
-    <section data-surface="light" className="surface-ivory">
-      <div className="wrap grid gap-s9 pb-s12 pt-s8 lg:grid-cols-12 lg:gap-s6 lg:pb-s13 lg:pt-s10">
-        <div ref={photo} className="mx-auto w-[88%] max-w-[480px] lg:col-span-6 lg:w-full lg:max-w-[540px]">
-          <FramedPhoto photo={piece.photos[0]} sizes={SIZES.pieceMain} priority tone="light" gap="tight" />
-          {piece.photos[0].credit && <p className="t-small mt-s4 text-ink-2">{piece.photos[0].credit}</p>}
+    <>
+      <section data-surface="light" className="surface-ivory relative">
+        <div className="wrap piece-layout">
+          <div className="piece-gallery-col">
+            <Gallery piece={piece} label={collection?.name} onZoom={openZoom} onIntent={prefetchZoom} />
+          </div>
+          <PieceDetails piece={piece} collection={collection} />
         </div>
+        {complete.length > 0 && <ArchRow surface="noir" className="absolute inset-x-0 bottom-0" />}
+      </section>
 
-        <div className="lg:col-span-5 lg:col-start-8 lg:pt-s6">
-          {collection && (
-            <PageLink to={`/${collection.path}`} className="t-label inline-flex min-h-[44px] items-center text-maroon-ink">
-              {collection.name}
-            </PageLink>
-          )}
-          <PageTitle className="t-title text-ink">{piece.name}</PageTitle>
-          {piece.localNames.length > 0 && <p className="t-heading mt-s2 font-display italic text-ink-2">{piece.localNames.join(" · ")}</p>}
-          <div className="mt-s5 flex flex-wrap items-center gap-s2">
-            <span className="t-label rounded-pill border border-ink/25 px-s3 py-s1 text-ink-2">{piece.code}</span>
-            {!piece.available && <Badge tone="bookedOut">{copy.piece.bookedOutBadge}</Badge>}
-            {piece.badges.map((b) => (
-              <Badge key={b} tone="ivory">
-                {BADGE_LABELS[b]}
-              </Badge>
-            ))}
-          </div>
+      {complete.length > 0 && <CompleteTheLook piece={piece} pieces={complete} intoIvory={more.length > 0} />}
+      {more.length > 0 && collection && <MoreFromCollection collection={collection} pieces={more} afterDetails={complete.length === 0} />}
 
-          <div className="mt-s7 rounded-card bg-sandal p-s6">
-            <p className="t-title text-ink">
-              <Price amount={piece.rent} display />
-              <span className="t-small ml-s2 align-middle font-sans text-ink-2">{plural(days, ...copy.piece.perDays)}</span>
-            </p>
-            <p className="t-small mt-s3 text-ink-2">{fill(copy.piece.extraLine, { extra: groupINR(piece.extraDayRent) })}</p>
-            <p className="t-small mt-s1 text-ink-2">
-              {fill(copy.piece.depositLine, { deposit: groupINR(piece.deposit) })} ·{" "}
-              <PageLink to="/how-it-works/#deposit" className="link-light">
-                {copy.pages.depositsLink}
-              </PageLink>
-            </p>
-          </div>
-
-          <div className="mt-s7 flex flex-wrap gap-s3">
-            {!piece.available ? (
-              <p className="t-body text-ink-2">{copy.piece.bookedOut}</p>
-            ) : inBag ? (
-              <ButtonLink to="/bag/" surface="light" icon={<IconCheck size={20} />}>
-                {copy.piece.inBag}
-              </ButtonLink>
-            ) : (
-              <Button
-                surface="light"
-                icon={<IconPlus size={20} />}
-                onClick={() => {
-                  if (bag.add(piece.code) === "added") flyToBag(photo.current, piece.code);
-                }}
-              >
-                {copy.piece.add}
-              </Button>
-            )}
-          </div>
-
-          {occasions.length > 0 && (
-            <ul className="mt-s8 flex flex-wrap gap-s2" aria-label={copy.piece.suits}>
-              {occasions.map((o) => (
-                <li key={o.slug}>
-                  <ChipLink to={`/${o.path}`}>{o.name}</ChipLink>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="t-body mt-s7 max-w-measure text-ink-2">{piece.description}</p>
-        </div>
-      </div>
-    </section>
+      <StickyBookBar piece={piece} />
+      {zoomMounted && (
+        <Suspense fallback={null}>
+          <LazyZoomGallery name={ZOOM} piece={piece} start={zoomStart} />
+        </Suspense>
+      )}
+    </>
   );
 }

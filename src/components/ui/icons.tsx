@@ -233,6 +233,25 @@ export function IconClock(props: IconProps) {
   );
 }
 
+/** Zoom (the piece gallery): a lens with a plus. */
+export function IconZoomIn(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="10.5" cy="10.5" r="6.25" />
+      <path d="m15.25 15.25 4.75 4.75M10.5 8v5M8 10.5h5" />
+    </Glyph>
+  );
+}
+
+export function IconZoomOut(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="10.5" cy="10.5" r="6.25" />
+      <path d="m15.25 15.25 4.75 4.75M8 10.5h5" />
+    </Glyph>
+  );
+}
+
 export function IconPin(props: IconProps) {
   return (
     <Glyph {...props}>

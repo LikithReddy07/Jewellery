@@ -1,8 +1,9 @@
-import type { Piece } from "../config/content.types.ts";
+import type { Catalog, Piece } from "../config/content.types.ts";
 import { PIECE_TYPES, STONE_LABELS, STONES, STYLE_LABELS, STYLES, TYPE_LABELS } from "../config/vocab.ts";
 
-// Filters and sort for the collection and occasion grids (design 2.3, 2.4). Pure: the pages keep
-// the state in the URL, and verification checks these functions with throwaway scripts.
+// Filters and sort for the collection and occasion grids, and the piece page's pairings (design
+// 2.3, 2.4). Pure: the pages keep the state in the URL, and verification checks these functions
+// with throwaway scripts.
 //
 // - Values within a facet combine with OR, facets combine with AND.
 // - A page offers only the values its own pieces have, and only facets that can narrow the set.
@@ -229,4 +230,36 @@ export function sameFilterState(a: FilterState, b: FilterState): boolean {
 /** The label of a selected value, for the active chips. */
 export function optionLabel(set: FacetSet, facet: Facet, value: string): string {
   return set.options[facet].find((o) => o.value === value)?.label ?? value;
+}
+
+/** The piece page shows at most 4 pieces in each pairing row (design 2.4). */
+export const PAIRING_MAX = 4;
+
+/**
+ * "Complete the look" (design 2.4): the piece's `pairsWith` codes in their listed order, then the
+ * other pieces of every look that holds it, in look order, then pieces from its collection with a
+ * different type, by `order`. The piece itself, booked-out pieces and repeats are skipped. The
+ * catalog keeps looks and pieces sorted by `order`, so its own order is the one these rules name.
+ */
+export function completeTheLook(piece: Piece, catalog: Pick<Catalog, "pieces" | "looks">): Piece[] {
+  const byCode = new Map(catalog.pieces.map((p) => [p.code, p]));
+  const seen = new Set<string>([piece.code]);
+  const out: Piece[] = [];
+  const offer = (code: string) => {
+    if (out.length >= PAIRING_MAX || seen.has(code)) return;
+    const candidate = byCode.get(code);
+    if (!candidate || !candidate.available) return;
+    seen.add(code);
+    out.push(candidate);
+  };
+  piece.pairsWith.forEach(offer);
+  for (const look of catalog.looks) if (look.pieces.includes(piece.code)) look.pieces.forEach(offer);
+  for (const p of catalog.pieces) if (p.collection === piece.collection && p.type !== piece.type) offer(p.code);
+  return out;
+}
+
+/** "More from {collection}" (design 2.4): up to 4 other pieces of its collection that "Complete the look" doesn't show, by `order`. */
+export function moreFromCollection(piece: Piece, catalog: Pick<Catalog, "pieces">, shown: readonly Piece[]): Piece[] {
+  const skip = new Set([piece.code, ...shown.map((p) => p.code)]);
+  return catalog.pieces.filter((p) => p.collection === piece.collection && !skip.has(p.code)).slice(0, PAIRING_MAX);
 }

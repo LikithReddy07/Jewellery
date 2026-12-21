@@ -118,6 +118,33 @@ export const copy = {
     addNamed: "Add {name} to bag",
     /** A piece card's add button once the piece is in the bag. */
     inBagNamed: "{name} is in your bag · Open",
+    /** The sticky booking bar's primary below 480px; its accessible name stays piece.book (review finding 3). */
+    bookShort: "Book",
+    /** The booked-out bar's primary below 480px; its accessible name stays piece.ask (the same rule as finding 3). */
+    askShort: "Ask",
+    /** The sticky booking bar's price line and deposit line (design 7.2 moment 9). */
+    barPrice: "₹{rent} · {days}",
+    barDeposit: "Deposit ₹{deposit}",
+    days: ["1 day", "{n} days"],
+    stones: "Stones",
+    includes: "What's included",
+    /** The small row under the actions (design 1.10 Piece). */
+    assurances: ["Cleaned and sealed", "Collect the day before", "Return the day after"],
+  },
+  /** The piece gallery, its thumbnails and the zoom gallery (design 1.10 Piece, 7.2 moment 5). */
+  gallery: {
+    label: "Photos of {name}",
+    zoom: "Zoom",
+    /** A phone or tablet slide: tapping it opens the zoom gallery. */
+    zoomPhoto: "Zoom photo {i} of {n}",
+    /** A laptop thumbnail. */
+    showPhoto: "Show photo {i} of {n}",
+    position: "{i} / {n}",
+    close: "Close photos",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    prev: "Previous photo",
+    next: "Next photo",
   },
   bag: {
     title: "Your bag",
