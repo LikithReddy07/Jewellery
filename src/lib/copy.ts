@@ -308,6 +308,14 @@ export const copy = {
     /** A row's state once the piece is in the visitor's bag. */
     inBag: "In your bag",
     allIn: "All of these are in your bag.",
+    /** Nothing left to add, and some of the link's pieces are booked out. */
+    freeIn: "Everything that's free is already in your bag.",
+    /** Every piece in the link is booked out: the footer shows this and the ask instead of totals. Counted by booked-out pieces. */
+    allOut: ["This piece is booked out right now.", "These pieces are booked out right now."],
+    ask: ["Ask us when it's free", "Ask us when they're free"],
+    /** The ask's WhatsApp message (design 6.6). {pieces} is askPiece for each booked-out piece, joined with ", ". */
+    askMessage: ["Hi {brand}! I'd like to ask when {pieces} will be free again.", "Hi {brand}! I'd like to ask when these will be free again: {pieces}."],
+    askPiece: "{name} ({code})",
   },
   /** The copy-message dialog (design 6.7), the last of the three copy attempts. */
   copyDialog: {

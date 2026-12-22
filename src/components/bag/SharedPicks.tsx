@@ -7,14 +7,17 @@ import { estimate } from "../../lib/estimate";
 import { SIZES } from "../../lib/images";
 import { formatINR } from "../../lib/money";
 import { unavailableCount, type SharedItems } from "../../lib/share-link";
+import { waUrl } from "../../lib/whatsapp";
 import { useBag } from "../../state/bag-context";
 import { useUi } from "../../state/ui-context";
 import { Kolam } from "../motifs/Kolam";
 import { Badge } from "../ui/Badge";
 import { Button, ButtonLink } from "../ui/Button";
+import { buttonClass } from "../ui/button-styles";
+import { ExternalLink } from "../ui/ExternalLink";
 import { GoldText } from "../ui/GoldText";
 import { IconButton } from "../ui/IconButton";
-import { IconCheck, IconClose, IconPlus } from "../ui/icons";
+import { IconCheck, IconClose, IconPlus, IconWhatsApp } from "../ui/icons";
 import { Notice } from "../ui/Notice";
 import { PageLink } from "../ui/PageLink";
 import { Picture } from "../ui/Picture";
@@ -28,6 +31,21 @@ import { Price } from "../ui/Price";
 // so a reload doesn't show the panel again.
 // - The notice counts malformed and unknown codes only; codes past the 20th get shared.limit alone
 //   (review finding 19).
+// - The footer sorts the link's known pieces into addable (available and not in the bag), already
+//   in the bag, and booked out (even when the bag holds one, as its row shows). With nothing to add
+//   it says all are in the bag, or, when some are booked out, that the free ones are. When every
+//   piece is booked out there is nothing to total, so it shows no ₹0: it says so and offers a
+//   WhatsApp chat that names the pieces (first review, NIT 4).
+
+/**
+ * "Ask us when they're free": a click-to-chat link naming each piece by name and code, catalogue
+ * data only. ExternalLink opens it directly (rel="noopener noreferrer", under the page's
+ * no-referrer policy), and it is never logged or stored, as design 6.6 asks.
+ */
+function askLink(pieces: readonly Piece[]): string {
+  const list = pieces.map((p) => fill(copy.shared.askPiece, { name: p.name, code: p.code })).join(", ");
+  return waUrl(site.contact.whatsapp, fill(plural(pieces.length, ...copy.shared.askMessage), { brand: site.brand.name, pieces: list }));
+}
 
 interface SharedPicksProps {
   items: SharedItems;
@@ -89,6 +107,8 @@ export function SharedPicks({ items, onDone, className }: SharedPicksProps) {
   const pieces = items.valid.flatMap((code) => pieceByCode(code) ?? []);
   const unavailable = unavailableCount(items);
   const missing = pieces.filter((p) => p.available && !bag.has(p.code)).map((p) => p.code);
+  const bookedOut = pieces.filter((p) => !p.available);
+  const allOut = pieces.length > 0 && bookedOut.length === pieces.length;
   const est = estimate(items.valid, { collect: null, return: null }, catalog);
 
   const head = (
@@ -143,27 +163,41 @@ export function SharedPicks({ items, onDone, className }: SharedPicksProps) {
             ))}
           </ul>
           <div className="shared-foot">
-            <p className="t-small text-cream-2">
-              {plural(site.booking.rentalDays, ...copy.bag.estimate.rent)} <span className="font-bold text-ivory">{formatINR(est.rentTotal)}</span> ·{" "}
-              {copy.bag.estimate.deposit} <span className="font-bold text-ivory">{formatINR(est.deposit)}</span>
-            </p>
-            {missing.length > 0 ? (
-              <Button
-                ref={addAll}
-                icon={<IconPlus size={20} />}
-                onClick={() => {
-                  const added = bag.addMany(missing);
-                  if (added > 0) flyToBag(addAll.current, { count: added, toast: plural(added, ...copy.toasts.addedMany) });
-                  onDone();
-                }}
-              >
-                {copy.shared.addAll}
-              </Button>
+            {allOut ? (
+              <>
+                <p className="t-small text-cream-2">{plural(bookedOut.length, ...copy.shared.allOut)}</p>
+                <ExternalLink href={askLink(bookedOut)} className={buttonClass()}>
+                  <span className="btn-label">
+                    <IconWhatsApp size={20} />
+                    {plural(bookedOut.length, ...copy.shared.ask)}
+                  </span>
+                </ExternalLink>
+              </>
             ) : (
-              <p className="t-small inline-flex items-center gap-s2 text-cream-2">
-                <IconCheck size={18} className="text-gold-3" />
-                {copy.shared.allIn}
-              </p>
+              <>
+                <p className="t-small text-cream-2">
+                  {plural(site.booking.rentalDays, ...copy.bag.estimate.rent)} <span className="font-bold text-ivory">{formatINR(est.rentTotal)}</span> ·{" "}
+                  {copy.bag.estimate.deposit} <span className="font-bold text-ivory">{formatINR(est.deposit)}</span>
+                </p>
+                {missing.length > 0 ? (
+                  <Button
+                    ref={addAll}
+                    icon={<IconPlus size={20} />}
+                    onClick={() => {
+                      const added = bag.addMany(missing);
+                      if (added > 0) flyToBag(addAll.current, { count: added, toast: plural(added, ...copy.toasts.addedMany) });
+                      onDone();
+                    }}
+                  >
+                    {copy.shared.addAll}
+                  </Button>
+                ) : (
+                  <p className="t-small inline-flex items-center gap-s2 text-cream-2">
+                    <IconCheck size={18} className="text-gold-3" />
+                    {bookedOut.length > 0 ? copy.shared.freeIn : copy.shared.allIn}
+                  </p>
+                )}
+              </>
             )}
           </div>
         </>
