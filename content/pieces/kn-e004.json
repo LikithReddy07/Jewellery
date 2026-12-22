@@ -1,12 +1,12 @@
 {
   "code": "KN-E004",
-  "slug": "ruby-kemp-jhumkas",
+  "slug": "ruby-kemp-jhumkis",
   "name": "Ruby Kemp Jhumkis",
   "localNames": ["Jhumki"],
   "collection": "temple-kemp",
   "type": "earrings",
   "styles": ["temple", "kemp"],
-  "occasions": ["half-saree", "muhurtham", "festivals"],
+  "occasions": ["half-saree", "muhurtha", "festivals"],
   "stones": ["ruby", "emerald", "pearl"],
   "photos": [
     {

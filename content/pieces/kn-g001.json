@@ -1,11 +1,11 @@
 {
   "code": "KN-G001",
-  "slug": "grooms-pearl-mala",
+  "slug": "grooms-pearl-necklace",
   "name": "Groom's Pearl Necklace",
-  "collection": "kasu-mango",
-  "type": "groom-mala",
+  "collection": "coin-mango",
+  "type": "groom-necklace",
   "styles": ["ad-cz"],
-  "occasions": ["muhurtham", "reception"],
+  "occasions": ["muhurtha", "reception"],
   "stones": ["pearl", "white"],
   "photos": [
     {

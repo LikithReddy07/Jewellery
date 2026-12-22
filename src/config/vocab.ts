@@ -4,22 +4,22 @@
 
 export const PIECE_TYPES = [
   "full-set",
-  "long-haram",
+  "long-haara",
   "necklace",
-  "kasu-mala",
-  "mango-mala",
+  "kasina-sara",
+  "mango-necklace",
   "earrings",
-  "maang-tikka",
-  "vaddanam",
+  "forehead-pendant",
+  "daabu",
   "vanki",
   "bangles",
-  "nath",
-  "jada-billa",
+  "nose-ring",
+  "braid-ornament",
   "anklets",
-  "groom-mala",
+  "groom-necklace",
 ] as const;
 
-export const STYLES = ["temple", "kemp", "antique", "nakshi", "guttapusalu", "kundan-jadau", "ad-cz", "victorian"] as const;
+export const STYLES = ["temple", "kemp", "antique", "engraved", "pearl-cluster", "kundan-jadau", "ad-cz", "victorian"] as const;
 
 export const STONES = ["ruby", "emerald", "pearl", "white", "multi"] as const;
 
@@ -40,27 +40,27 @@ export const FAQ_GROUPS = ["booking", "money", "delivery", "care"] as const;
 
 export const TYPE_LABELS = {
   "full-set": "Full set",
-  "long-haram": "Long haara",
+  "long-haara": "Long haara",
   necklace: "Necklace & choker",
-  "kasu-mala": "Kasina sara",
-  "mango-mala": "Mango necklace",
+  "kasina-sara": "Kasina sara",
+  "mango-necklace": "Mango necklace",
   earrings: "Jhumkis & earrings",
-  "maang-tikka": "Forehead pendant",
-  vaddanam: "Daabu",
+  "forehead-pendant": "Forehead pendant",
+  daabu: "Daabu",
   vanki: "Vanki",
   bangles: "Bangles & kadagas",
-  nath: "Nose ring",
-  "jada-billa": "Braid ornament",
+  "nose-ring": "Nose ring",
+  "braid-ornament": "Braid ornament",
   anklets: "Anklets",
-  "groom-mala": "Groom's necklace",
+  "groom-necklace": "Groom's necklace",
 } as const satisfies Record<(typeof PIECE_TYPES)[number], string>;
 
 export const STYLE_LABELS = {
   temple: "Temple",
   kemp: "Kemp",
   antique: "Antique",
-  nakshi: "Engraved",
-  guttapusalu: "Pearl cluster",
+  engraved: "Engraved",
+  "pearl-cluster": "Pearl cluster",
   "kundan-jadau": "Kundan & jadau",
   "ad-cz": "AD & CZ",
   victorian: "Victorian",

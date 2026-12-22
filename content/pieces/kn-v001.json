@@ -1,12 +1,12 @@
 {
   "code": "KN-V001",
-  "slug": "lakshmi-vaddanam",
+  "slug": "lakshmi-daabu",
   "name": "Lakshmi Daabu",
   "localNames": ["Daabu", "Odyana"],
   "collection": "temple-kemp",
-  "type": "vaddanam",
+  "type": "daabu",
   "styles": ["temple", "kemp"],
-  "occasions": ["muhurtham", "half-saree", "seemantham"],
+  "occasions": ["muhurtha", "half-saree", "seemantha"],
   "stones": ["ruby", "emerald"],
   "photos": [
     {

@@ -1,12 +1,12 @@
 {
   "code": "KN-A002",
-  "slug": "nakshi-vanki",
+  "slug": "engraved-vanki",
   "name": "Engraved Vanki",
   "localNames": ["Tholu bandhi"],
-  "collection": "antique-nakshi",
+  "collection": "antique-engraved",
   "type": "vanki",
-  "styles": ["antique", "nakshi"],
-  "occasions": ["muhurtham", "arangetram"],
+  "styles": ["antique", "engraved"],
+  "occasions": ["muhurtha", "rangapravesha"],
   "stones": ["ruby"],
   "photos": [
     {

@@ -1,12 +1,12 @@
 {
   "code": "KN-H012",
-  "slug": "lakshmi-kasu-haram",
+  "slug": "lakshmi-kasina-sara",
   "name": "Lakshmi Kasina Sara",
   "localNames": ["Lakshmi sara"],
-  "collection": "kasu-mango",
-  "type": "kasu-mala",
+  "collection": "coin-mango",
+  "type": "kasina-sara",
   "styles": ["temple", "antique"],
-  "occasions": ["muhurtham", "half-saree", "festivals"],
+  "occasions": ["muhurtha", "half-saree", "festivals"],
   "stones": [],
   "photos": [
     {

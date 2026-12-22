@@ -1,12 +1,12 @@
 {
   "code": "KN-H015",
-  "slug": "mango-mala-long",
+  "slug": "mango-necklace-long",
   "name": "Mango Necklace, long",
   "localNames": ["Mavinakayi sara"],
-  "collection": "kasu-mango",
-  "type": "mango-mala",
-  "styles": ["antique", "nakshi"],
-  "occasions": ["muhurtham", "seemantham"],
+  "collection": "coin-mango",
+  "type": "mango-necklace",
+  "styles": ["antique", "engraved"],
+  "occasions": ["muhurtha", "seemantha"],
   "stones": ["ruby", "emerald"],
   "photos": [
     {

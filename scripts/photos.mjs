@@ -250,15 +250,15 @@ const MULTI = ["ruby", "emerald", "pearl", "white"];
 const SILHOUETTES = {
   "full-set": "collar",
   necklace: "collar",
-  "groom-mala": "collar",
-  "long-haram": "coins",
-  "kasu-mala": "coins",
-  "mango-mala": "mangoes",
-  earrings: "jhumka",
-  "maang-tikka": "pendant",
-  nath: "pendant",
-  "jada-billa": "pendant",
-  vaddanam: "band",
+  "groom-necklace": "collar",
+  "long-haara": "coins",
+  "kasina-sara": "coins",
+  "mango-necklace": "mangoes",
+  earrings: "jhumki",
+  "forehead-pendant": "pendant",
+  "nose-ring": "pendant",
+  "braid-ornament": "pendant",
+  daabu: "band",
   vanki: "band",
   bangles: "band",
   anklets: "band",
@@ -269,13 +269,13 @@ function guessFromName(src) {
   const name = path.basename(src, ".webp");
   const has = (re) => re.test(name);
   let type = "necklace";
-  if (has(/jhumka|earring|chandbali|stud/)) type = "earrings";
-  else if (has(/tikka|billa|nath|chutti/)) type = "maang-tikka";
-  else if (has(/vaddanam|oddiyanam|vanki|bangle|kada|anklet|payal/)) type = "bangles";
-  else if (has(/mango|mamidi/)) type = "mango-mala";
-  else if (has(/kasu|coin|haram|mala/)) type = "kasu-mala";
+  if (has(/jhumki|earring|stud/)) type = "earrings";
+  else if (has(/forehead|bottu|bille|nose|nattu/)) type = "forehead-pendant";
+  else if (has(/daabu|odyana|vanki|bangle|kadaga|anklet|gejje/)) type = "bangles";
+  else if (has(/mango|mavinakayi/)) type = "mango-necklace";
+  else if (has(/kasu|coin|kasina|haara/)) type = "kasina-sara";
   const stones = ["ruby", "emerald", "pearl", "white", "multi"].filter((s) => has(new RegExp(s)));
-  if (has(/meenakari/)) stones.push("multi");
+  if (has(/enamel/)) stones.push("multi");
   if (has(/\bad\b|-ad-|starlight|cz/)) stones.push("white");
   if (stones.length === 0 && has(/kemp/)) stones.push("ruby", "emerald");
   return { type, stones: [...new Set(stones)] };
@@ -369,7 +369,7 @@ function drop(x, y, length, colour) {
   return parts.join("");
 }
 
-/** A mango (paisley) along a mala, pointing along `angle`, with a stone in its belly. */
+/** A mango (paisley) along a necklace, pointing along `angle`, with a stone in its belly. */
 function mango(x, y, size, angle, colour) {
   const s = size;
   const d = `M0 ${f(-s)} C${f(s * 0.78)} ${f(-s * 0.62)} ${f(s * 0.72)} ${f(s * 0.58)} 0 ${f(s)} C${f(-s * 0.58)} ${f(s * 0.72)} ${f(-s * 0.82)} ${f(-s * 0.08)} ${f(-s * 0.26)} ${f(-s * 0.56)} C${f(-s * 0.1)} ${f(-s * 0.7)} ${f(-s * 0.08)} ${f(-s * 0.9)} 0 ${f(-s)} Z`;
@@ -399,7 +399,7 @@ function glint(x, y, r) {
   return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * 1.1)}" fill="url(#glow)"/><path d="${star}" fill="#F3DE9A"/>`;
 }
 
-/** full-set, necklace: a kemp collar with stones along the band and 9 drops. groom-mala: two strands of beads and pearls. */
+/** full-set, necklace: a kemp collar with stones along the band and 9 drops. groom-necklace: two strands of beads and pearls. */
 function collar(colours, groom) {
   const outer = [[296, 560], [296, 1050], [904, 1050], [904, 560]];
   const inner = [[320, 560], [346, 958], [854, 958], [880, 560]];
@@ -428,7 +428,7 @@ function collar(colours, groom) {
   return { svg: parts.join(""), glints: [[916, 488, 30], [290, 884, 20], [652, 1160, 24]], dy: 60 };
 }
 
-/** long-haram, kasu-mala: a long V of overlapping coins. mango-mala: mangoes between beads. */
+/** long-haara, kasina-sara: a long V of overlapping coins. mango-necklace: mangoes between beads. */
 function strand(shape, colours) {
   const left = [[402, 392], [414, 820], [522, 1112], [600, 1172]];
   const right = [[798, 392], [786, 820], [678, 1112], [600, 1172]];
@@ -449,7 +449,7 @@ function strand(shape, colours) {
   return { svg: parts.join(""), glints: [[838, 372, 28], [404, 950, 20], [700, 1290, 22]] };
 }
 
-function jhumka(x, y, colours) {
+function jhumki(x, y, colours) {
   const main = colours ? colours[0] : null;
   const parts = [medallion(x, y, 44, main)];
   for (let i = 1; i <= 3; i += 1) parts.push(bead(x, y + 52 + i * 13, 6));
@@ -478,10 +478,10 @@ function jhumka(x, y, colours) {
 }
 
 function earrings(colours) {
-  return { svg: jhumka(432, 548, colours) + jhumka(768, 618, colours), glints: [[900, 520, 28], [276, 812, 20], [604, 1140, 22]] };
+  return { svg: jhumki(432, 548, colours) + jhumki(768, 618, colours), glints: [[900, 520, 28], [276, 812, 20], [604, 1140, 22]] };
 }
 
-/** maang-tikka, nath, jada-billa: a chain of beads and stones down to a medallion with drops. */
+/** forehead-pendant, nose-ring, braid-ornament: a chain of beads and stones down to a medallion with drops. */
 function pendant(colours) {
   const parts = [`<path d="M600 386 C578 386 570 408 584 424" fill="none" stroke="url(#metal)" stroke-width="1.5" stroke-linecap="round"/>`];
   for (let i = 0; i < 20; i += 1) {
@@ -497,7 +497,7 @@ function pendant(colours) {
   return { svg: parts.join(""), glints: [[744, 860, 30], [470, 560, 18], [652, 1236, 22]] };
 }
 
-/** vaddanam, vanki, bangles, anklets: a band seen from just above, with a centre medallion. */
+/** daabu, vanki, bangles, anklets: a band seen from just above, with a centre medallion. */
 function band(colours) {
   const cy = 820;
   const parts = [
@@ -521,10 +521,10 @@ function placeholderSvg({ type, stones }) {
   const shape = SILHOUETTES[type] ?? "collar";
   const art =
     shape === "collar"
-      ? collar(colours, type === "groom-mala")
+      ? collar(colours, type === "groom-necklace")
       : shape === "coins" || shape === "mangoes"
         ? strand(shape, colours)
-        : shape === "jhumka"
+        : shape === "jhumki"
           ? earrings(colours)
           : shape === "pendant"
             ? pendant(colours)
