@@ -10,8 +10,8 @@ Every entry is one JSON file:
 |---|---|---|
 | `content/collections/` | collection | its slug, like `temple-kemp.json` |
 | `content/occasions/` | occasion | its slug, like `half-saree.json` |
-| `content/looks/` | look | its slug, like `half-saree-kemp-kasu.json` |
-| `content/pieces/` | piece | its code in lowercase: `kn-h012.json` holds `KN-H012` |
+| `content/looks/` | look | its slug, like `half-saree-kemp-gold.json` |
+| `content/pieces/` | piece | its code in lowercase: `h012.json` holds `H012` |
 | `public/photos/<folder>/` | photo | written by `npm run photos` |
 
 `content/brand/` holds the link-preview base, which `npm run og-base` writes. Don't edit it by hand.
@@ -28,7 +28,7 @@ You can also edit a file on github.com (the pencil icon) and commit it to `main`
 Errors (✖) look like this, with the file, the field and the problem:
 
 ```
-✖ content/pieces/kn-h012.json › deposit: "deposit" (₹1,000) can't be less than the rent (₹1,499).
+✖ content/pieces/h012.json › deposit: "deposit" (₹1,000) can't be less than the rent (₹1,499).
 ```
 
 Warnings (⚠) never stop the build. They point at placeholders, demo entries, heavy photos or missing resized copies, collections and occasions with no pieces, an out-of-date link-preview base, and text that no longer matches the settings.
@@ -41,6 +41,48 @@ Warnings (⚠) never stop the build. They point at placeholders, demo entries, h
 - A **slug** is 2–60 characters of a–z, 0–9 and single hyphens, like `temple-kemp`. It becomes the page's address (`/collections/temple-kemp/`), so changing it later breaks links people have shared: the old address shows the "page not found" page.
 - `order` (optional, 0–999) sets the position in lists, lowest first. Entries without it count as 500, and entries with the same order go by name.
 - `demo` (optional) marks demo entries. The build counts the entries with `"demo": true` in a warning; remove the field once an entry is real.
+
+## Words we use
+
+The site is written in English. Where a local word fits better, it is the Kannada word, written in plain English letters with no accents, and spelled the same way everywhere. Keep to the spellings below when you add an entry. Words marked ⚑ are less certain: check them with family or a jeweller before launch.
+
+| English | Kannada word | Meaning | Where it's used |
+|---|---|---|---|
+| Wedding | Muhurtha · Maduve · Dhaare | the auspicious moment · the wedding · the rite where water is poured as the bride is given away | the Wedding day's local line; "muhurtha" in copy and in the look "Muhurtha in temple gold" |
+| Engagement | Nischitartha | engagement | the Engagement local line |
+| Reception | Aarathakshathe ⚑ | the reception where guests bless the couple | the Reception local line |
+| Mehendi and haldi | Madarangi · Arishina shastra | henna · the turmeric ritual | the Mehendi & haldi local line |
+| Half-saree | Langa davani | the half-saree outfit, and the function | the Half-saree local line and look |
+| Baby shower | Seemantha | the ceremony for a first pregnancy | the occasion's name, address and booking phrase |
+| Baby shower | Bayake ⚑ | the rite that meets a first pregnancy's cravings | the Seemantha local line |
+| Dance debut | Rangapravesha | a dancer's first full performance on stage | the occasion's name, address and booking phrase; the Dance collection; the look "Rangapravesha, head to toe" |
+| Festival | Habba | festival | the Festivals local line |
+| Festivals | Varamahalakshmi, Gowri, Deepavali | festivals celebrated in Karnataka | the Festivals local line |
+| Long necklace | haara | necklace | the "Long haara" filter, Ruby Pendant Pearl Haara, set contents |
+| Coin necklace | Kasina sara | necklace of gold coins | the "Kasina sara" filter, Lakshmi Kasina Sara, a review |
+| Lakshmi coin necklace | Lakshmi sara | necklace of Lakshmi coins | the local line of Lakshmi Kasina Sara |
+| Mango necklace | Mavinakayi sara | necklace with raw-mango motifs | the local line and description of Mango Necklace, long |
+| Waist belt | Daabu | gold waist belt | the "Daabu" filter, Lakshmi Daabu, set contents |
+| Waist belt | Odyana ⚑ | gold waist belt | the local line of Lakshmi Daabu |
+| Armlet | Vanki | curved armlet for the upper arm | the "Vanki" filter, Engraved Vanki |
+| Armlet | Tholu bandhi | band worn on the upper arm | the local line of Engraved Vanki |
+| Thick bangle | Kadaga | thick bangle | the "Bangles & kadagas" filter, Ruby Kemp Kadagas |
+| Anklet | Gejje | anklet with small bells | the local line of Temple Anklets |
+| Bell earring | Jhumki | earring with a bell-shaped drop | names, the "Jhumkis & earrings" filter, copy |
+| Choker | Addike ⚑ | crescent-shaped necklace worn close to the neck | the local line of Ruby Kemp Choker |
+| Nose ring | Nattu | nose ornament | the local line of Jadau Nose Ring |
+| Forehead pendant | Baitale bottu ⚑ | ornament worn on the hair parting | the local line of Kemp Forehead Pendant |
+| Braid ornament | Jadae bille ⚑ | gold discs worn down the braid | the local line of Braid Ornament with Tassel |
+| Braid tassel | Kutchu ⚑ | tassel at the end of the braid | the local line of Braid Ornament with Tassel |
+| Bun ornament | Raagate ⚑ | round gold ornament on the plait or bun | the contents of Temple Dance Set |
+| Silk | reshme | silk | the description of Lakshmi Kasina Sara; the Coin & Mango story says "Mysuru silk" |
+| Dance step | adavu | a step in Bharatanatyam | the Rangapravesha blurb, Temple Dance Set |
+| Mother | amma | mother | a description and a review |
+| Naming ceremony | Namakarana | the ceremony that names a baby | the example in "Add an occasion" |
+
+Kemp, the name for the red and green stones in temple jewellery, stays as it is; "kempu" is Kannada for red. Mehendi, Haldi and Sangeet stay as the event names Bengaluru weddings use, and kundan, jadau, sherwani, kurta and pooja stay too. Don't use Telugu, Tamil or Malayalam words (such as muhurtham, haram, vaddanam or arangetram), or Hindi names where an English or Kannada word does the job (such as maang tikka, nath, kada or payal).
+
+Alt text uses plain English for jewellery ("a gold waist belt", not "a daabu"), so screen readers say it clearly.
 
 ## Photos
 
@@ -112,8 +154,8 @@ Until a piece has a real photo, `npm run photos -- --placeholders` draws a place
      "name": "Bridal Kundan",
      "story": "Kundan sets with uncut stones and enamel backs, for the sangeet and the reception.",
      "cover": {
-       "src": "photos/bridal-kundan/kundan-rani-haar-1.webp",
-       "alt": "Kundan rani haar with green drops on ivory silk"
+       "src": "photos/bridal-kundan/kundan-long-necklace-1.webp",
+       "alt": "Kundan long necklace with green drops on ivory silk"
      },
      "accent": "emerald",
      "order": 70,
@@ -121,7 +163,7 @@ Until a piece has a real photo, `npm run photos -- --placeholders` draws a place
    }
    ```
 
-2. Add the cover photo: put `kundan-rani-haar-1.jpg` in `photos-inbox/bridal-kundan/` and run `npm run photos`. A cover can also be one of the collection's piece photos.
+2. Add the cover photo: put `kundan-long-necklace-1.jpg` in `photos-inbox/bridal-kundan/` and run `npm run photos`. A cover can also be one of the collection's piece photos.
 3. Add at least one piece with `"collection": "bridal-kundan"` (next section). Until then the build warns that the collection is empty.
 4. Run `npm run dev` and look.
 
@@ -140,39 +182,39 @@ The collection then shows up everywhere by itself: the Collections menu, the pho
 
 ## Add a piece
 
-1. Give the piece a code: two capital letters, a hyphen, one or two capital letters and three digits, like `KN-H012` or `KN-NT001`. Customers and WhatsApp messages refer to pieces by code, so never reuse one. The demo uses the letters after `KN-` for the type (`H` for harams, `E` for earrings, `S` for sets), but any letters work.
+1. Give the piece a code: one or two capital letters and three digits, like `H012` or `NT001`. Customers and WhatsApp messages refer to pieces by code, so never reuse one. The demo uses the first letters for the type (`H` for haaras, `E` for earrings, `S` for sets), but any letters work.
 2. Add 1–6 photos (see "Photos").
-3. Create `content/pieces/<code in lowercase>.json`. For `KN-H020`, that is `content/pieces/kn-h020.json`:
+3. Create `content/pieces/<code in lowercase>.json`. For `H020`, that is `content/pieces/h020.json`:
 
    ```json
    {
-     "code": "KN-H020",
-     "slug": "kundan-rani-haar",
-     "name": "Kundan Rani Haar",
-     "localNames": ["Rani haar"],
+     "code": "H020",
+     "slug": "kundan-long-necklace",
+     "name": "Kundan Long Necklace",
+     "localNames": ["Haara"],
      "collection": "bridal-kundan",
-     "type": "long-haram",
+     "type": "long-haara",
      "styles": ["kundan-jadau"],
      "occasions": ["sangeet", "reception"],
      "stones": ["emerald", "white"],
      "photos": [
        {
-         "src": "photos/bridal-kundan/kundan-rani-haar-1.webp",
-         "alt": "Kundan rani haar with green drops on ivory silk"
+         "src": "photos/bridal-kundan/kundan-long-necklace-1.webp",
+         "alt": "Kundan long necklace with green drops on ivory silk"
        }
      ],
      "rent": 1799,
      "extraDayRent": 299,
      "deposit": 5000,
-     "description": "Three rows of uncut kundan with emerald drops, long enough to sit over a lehenga blouse. Light for its size.",
+     "description": "Three rows of uncut kundan with emerald drops, long enough to sit over a silk blouse. Light for its size.",
      "badges": ["new"],
-     "pairsWith": ["KN-E004"],
+     "pairsWith": ["E004"],
      "available": true,
      "addedOn": "2026-12-15"
    }
    ```
 
-4. Run `npm run dev` and open `/piece/kundan-rani-haar/`.
+4. Run `npm run dev` and open `/piece/kundan-long-necklace/`.
 
 The piece appears on its collection's page, on the pages of its occasions and of any occasion that pulls it in, among the home picker's picks for those occasions (the picker shows the first pieces in order), in the filters, under "More from" and "Complete the look" on related pieces, in the sitemap, and with its own link preview.
 
@@ -181,7 +223,7 @@ The piece appears on its collection's page, on the pages of its occasions and of
 | `code` | Different from every other piece. The file name is the code in lowercase. |
 | `slug` | Different from every other piece. The page is `/piece/<slug>/`. |
 | `name` | 2–60 characters. |
-| `localNames` | Optional. Up to 4 names of 2–40 characters, such as Telugu, Tamil or Hindi names in English letters ("Oddiyanam"), shown under the name. |
+| `localNames` | Optional. Up to 4 names of 2–40 characters, such as Kannada names in English letters ("Daabu"), shown under the name. Use the spellings in "Words we use" below. |
 | `collection` | An existing collection's slug. |
 | `type` | One value from the type list below. |
 | `styles` | 1–3 values from the style list below. |
@@ -204,19 +246,19 @@ The piece appears on its collection's page, on the pages of its occasions and of
 
 | `type` | Label | `type` | Label |
 |---|---|---|---|
-| `full-set` | Full set | `vaddanam` | Vaddanam |
-| `long-haram` | Long haram | `vanki` | Vanki |
-| `necklace` | Necklace & choker | `bangles` | Bangles & kadas |
-| `kasu-mala` | Kasu mala | `nath` | Nath |
-| `mango-mala` | Mango mala | `jada-billa` | Jada billa |
-| `earrings` | Jhumkas & earrings | `anklets` | Anklets |
-| `maang-tikka` | Maang tikka | `groom-mala` | Groom's mala |
+| `full-set` | Full set | `daabu` | Daabu |
+| `long-haara` | Long haara | `vanki` | Vanki |
+| `necklace` | Necklace & choker | `bangles` | Bangles & kadagas |
+| `kasina-sara` | Kasina sara | `nose-ring` | Nose ring |
+| `mango-necklace` | Mango necklace | `braid-ornament` | Braid ornament |
+| `earrings` | Jhumkis & earrings | `anklets` | Anklets |
+| `forehead-pendant` | Forehead pendant | `groom-necklace` | Groom's necklace |
 
-**Styles**: `temple` (Temple), `kemp` (Kemp), `antique` (Antique), `nakshi` (Nakshi), `guttapusalu` (Guttapusalu), `kundan-jadau` (Kundan & jadau), `ad-cz` (AD & CZ), `victorian` (Victorian).
+**Styles**: `temple` (Temple), `kemp` (Kemp), `antique` (Antique), `engraved` (Engraved), `pearl-cluster` (Pearl cluster), `kundan-jadau` (Kundan & jadau), `ad-cz` (AD & CZ), `victorian` (Victorian).
 
 **Stones**: `ruby` (Ruby), `emerald` (Emerald), `pearl` (Pearl), `white` (White stones), `multi` (Multicolour).
 
-The price filter groups rents as Under ₹500, ₹500–999, ₹1,000–2,499 and ₹2,500+. The bag adds `extraDayRent` for every day beyond the rental period, so a 4-day booking of this haram is ₹1,799 + ₹299.
+The price filter groups rents as Under ₹500, ₹500–999, ₹1,000–2,499 and ₹2,500+. The bag adds `extraDayRent` for every day beyond the rental period, so a 4-day booking of this necklace is ₹1,799 + ₹299.
 
 ### Booked out
 
@@ -234,15 +276,15 @@ Delete its file and its photos, then run `npm run build`. The build lists every 
    {
      "slug": "naming-ceremony",
      "name": "Naming ceremony",
-     "localName": "Barasala · Namakaranam",
-     "blurb": "The baby's first function, with amma in a pattu saree. Light pieces she can wear while holding the little one.",
+     "localName": "Namakarana",
+     "blurb": "The baby's first function, with amma in a silk saree. Light pieces she can wear while holding the little one.",
      "image": {
        "src": "photos/occasions/naming-ceremony-1.webp",
-       "alt": "Gold kasu mala and jhumkas laid beside a silver baby cradle"
+       "alt": "Gold coin necklace and jhumkis laid beside a silver baby cradle"
      },
      "bookingPhrase": "my baby's naming ceremony",
      "theme": "haldi",
-     "pulls": { "types": ["kasu-mala", "earrings"], "styles": ["temple"] },
+     "pulls": { "types": ["kasina-sara", "earrings"], "styles": ["temple"] },
      "order": 75
    }
    ```
@@ -253,7 +295,7 @@ Delete its file and its photos, then run `npm run build`. The build lists every 
 A piece shows on an occasion's page in two ways:
 
 - the piece lists the occasion in its `occasions`, or
-- the occasion's `pulls` match the piece. Each list in `pulls` that is present must match: the piece's `type` is in `types`, one of its `styles` is in `styles`, and one of its `stones` is in `stones`. The example pulls in temple-style kasu malas and earrings.
+- the occasion's `pulls` match the piece. Each list in `pulls` that is present must match: the piece's `type` is in `types`, one of its `styles` is in `styles`, and one of its `stones` is in `stones`. The example pulls in temple-style kasina saras and earrings.
 
 | Field | Rule |
 |---|---|
@@ -292,9 +334,9 @@ A look is a set of pieces chosen to go together for one occasion, which customer
      "slug": "sangeet-kundan",
      "name": "Sangeet in kundan",
      "occasion": "sangeet",
-     "pieces": ["KN-H020", "KN-T005", "KN-NT001"],
+     "pieces": ["H020", "T005", "NT001"],
      "setRent": 2199,
-     "story": "The rani haar with a kundan tikka and a jadau nath, light enough to dance in all night.",
+     "story": "The long necklace with a kundan pendant and a jadau nose ring, light enough to dance in all night.",
      "order": 50
    }
    ```
@@ -327,7 +369,7 @@ The set price applies in the bag only when the bag holds every piece of the look
 For looks, `order` decides more than the position in a list.
 
 - `/looks/` and the home page set looks in groups of four: a large card, two stacked cards, then a wide one. The look with the lowest order gets the large card, and the home page shows the first four. Occasion pages and the home picker list an occasion's looks in the same order.
-- It decides which set price wins. When two looks share a piece and a bag holds every piece of both, the look with the lower order gets its set price. The other look's set price doesn't apply, because the shared piece is already used. In the demo, KN-H012 is in both "Muhurtham in temple gold" (order 10) and "Half-saree in kemp and kasu" (order 20), so a bag with every piece of both gets the muhurtham set price only. The bag's "add one more piece" suggestion checks looks in the same order.
+- It decides which set price wins. When two looks share a piece and a bag holds every piece of both, the look with the lower order gets its set price. The other look's set price doesn't apply, because the shared piece is already used. In the demo, H012 is in both "Muhurtha in temple gold" (order 10) and "Half-saree in kemp and gold" (order 20), so a bag with every piece of both gets the muhurtha set price only. The bag's "add one more piece" suggestion checks looks in the same order.
 - On a piece page, "Complete the look" starts with the piece's `pairsWith`, then the other pieces of its looks, in look order.
 
 ## What featured does
@@ -352,7 +394,7 @@ For occasions, it picks where the home picker ("What's the function?") opens: on
 | `in gold.` | 3.29em | fits |
 | `Your day,` | 4.33em | too wide |
 | `Rent gold,` | 4.55em | too wide |
-| `Muhurtham` | 5.22em | too wide |
+| `Muhurtha` | 4.39em | too wide |
 | `the function` | 5.36em | too wide |
 | `WEAR GOLD` | 5.91em | too wide |
 
@@ -362,7 +404,7 @@ A line that is too wide stops the build:
 ✖ content/site.json › home.headline[1]: "home.headline[1]" ("the function") is 5.36em wide; the laptop hero fits 4.12em. Shorten it or move a word to another line.
 ```
 
-Capitals and the letters m and w are wide in this face, so an all-capitals headline rarely fits. Letters outside English (accented letters, Telugu, Tamil or Devanagari) count as wide as a capital A, so the check errs on the safe side.
+Capitals and the letters m and w are wide in this face, so an all-capitals headline rarely fits. Letters outside English (accented letters, Kannada or Devanagari) count as wide as a capital A, so the check errs on the safe side.
 
 ## Rental days and extra days
 

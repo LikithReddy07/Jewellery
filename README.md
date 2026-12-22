@@ -1,10 +1,10 @@
 # jewellery
 
-The website for Kanaka, a business that rents one-gram gold jewellery for functions. Customers browse collections, occasions and complete looks, add pieces to a bag, choose their function date, and send the booking request on WhatsApp with the message already written.
+The website for a Bengaluru business that rents one-gram gold jewellery for functions. Customers browse collections, occasions and complete looks, add pieces to a bag, choose their function date, and send the booking request on WhatsApp with the message already written.
 
 It is a React 18, TypeScript, Vite 6 and Tailwind CSS 3 app, with Framer Motion for the animations and React Router for real page addresses. GitHub Actions builds it and publishes it to GitHub Pages.
 
-"Kanaka" is a working name. Everything customers read comes from the JSON files in `content/` and the photos in `public/photos/`. Adding a collection, piece, occasion or look needs no code changes; [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) explains each step.
+"Kanaka" is its working name (see "Renaming the business"). Everything customers read comes from the JSON files in `content/` and the photos in `public/photos/`. Adding a collection, piece, occasion or look needs no code changes; [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) explains each step.
 
 ## Requirements
 
@@ -45,7 +45,7 @@ Every path sits under the base path, `/jewellery/`, and ends with `/`.
 | `/occasions/` and `/occasions/<slug>/` | Shop by occasion, and the pieces for one occasion |
 | `/looks/` and `/looks/<slug>/` | Complete looks (pieces chosen to go together for one occasion), and one look |
 | `/piece/<slug>/` | One piece: photos, rent, deposit, Add to bag and Ask about this piece |
-| `/bag/` | The bag and the booking form. `/bag/?items=KN-H012,KN-E004` shows pieces someone shared. |
+| `/bag/` | The bag and the booking form. `/bag/?items=H012,E004` shows pieces someone shared. |
 | `/saved/` | Pieces saved with the heart |
 | `/how-it-works/` and `/faq/` | How renting works with the policies, and questions |
 | `/visit/` | The studio, only while `studio.enabled` is true |
@@ -58,22 +58,22 @@ Any other path shows the 404 page.
 2. The bag shows the estimated rent, any extra days, any look set price, the refundable deposit and the advance, all marked as estimates that are confirmed on WhatsApp.
 3. **Send booking request** checks every field, then opens `https://wa.me/<contact.whatsapp>?text=<message>`. **Copy message** copies the same text. **Share with family** sends a link that holds only the piece codes.
 
-The message for two pieces, delivered to Kukatpally for a half-saree function on 13 February 2027:
+The message for two pieces, delivered to Jayanagar for a wedding on 13 February 2027:
 
 ```
-Hi Kanaka! I'd like to book these for my half-saree function.
+Hi Kanaka! I'd like to book these for my wedding.
 
-1. Lakshmi Kasu Haram (KN-H012) · ₹1,499
-https://likithreddy07.github.io/jewellery/piece/lakshmi-kasu-haram/
-2. Ruby Kemp Jhumkas (KN-E004) · ₹399
-https://likithreddy07.github.io/jewellery/piece/ruby-kemp-jhumkas/
+1. Lakshmi Kasina Sara (H012) · ₹1,499
+https://likithreddy07.github.io/jewellery/piece/lakshmi-kasina-sara/
+2. Ruby Kemp Jhumkis (E004) · ₹399
+https://likithreddy07.github.io/jewellery/piece/ruby-kemp-jhumkis/
 
 Function date: Sat 13 Feb 2027
 Collect: Fri 12 Feb · Return: Sun 14 Feb
-Home delivery to Kukatpally
+Home delivery to Jayanagar
 Estimated rent ₹1,898 · Refundable deposit ₹5,000
 Name: Priya
-Note: Saree is maroon with gold zari
+Note: Saree is maroon with a gold border
 ```
 
 Extra days add a line such as `Extra days: 1 (+₹318)`, and a look's set price adds `Set price: {look} (−₹…)`. The business replies in the chat to confirm the pieces and the advance.
@@ -92,10 +92,10 @@ It lists the `todo` entries in `content/site.json` and the favicon:
 
 | Placeholder | What to do |
 |---|---|
-| `brand.name`, `brand.tagline` and `brand.description` | The business name is still Kanaka. After changing the name or tagline, run `npm run og-base` (see "Link previews"). |
+| `brand.name`, `brand.tagline` and `brand.description` | The business name is a working name. See "Renaming the business" below. After changing the tagline, run `npm run og-base` (see "Link previews"). |
 | `contact.whatsapp` | The business WhatsApp number. Until it changes, requests go to `910000000000`, which isn't a real number, and the build warns. |
-| `contact.instagram` | The handle without `@`. The placeholder is never linked. |
-| `service.city`, `service.areas` and `service.hours` | Hyderabad and its areas are placeholders. Run `npm run og-base` after changing the city. |
+| `contact.instagram` | The handle without `@`. The placeholder, `your.handle`, is never linked. |
+| `service.areas` and `service.hours` | The city, Bengaluru, is real. The areas and the hours are placeholders. |
 | `studio` | Set `enabled` to `true` and fill in the address if there is a studio for trial visits. |
 | `booking.rentalDays` and `booking.advancePercent` | 3 days and 30% are placeholders. |
 | `meter.goldRate22kPerGram` and `meter.goldRateDate` | The gold rate the home meter compares against. Update it before launch; the build warns once the date is more than 30 days old. |
@@ -113,6 +113,14 @@ Also before launch:
 - Replace the demo collections, occasions, looks and pieces. Every demo file has `"demo": true`, and the build counts them ("45 demo entries are still in content/"). Delete the flag, or the file, as each one becomes real.
 - Replace the photos. They are all placeholders: stock photos credited in `CREDITS.md`, and placeholder art. Update `CREDITS.md` to match.
 - Check `configs/site.json` if the GitHub account or the repository name isn't `likithreddy07/jewellery` (see "Base path").
+
+### Renaming the business
+
+The name is set in one place: `brand.name` in `content/site.json`. Page titles, link previews, the header, the footer and every WhatsApp message take it from there. Apart from the link-preview base in `content/brand/`, which step 2 remakes, no other file in `content/`, `src/` or `configs/` holds the name. Page addresses and piece codes don't contain it either, so links keep working after a rename. "Kanaka" in this README and the content guide is only the working name used as an example.
+
+1. Change `brand.name`. If the new name is long, also set `brand.shortName` for the header and the link-preview image; the build stops with a message when it's needed (see "The wordmark").
+2. With `npm run dev` running, run `npm run og-base`, so the link-preview base shows the new name (see "Link previews").
+3. Run `npm run build`. It warns while `content/brand/og-base.png` still shows the old name.
 
 ### `content/site.json`
 
@@ -151,7 +159,7 @@ Text limits count characters. Text can't start or end with a space, and can't ho
 | `home.glints` | Optional. Up to 12 `[x, y]` points, each from 0.05 to 0.95 as a fraction of the photo, where the lamp makes the hero photo glint. Laptops show all of them and phones the first four. Without it, a default set is used. |
 | `home.promises` | Exactly 4 lines of 4–48 characters, in the strip under the hero. |
 | `seo.indexable` | `false` keeps every page out of search results with a `noindex` tag. Set it to `true` at launch. The bag, Saved and 404 pages always stay out. |
-| `seo.homeTitle` | 10–60 characters. The home page's title after the brand: "Kanaka · Temple jewellery on rent in Hyderabad". |
+| `seo.homeTitle` | 10–60 characters. The home page's title after the brand: "Kanaka · Temple jewellery on rent in Bengaluru". |
 | `showDemoNotice` | `true` shows the strip above the header that says the site is a demo with placeholder content. |
 | `todo` | The placeholders still to replace. Every entry starts with `TODO(personalize):`. |
 
@@ -194,7 +202,7 @@ Run it again after changing `brand.name`, `brand.shortName`, `brand.tagline` or 
 - To look at the template, open http://localhost:5173/jewellery/?og=template&panel=0 while the dev server runs.
 - `og-base.png` is about 790 KB, because its grain doesn't compress. It is only an input to the build; visitors never download it. Each preview image is about 30–60 KB.
 
-Preview file names have no hash (`og/home.jpg`, `og/p-lakshmi-kasu-haram.jpg`), so a shared link keeps its image across deploys. Messages that were already sent keep the preview they were sent with.
+Preview file names have no hash (`og/home.jpg`, `og/p-lakshmi-kasina-sara.jpg`), so a shared link keeps its image across deploys. Messages that were already sent keep the preview they were sent with.
 
 ## Preview
 
@@ -219,8 +227,8 @@ If you rename the repository, or publish it from another GitHub account, change 
 
 ```json
 {
-  "base": "/kanaka/",
-  "siteUrl": "https://<github-user>.github.io/kanaka/"
+  "base": "/shop/",
+  "siteUrl": "https://<github-user>.github.io/shop/"
 }
 ```
 
@@ -265,7 +273,7 @@ GitHub Pages sends `Cache-Control: max-age=600` with every file, and the reposit
 
 - The bag stores its piece codes, the occasion and the three dates in `localStorage` (`jw.bag.v1`), the hearts store piece codes (`jw.saved.v1`), and the tab keeps its scroll positions in `sessionStorage`. The name, area and note exist only in the open form and are never stored. Share links carry piece codes only.
 - The booking link is the one place where personal details go into a URL. WhatsApp's click-to-chat link must hold the message in its `?text=` parameter, so the `wa.me` link carries the customer's name, area and note. The site builds the link only when Send is pressed, from checked input, and opens it directly with `rel="noopener noreferrer"` under the page's `no-referrer` policy, so no `Referer` header passes it on. The link is never logged, never stored and never shown on the page. On a laptop the `wa.me` address still lands in the browser's history, which no website can prevent. Copy message keeps the text out of any URL.
-- The booking form, `?items=` links, filter parameters and stored data accept only allowed values, and invalid input shows a message instead of being quietly changed. Names are 1–60 characters of letters (in any script), spaces and `. ' -`; the area is up to 60 characters and the note up to 300. The function date runs from today to 12 months ahead. Collect is on or before the function date and return on or after it, each at most 7 days away. A share link takes at most 20 codes in the `KN-H012` format.
+- The booking form, `?items=` links, filter parameters and stored data accept only allowed values, and invalid input shows a message instead of being quietly changed. Names are 1–60 characters of letters (in any script), spaces and `. ' -`; the area is up to 60 characters and the note up to 300. The function date runs from today to 12 months ahead. Collect is on or before the function date and return on or after it, each at most 7 days away. A share link takes at most 20 codes in the `H012` format.
 - Fonts and photos are served from the site itself, and there is no analytics, tracking or outside script. The only outside links go to WhatsApp, Instagram and the studio's map, and each one opens with `rel="noopener noreferrer"`.
 - Every built page has a Content Security Policy meta tag (`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; …`) and `<meta name="referrer" content="no-referrer">`. The dev server has no CSP, because Vite's hot reload needs an inline script.
 - React renders content as text, and the build writes content into each page's HTML through one escaping helper. ESLint rejects `dangerouslySetInnerHTML`, `innerHTML`, and any `target` attribute outside the two external-link helpers.
@@ -347,4 +355,4 @@ The audit step stops the deploy when a dependency has a high or critical advisor
 4. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 5. The push starts the workflow; follow it in the **Actions** tab. If that first run failed because Pages was not enabled yet, re-run it from the **Actions** tab now that the source is set.
 6. When the run finishes, the site is at `https://<github-user>.github.io/jewellery/`.
-7. Send yourself one piece link on WhatsApp, for example `https://<github-user>.github.io/jewellery/piece/lakshmi-kasu-haram/`. Check that the preview shows the photo, the piece's name and the wordmark. WhatsApp shows some previews as a wide card and some as a square thumbnail, and both should look right.
+7. Send yourself one piece link on WhatsApp, for example `https://<github-user>.github.io/jewellery/piece/lakshmi-kasina-sara/`. Check that the preview shows the photo, the piece's name and the wordmark. WhatsApp shows some previews as a wide card and some as a square thumbnail, and both should look right.
