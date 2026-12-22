@@ -1,8 +1,9 @@
 import { Skeleton } from "../ui/Skeleton";
+import { BottomBarSlot } from "./BottomBarSlot";
 
 // The Suspense fallback while a page's chunk loads (design 3.2, 10.1). Each kind keeps the shape
 // of its page, so the swap barely moves anything: a noir band over an ivory grid for catalogue
-// pages, the hero for home, the photo and details for a piece, and a plain ivory page.
+// pages, the hero for home, the photo, details and booking bar for a piece, and a plain ivory page.
 
 export type SkeletonKind = "home" | "band" | "piece" | "plain";
 
@@ -21,7 +22,8 @@ function CardGrid() {
   );
 }
 
-export function PageSkeleton({ kind }: { kind: SkeletonKind }) {
+/** `photos`: how many photos the piece's gallery shows, for the "piece" kind. */
+export function PageSkeleton({ kind, photos = 1 }: { kind: SkeletonKind; photos?: number }) {
   if (kind === "home") {
     // The lamp hero's own grid (.hero-*), so the eyebrow, the window and the headline sit where the
     // page will put them: stacked and centred on phones, text beside the window on laptops.
@@ -46,21 +48,44 @@ export function PageSkeleton({ kind }: { kind: SkeletonKind }) {
     );
   }
   if (kind === "piece") {
-    // The piece page's own layout classes: the full-bleed slide below 1024px (centred and capped on
-    // tablets), the framed stage on laptops.
+    // The piece page's own layout classes (Gallery), so the photo's box is the page's: below 1024px
+    // the full-bleed carousel, one slide per photo (centred and capped on tablets) and the dots
+    // under it; on laptops the framed stage, which leaves room for the row of coin thumbnails when
+    // there is more than one photo. Below 1024px the booking bar's place on the tab bar is held
+    // too, so the bottom stack doesn't grow when the page's bar replaces it.
+    const several = photos > 1;
+    const each = Array.from({ length: photos }, (_, i) => i);
     return (
       <div aria-hidden="true" className="surface-ivory">
         <div className="wrap piece-layout">
           <div className="piece-gallery-col">
-            <div className="piece-rail lg:hidden">
-              <div className="piece-rail-slide">
-                <Skeleton className="arch block aspect-[4/5] w-full" />
+            <div className="lg:hidden">
+              <div className="piece-rail">
+                {each.map((i) => (
+                  <div key={i} className="piece-rail-slide">
+                    <Skeleton className="arch block aspect-[4/5] w-full" />
+                  </div>
+                ))}
               </div>
+              {several && (
+                <div className="piece-dots">
+                  {each.map((i) => (
+                    <Skeleton key={i} className="h-1.5 w-1.5 rounded-pill" />
+                  ))}
+                </div>
+              )}
             </div>
-            <div className="piece-stage hidden lg:block">
+            <div className="piece-stage hidden lg:block" data-thumbs={several || undefined}>
               <div className="framed-tight">
                 <Skeleton className="arch block aspect-[4/5] w-full" />
               </div>
+              {several && (
+                <div className="piece-thumbs">
+                  {each.map((i) => (
+                    <Skeleton key={i} className="h-16 w-16 rounded-pill" />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
           <div className="piece-details-col">
@@ -71,6 +96,17 @@ export function PageSkeleton({ kind }: { kind: SkeletonKind }) {
             <Skeleton className="mt-s6 h-14 w-full rounded-pill" />
           </div>
         </div>
+        {/* The bar portals out of this aria-hidden subtree, so it carries its own. */}
+        <BottomBarSlot>
+          <div aria-hidden="true" className="action-bar">
+            <div className="min-w-0 flex-1">
+              <Skeleton tone="dark" className="h-4 w-28 rounded-pill" />
+              <Skeleton tone="dark" className="mt-s2 h-3 w-20 rounded-pill" />
+            </div>
+            <Skeleton tone="dark" className="h-12 w-12 shrink-0 rounded-pill" />
+            <Skeleton tone="dark" className="h-12 w-28 shrink-0 rounded-pill" />
+          </div>
+        </BottomBarSlot>
       </div>
     );
   }

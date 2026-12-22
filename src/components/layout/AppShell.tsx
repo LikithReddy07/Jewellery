@@ -1,7 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Location } from "react-router";
+import { pieceBySlug } from "../../config/catalog";
 import { useCalmMotion } from "../../lib/motion";
-import { pageForPath, prefetchWhenIdle, type PageKey } from "../../lib/prefetch";
+import { matchPage, prefetchWhenIdle, type PageKey } from "../../lib/prefetch";
 import { POINTER_FX, useMediaQuery } from "../../lib/useMediaQuery";
 import { BagDrawer } from "../bag/BagDrawer";
 import { FlyLayer } from "../bag/FlyLayer";
@@ -41,6 +42,13 @@ const SKELETON: Record<PageKey, SkeletonKind> = {
   visit: "band",
   notFound: "band",
 };
+
+/** The skeleton of the page a path renders. A piece's has as many photos as the piece, as its gallery does. */
+function RouteSkeleton({ pathname }: { pathname: string }) {
+  const { page, slug } = matchPage(pathname);
+  const piece = page === "piece" && slug !== undefined ? pieceBySlug(slug) : undefined;
+  return <PageSkeleton kind={SKELETON[page]} photos={piece?.photos.length} />;
+}
 
 interface AppShellProps {
   /** The routes for one location; PageTransition pins each <main> to its own. */
@@ -96,7 +104,7 @@ export function AppShell({ routes, dev }: AppShellProps) {
         <PageTransition>
           {(location) => (
             <RouteErrorBoundary>
-              <Suspense fallback={<PageSkeleton kind={SKELETON[pageForPath(location.pathname)]} />}>{routes(location)}</Suspense>
+              <Suspense fallback={<RouteSkeleton pathname={location.pathname} />}>{routes(location)}</Suspense>
             </RouteErrorBoundary>
           )}
         </PageTransition>

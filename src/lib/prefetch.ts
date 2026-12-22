@@ -87,7 +87,7 @@ const SLUG_LOOKUPS: Partial<Record<PageKey, (slug: string) => unknown>> = {
  * "notFound", and so is a slug the catalogue doesn't have, which its page would render as the
  * not-found page anyway.
  */
-function matchPage(pathname: string): { page: PageKey; slug?: string } {
+export function matchPage(pathname: string): { page: PageKey; slug?: string } {
   const matches = matchRoutes(ROUTE_OBJECTS, pathname);
   const last = matches?.[matches.length - 1];
   const page = last?.route.handle as PageKey | undefined;
