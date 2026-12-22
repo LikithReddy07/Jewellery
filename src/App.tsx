@@ -5,7 +5,7 @@ import { AppShell } from "./components/layout/AppShell";
 import { GoldDefs } from "./components/motifs/GoldDefs";
 import { site } from "./config/catalog";
 import { CalmMotionContext, usePrefersReducedMotion } from "./lib/motion";
-import { PAGE_ROUTES, routeLoaders, type PageKey, type PageLoader } from "./lib/prefetch";
+import { PAGE_ROUTES, pageForPath, routeLoaders, type PageKey, type PageLoader } from "./lib/prefetch";
 import { BagProvider } from "./state/BagProvider";
 import type { PreviewParams } from "./state/preview-params";
 import { SavedProvider } from "./state/SavedProvider";
@@ -17,9 +17,10 @@ import { UiProvider } from "./state/UiProvider";
 
 /**
  * A page whose chunk has already loaded renders at once instead of suspending for a tick behind
- * the shell's skeleton. main.tsx loads the first page's chunk before the first render, so the
- * first commit holds the page and its LCP photo. The choice is made once per mount, so a chunk
- * that finishes loading later never swaps the component under a mounted page.
+ * the shell's skeleton. main.tsx waits up to a second for the first page's chunk before the first
+ * render, so the first commit holds the page and its LCP photo; a later chunk shows the skeleton
+ * until it arrives. The choice is made once per mount, so a chunk that finishes loading later
+ * never swaps the component under a mounted page.
  */
 function page(load: PageLoader): ComponentType {
   const Lazy = lazy(load);
@@ -42,14 +43,20 @@ const LazyDevPanel = import.meta.env.DEV ? lazy(() => import("./dev/DevPanel")) 
 // would give home links and history entries a URL that isn't the route's own.
 const basename = site.base;
 
-/** The routes of design 2.1 for one location. PageTransition pins each page to its own. */
+/**
+ * The routes of design 2.1 for one location. PageTransition pins each page to its own. A slug the
+ * catalogue doesn't have matches only the catch-all, so the not-found page renders without its
+ * route's chunk, which 404.html doesn't preload (pageForPath).
+ */
 function routes(location: Location) {
+  const known = pageForPath(location.pathname) !== "notFound";
   return (
     <Routes location={location}>
-      {PAGE_ROUTES.map(({ path, page }) => {
-        const Page = pages[page];
-        return <Route key={path} path={path} element={<Page />} />;
-      })}
+      {known &&
+        PAGE_ROUTES.map(({ path, page }) => {
+          const Page = pages[page];
+          return <Route key={path} path={path} element={<Page />} />;
+        })}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

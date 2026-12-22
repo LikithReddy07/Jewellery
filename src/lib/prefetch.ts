@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { matchRoutes, type RouteObject } from "react-router";
-import { site } from "../config/catalog";
+import { collectionBySlug, lookBySlug, occasionBySlug, pieceBySlug, site } from "../config/catalog";
 
 // Route chunks (design 3.4, 10.1). Each page has one loader; React.lazy uses the same function as
 // the hover, focus and idle prefetches, so a page is only ever imported once.
@@ -74,11 +74,33 @@ export const PAGE_ROUTES: ReadonlyArray<{ path: string; page: PageKey }> = [
 
 const ROUTE_OBJECTS: RouteObject[] = PAGE_ROUTES.map((r) => ({ path: r.path, handle: r.page }));
 
-/** The page a pathname renders, or "notFound". */
-export function pageForPath(pathname: string): PageKey {
+/** The lookup each slug route's page makes (src/pages): a slug the catalogue doesn't have renders the not-found page. */
+const SLUG_LOOKUPS: Partial<Record<PageKey, (slug: string) => unknown>> = {
+  collection: collectionBySlug,
+  occasion: occasionBySlug,
+  look: lookBySlug,
+  piece: pieceBySlug,
+};
+
+/**
+ * The page a pathname renders and its slug, if its route has one. A path no route matches is
+ * "notFound", and so is a slug the catalogue doesn't have, which its page would render as the
+ * not-found page anyway.
+ */
+function matchPage(pathname: string): { page: PageKey; slug?: string } {
   const matches = matchRoutes(ROUTE_OBJECTS, pathname);
   const last = matches?.[matches.length - 1];
-  return (last?.route.handle as PageKey | undefined) ?? "notFound";
+  const page = last?.route.handle as PageKey | undefined;
+  if (!last || !page) return { page: "notFound" };
+  const { slug } = last.params;
+  const lookup = SLUG_LOOKUPS[page];
+  if (lookup && (slug === undefined || !lookup(slug))) return { page: "notFound" };
+  return { page, slug };
+}
+
+/** The page a pathname renders, or "notFound" for an unknown path or slug. */
+export function pageForPath(pathname: string): PageKey {
+  return matchPage(pathname).page;
 }
 
 function load(page: PageKey): void {
@@ -90,7 +112,8 @@ function load(page: PageKey): void {
  * The chunk for the document's own page, before the first render (src/main.tsx). The route file
  * modulepreloads it, so this rarely waits, and the first commit then holds the page and its LCP
  * photo instead of the skeleton, which painted first and pushed the photo a commit later (design
- * 10.1). `pathname` includes the base.
+ * 10.1). main.tsx waits for it for a second at most. An unknown slug loads the not-found page's
+ * chunk, which 404.html preloads, not its route's. `pathname` includes the base.
  */
 export function loadFirstPage(pathname: string): Promise<unknown> {
   const inApp = pathname.startsWith(site.base) ? pathname.slice(site.base.length - 1) : pathname;

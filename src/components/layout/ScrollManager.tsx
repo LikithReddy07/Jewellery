@@ -154,10 +154,10 @@ export function ScrollManager() {
     [],
   );
 
-  // A layout effect, not a passive one: the first commit holds the first page (main.tsx loads its
-  // chunk before rendering), and its PageTitle reports ready in its own layout effect. This one
-  // runs first, because the shell renders ScrollManager before PageTransition, so a #hash or a
-  // reload's saved position on the first page isn't missed.
+  // A layout effect, not a passive one: the first commit usually holds the first page (main.tsx
+  // waits up to a second for its chunk), and its PageTitle reports ready in its own layout
+  // effect. This one runs first, because the shell renders ScrollManager before PageTransition,
+  // so a #hash or a reload's saved position on the first page isn't missed.
   useLayoutEffect(
     () =>
       routeAnnouncer.onReady(() => {

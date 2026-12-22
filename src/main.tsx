@@ -15,9 +15,21 @@ const boot: Promise<PreviewParams | null> = import.meta.env.DEV
   ? import("./dev/preview").then((m) => m.readPreview(window.location.search))
   : Promise.resolve(null);
 
+/** The longest the first render waits for its page's chunk, in ms. */
+const FIRST_PAGE_WAIT = 1000;
+
 // The first page's chunk as well, so the first commit holds the page rather than its skeleton
-// (src/lib/prefetch.ts). A failed import still renders; the route's error boundary handles it.
-const firstPage = loadFirstPage(window.location.pathname).catch(() => undefined);
+// (src/lib/prefetch.ts). A chunk later than FIRST_PAGE_WAIT doesn't hold back the shell: the app
+// renders with the page's skeleton, and the page replaces it when the same import resolves
+// (React.lazy in src/App.tsx). A failed import still renders; the route's error boundary handles it.
+const firstPage = new Promise<void>((resolve) => {
+  const late = window.setTimeout(resolve, FIRST_PAGE_WAIT);
+  const done = () => {
+    window.clearTimeout(late);
+    resolve();
+  };
+  loadFirstPage(window.location.pathname).then(done, done);
+});
 
 void Promise.all([boot, firstPage]).then(([preview]) => {
   const container = document.getElementById("root");
