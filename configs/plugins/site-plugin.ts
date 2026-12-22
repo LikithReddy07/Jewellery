@@ -8,16 +8,16 @@ import { readContent } from "./content-files.ts";
 import { fillMarker, headBlock } from "./html.ts";
 import { addBuildTags, writePages } from "./pages.ts";
 
-// The site plugin (design 4.6). `kanaka:content` reads and validates content/ once per build, and
+// The site plugin (design 4.6). `site:content` reads and validates content/ once per build, and
 // on every content or photo change in dev, then serves the result as two virtual modules:
 // - virtual:catalog, the normalized catalog (the only way the app sees content);
 // - virtual:catalog-issues, the warnings for the DEV pill (always [] in a build, so no issue text ships).
 // Errors fail `vite build` with the full list. In dev the server always starts, and loading the
 // catalog throws the same list instead, so Vite shows it in its error overlay.
-// `kanaka:pages` (build only) adds the CSP and font preloads to index.html, then writes every
+// `site:pages` (build only) adds the CSP and font preloads to index.html, then writes every
 // route's HTML file, 404.html, the link-preview images, sitemap.xml and robots.txt (design 5).
 
-export interface KanakaSiteOptions {
+export interface SitePluginOptions {
   /** The repository root, which holds content/. */
   root: string;
   /** configs/site.json */
@@ -46,7 +46,7 @@ function summary(issues: readonly Issue[]): string {
   return `${head}\n${formatIssues(issues)}`;
 }
 
-export function kanakaSite(options: KanakaSiteOptions): Plugin[] {
+export function sitePlugin(options: SitePluginOptions): Plugin[] {
   let config: ResolvedConfig;
   let catalog: Catalog | null = null;
   let errors: Issue[] = [];
@@ -72,7 +72,7 @@ export function kanakaSite(options: KanakaSiteOptions): Plugin[] {
   }
 
   const content: Plugin = {
-    name: "kanaka:content",
+    name: "site:content",
 
     configResolved(resolved) {
       config = resolved;
@@ -128,18 +128,18 @@ export function kanakaSite(options: KanakaSiteOptions): Plugin[] {
       for (const event of ["add", "change", "unlink", "addDir", "unlinkDir"] as const) server.watcher.on(event, onChange);
     },
 
-    // Serve and build: the home meta goes between the kn:head markers (design 5.2). The pages step
+    // Serve and build: the home meta goes between the site:head markers (design 5.2). The pages step
     // later swaps in each route's own block, so the markers stay.
     transformIndexHtml(page) {
       if (!catalog) return page;
       const filled = fillMarker(page, "head", headBlock(routeMeta({ kind: "home", path: "" }, catalog), catalog.site));
-      if (filled === null) throw new Error("index.html is missing the <!--kn:head--> markers.");
+      if (filled === null) throw new Error("index.html is missing the <!--site:head--> markers.");
       return filled;
     },
   };
 
   const pages: Plugin = {
-    name: "kanaka:pages",
+    name: "site:pages",
     apply: "build",
 
     // After Vite has added the entry script and CSS, so the CSP can go before all of them (design 5.7).
@@ -166,7 +166,7 @@ export function kanakaSite(options: KanakaSiteOptions): Plugin[] {
           publicDir: config.publicDir,
           ogBase: path.join(options.root, "content", "brand", "og-base.png"),
           bundle,
-          keepManifest: process.env.KANAKA_KEEP_MANIFEST === "1",
+          keepManifest: process.env.SITE_KEEP_MANIFEST === "1",
         });
       },
     },

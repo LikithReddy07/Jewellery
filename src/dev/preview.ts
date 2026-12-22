@@ -4,7 +4,7 @@ import type { PreviewParams } from "../state/preview-params";
 // `import.meta.env.DEV ? import("./dev/preview") : …` in main.tsx. Every value is allowlisted;
 // anything else is ignored and listed in the DEV pill.
 
-const SENTINEL = "__kanaka_dev_preview__";
+const SENTINEL = "__site_dev_preview__";
 const DEV_KEYS = new Set(["motion", "panel", "og", "today", "drawer", "lamp"]);
 /** Params the app itself reads (design 2.3). They belong to the pages, so they are not listed here. */
 const APP_KEYS = new Set(["items", "type", "style", "stone", "price", "occasion", "sort"]);

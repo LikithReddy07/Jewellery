@@ -2,10 +2,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "path";
 import site from "./site.json";
-import { kanakaSite } from "./plugins/kanaka-site";
+import { sitePlugin } from "./plugins/site-plugin";
 
 export default defineConfig({
-  plugins: [react(), ...kanakaSite({ root: resolve(__dirname, ".."), site })],
+  plugins: [react(), ...sitePlugin({ root: resolve(__dirname, ".."), site })],
   base: site.base,
   build: {
     manifest: true, // read by the pages step for per-route modulepreload, then deleted

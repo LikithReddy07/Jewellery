@@ -13,7 +13,7 @@ import { useUi } from "../state/ui-context";
 // route links, the motion switch, a `today` input and "Clear storage". It renders in
 // #overlay-root, so it stays usable while an overlay makes #root inert.
 
-const SENTINEL = "__kanaka_dev_panel__";
+const SENTINEL = "__site_dev_panel__";
 const STORED = { local: ["jw.bag.v1", "jw.saved.v1"], session: ["jw.scroll.v1", "jw.reloaded"] } as const;
 
 function hrefWith(changes: Record<string, string | null>): string {

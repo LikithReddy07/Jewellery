@@ -128,7 +128,7 @@ async function main() {
   await checkDevServer(url);
   const chrome = await chromePath();
 
-  const temp = await fs.mkdtemp(path.join(os.tmpdir(), "kanaka-og-base-"));
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), "og-base-"));
   try {
     // Both runs share these flags. Its own throwaway profile keeps Chrome away from the user's.
     const flags = [

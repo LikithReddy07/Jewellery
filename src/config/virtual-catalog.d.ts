@@ -1,4 +1,4 @@
-// Types for the two modules the kanaka:content plugin serves (configs/plugins/kanaka-site.ts).
+// Types for the two modules the site:content plugin serves (configs/plugins/site-plugin.ts).
 
 declare module "virtual:catalog" {
   const catalog: import("./content.types").Catalog;

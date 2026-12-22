@@ -80,8 +80,8 @@ const insertAt = (page: string, index: number, text: string): string => page.sli
  */
 export function addBuildTags(page: string, base: string, bundle: Rollup.OutputBundle): string {
   const fonts = joinHtml([fontPreload(base, fontFile(bundle, FONTS.display)), fontPreload(base, fontFile(bundle, FONTS.sans))]);
-  const preload = page.indexOf("<!--kn:preload-->");
-  if (preload < 0) throw new Error("index.html is missing the <!--kn:preload--> markers.");
+  const preload = page.indexOf("<!--site:preload-->");
+  if (preload < 0) throw new Error("index.html is missing the <!--site:preload--> markers.");
   const withFonts = insertAt(page, preload, `${fonts.value}\n    `);
   const charset = withFonts.indexOf(CHARSET);
   if (charset < 0) throw new Error(`index.html needs ${CHARSET} at the top of <head>, so the CSP meta can follow it.`);
@@ -155,7 +155,7 @@ function noscriptBlock(meta: RouteMeta, site: Site): SafeHtml {
 
 function checkTemplate(template: string): void {
   for (const name of MARKERS) {
-    if (!hasMarker(template, name)) throw new Error(`index.html is missing the <!--kn:${name}--> markers.`);
+    if (!hasMarker(template, name)) throw new Error(`index.html is missing the <!--site:${name}--> markers.`);
   }
   if (!template.includes(HTML_TAG)) throw new Error(`index.html must start with ${HTML_TAG}.`);
 }
@@ -169,7 +169,7 @@ function renderPage(template: string, route: Route, meta: RouteMeta, ctx: PageCo
   let page = template;
   for (const [name, block] of blocks) {
     const next = replaceMarker(page, name, block);
-    if (next === null) throw new Error(`index.html is missing the <!--kn:${name}--> markers.`);
+    if (next === null) throw new Error(`index.html is missing the <!--site:${name}--> markers.`);
     page = next;
   }
   // With the notice off, --notice-h is 0 from the first paint (design 1.7).
@@ -233,7 +233,7 @@ export interface PagesOptions {
   /** content/brand/og-base.png */
   ogBase: string;
   bundle: Rollup.OutputBundle;
-  /** Leave dist/.vite/ in place for the verification budget script (KANAKA_KEEP_MANIFEST=1). */
+  /** Leave dist/.vite/ in place for the verification budget script (SITE_KEEP_MANIFEST=1). */
   keepManifest: boolean;
 }
 

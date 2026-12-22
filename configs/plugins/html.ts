@@ -74,10 +74,10 @@ export function headBlock(meta: RouteMeta, site: Site): SafeHtml {
   return joinHtml(tags);
 }
 
-/** Where `<!--kn:{name}-->` … `<!--/kn:{name}-->` sit in the page, or null when either marker is missing. */
+/** Where `<!--site:{name}-->` … `<!--/site:{name}-->` sit in the page, or null when either marker is missing. */
 function findMarker(page: string, name: string): { start: number; inner: number; close: number; end: number } | null {
-  const open = `<!--kn:${name}-->`;
-  const closeTag = `<!--/kn:${name}-->`;
+  const open = `<!--site:${name}-->`;
+  const closeTag = `<!--/site:${name}-->`;
   const start = page.indexOf(open);
   if (start < 0) return null;
   const close = page.indexOf(closeTag, start + open.length);
@@ -85,7 +85,7 @@ function findMarker(page: string, name: string): { start: number; inner: number;
   return { start, inner: start + open.length, close, end: close + closeTag.length };
 }
 
-/** Replaces the content between `<!--kn:{name}-->` and `<!--/kn:{name}-->`, keeping the markers for the pages step. */
+/** Replaces the content between `<!--site:{name}-->` and `<!--/site:{name}-->`, keeping the markers for the pages step. */
 export function fillMarker(page: string, name: string, content: SafeHtml): string | null {
   const at = findMarker(page, name);
   if (!at) return null;

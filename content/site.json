@@ -6,7 +6,7 @@
   },
   "contact": {
     "whatsapp": "910000000000",
-    "instagram": "kanaka.placeholder"
+    "instagram": "your.handle"
   },
   "service": {
     "city": "Bengaluru",
@@ -17,7 +17,7 @@
   },
   "studio": {
     "enabled": false,
-    "name": "Kanaka studio",
+    "name": "Our studio",
     "address": "Placeholder address, Jayanagar 4th Block, Bengaluru 560011",
     "mapsUrl": "https://maps.app.goo.gl/placeholder",
     "hours": "By appointment",
@@ -163,7 +163,7 @@
   },
   "showDemoNotice": true,
   "todo": [
-    "TODO(personalize): brand.name, brand.tagline and brand.description (the business name is still Kanaka)",
+    "TODO(personalize): brand.name, brand.tagline and brand.description (the business name is a working name)",
     "TODO(personalize): contact.whatsapp (the business number, digits only with 91)",
     "TODO(personalize): contact.instagram (the handle without @)",
     "TODO(personalize): service.areas and service.hours",
