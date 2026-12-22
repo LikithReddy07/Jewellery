@@ -55,7 +55,7 @@ The site is written in English. Where a local word fits better, it is the Kannad
 | Half-saree | Langa davani | the half-saree outfit, and the function | the Half-saree local line and look |
 | Baby shower | Seemantha | the ceremony for a first pregnancy | the occasion's name, address and booking phrase |
 | Baby shower | Bayake ⚑ | the rite that meets a first pregnancy's cravings | the Seemantha local line |
-| Dance debut | Rangapravesha | a dancer's first full performance on stage | the occasion's name, address and booking phrase; the Dance collection; the look "Rangapravesha, head to toe" |
+| Dance debut | Rangapravesha | a dancer's first full performance on stage | the local line, address and booking phrase of "Dance debut & recitals"; the collection "Dance & Rangapravesha"; the look "Rangapravesha, head to toe" |
 | Festival | Habba | festival | the Festivals local line |
 | Festivals | Varamahalakshmi, Gowri, Deepavali | festivals celebrated in Karnataka | the Festivals local line |
 | Long necklace | haara | necklace | the "Long haara" filter, Ruby Pendant Pearl Haara, set contents |
