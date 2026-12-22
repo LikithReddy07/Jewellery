@@ -1,5 +1,5 @@
 {
-  "code": "KN-H012",
+  "code": "H012",
   "slug": "lakshmi-kasina-sara",
   "name": "Lakshmi Kasina Sara",
   "localNames": ["Lakshmi sara"],
@@ -19,7 +19,7 @@
   "deposit": 4000,
   "description": "Fifty-one Lakshmi coins on a long chain, the kind amma wore at her wedding. Sits right on a reshme saree and pairs with a kemp choker.",
   "badges": ["bridal-favourite"],
-  "pairsWith": ["KN-N003", "KN-E004"],
+  "pairsWith": ["N003", "E004"],
   "available": true,
   "addedOn": "2026-12-01",
   "order": 10,

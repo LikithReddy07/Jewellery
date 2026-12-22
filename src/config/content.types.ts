@@ -190,7 +190,7 @@ export interface Catalog {
 }
 
 export interface Issue {
-  /** Repository-relative file, for example "content/pieces/kn-h012.json". */
+  /** Repository-relative file, for example "content/pieces/h012.json". */
   file: string;
   /** Field path inside the file, for example "photos[0].alt". Empty for whole-file issues. */
   path: string;

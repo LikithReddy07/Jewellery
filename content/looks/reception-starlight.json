@@ -2,7 +2,7 @@
   "slug": "reception-starlight",
   "name": "Reception in starlight",
   "occasion": "reception",
-  "pieces": ["KN-S010", "KN-B009"],
+  "pieces": ["S010", "B009"],
   "cover": {
     "src": "photos/reception-ad/starlight-ad-kadas-1.webp",
     "alt": "Two gold-tone bangles set with white stones, one with a small drop charm, on black",

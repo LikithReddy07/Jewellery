@@ -2,7 +2,7 @@
   "slug": "muhurtha-temple-gold",
   "name": "Muhurtha in temple gold",
   "occasion": "muhurtha",
-  "pieces": ["KN-S001", "KN-H012", "KN-B004", "KN-NT001"],
+  "pieces": ["S001", "H012", "B004", "NT001"],
   "setRent": 7499,
   "cover": {
     "src": "photos/temple-kemp/ruby-kemp-kadas-1.webp",

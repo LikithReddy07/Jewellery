@@ -3,7 +3,7 @@
 // content is the only kind accepted from URLs and storage. Pure.
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/; // 2–60 chars, checked separately
-export const CODE_RE = /^[A-Z]{2}-[A-Z]{1,2}\d{3}$/; // e.g. KN-H012, KN-NT001
+export const CODE_RE = /^[A-Z]{1,2}\d{3}$/; // e.g. H012, NT001
 export const PHOTO_RE = /^photos\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
 
 /** The resized copies `npm run photos` writes next to every master, widest first (design 9.2). */
@@ -18,7 +18,7 @@ export function isCode(value: unknown): value is string {
   return typeof value === "string" && CODE_RE.test(value);
 }
 
-/** The content file name for a piece: KN-H012 lives in content/pieces/kn-h012.json. */
+/** The content file name for a piece: H012 lives in content/pieces/h012.json. */
 export function pieceFileName(code: string): string {
   return code.toLowerCase();
 }

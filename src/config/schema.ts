@@ -27,10 +27,10 @@ export type Spec =
 
 export type Fields = Readonly<Record<string, Spec>>;
 
-export const CODE_MSG = '"{field}" must look like KN-H012: two capital letters, a hyphen, one or two capital letters and three digits.';
+export const CODE_MSG = '"{field}" must look like H012: one or two capital letters and three digits.';
 export const SLUG_MSG = '"{field}" must be 2–60 characters of a–z, 0–9 and single hyphens, like "temple-kemp".';
 
-const code = { t: "str", min: 7, max: 8, re: CODE_RE, reMsg: CODE_MSG } as const;
+const code = { t: "str", min: 4, max: 5, re: CODE_RE, reMsg: CODE_MSG } as const;
 const slug = { t: "str", min: 2, max: 60, re: SLUG_RE, reMsg: SLUG_MSG, msg: SLUG_MSG } as const;
 /** A slug or code that names another file. The rule pass reports unknown values with the allowed list. */
 const ref = { t: "str", min: 1, max: 60 } as const;

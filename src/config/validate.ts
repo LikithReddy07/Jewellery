@@ -35,7 +35,7 @@ import { groupINR } from "../lib/money.ts";
 
 /** One JSON file, as read by the plugin. */
 export interface ContentFile {
-  /** Repository-relative path with forward slashes, for example "content/pieces/kn-h012.json". */
+  /** Repository-relative path with forward slashes, for example "content/pieces/h012.json". */
   file: string;
   /** The parsed JSON. */
   data?: unknown;
@@ -203,7 +203,7 @@ function lineColumn(text: string, offset: number): { line: number; column: numbe
   return { line: lines.length, column: lines[lines.length - 1].length + 1 };
 }
 
-/** One line per issue, as the build prints them: `✖ content/pieces/kn-h012.json › photos[0].alt: …`. */
+/** One line per issue, as the build prints them: `✖ content/pieces/h012.json › photos[0].alt: …`. */
 export function formatIssues(issues: readonly Issue[]): string {
   return issues
     .map((i) => `${i.severity === "error" ? "✖" : "⚠"} ${i.file}${i.path ? ` › ${i.path}` : ""}: ${i.message}`)

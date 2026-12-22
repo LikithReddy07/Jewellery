@@ -98,7 +98,7 @@ export default function DevPanel({ preview }: DevPanelProps) {
     ...one("a piece", catalog.pieces[0]?.path),
     ["bag", "bag/"],
     ["bag drawer", `${catalog.pieces[0]?.path ?? ""}?drawer=open`],
-    ["shared bag", "bag/?items=KN-H012,KN-E004,KN-ZZ999"],
+    ["shared bag", "bag/?items=H012,E004,ZZ999"],
     ["saved", "saved/"],
     ["how it works", "how-it-works/"],
     ["faq", "faq/"],

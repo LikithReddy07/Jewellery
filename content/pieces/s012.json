@@ -1,5 +1,5 @@
 {
-  "code": "KN-S012",
+  "code": "S012",
   "slug": "temple-dance-set",
   "name": "Temple Dance Set, 10 pieces",
   "collection": "dance",
@@ -19,7 +19,7 @@
   "includes": ["Raagate", "Forehead pendant", "Surya and chandra", "Jhumkis", "Ear chains", "Choker", "Long haara", "Daabu", "Pair of vankis", "Bangles"],
   "description": "Everything your guru asks for, in one box. Light enough for a two-hour recital and secure enough for every adavu.",
   "badges": ["dance-ready"],
-  "pairsWith": ["KN-J001", "KN-AN001"],
+  "pairsWith": ["J001", "AN001"],
   "available": true,
   "addedOn": "2026-10-11",
   "order": 10,

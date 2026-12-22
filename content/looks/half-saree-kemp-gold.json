@@ -2,7 +2,7 @@
   "slug": "half-saree-kemp-gold",
   "name": "Half-saree in kemp and gold",
   "occasion": "half-saree",
-  "pieces": ["KN-N003", "KN-E004", "KN-T002", "KN-H012", "KN-J001"],
+  "pieces": ["N003", "E004", "T002", "H012", "J001"],
   "setRent": 3299,
   "cover": {
     "src": "photos/temple-kemp/ruby-kemp-choker-2.webp",
