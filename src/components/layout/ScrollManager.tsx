@@ -11,12 +11,20 @@ import { pageTransition, routeAnnouncer } from "./route-events";
 // - Back and Forward (POP) restore the saved position once the page has mounted, retrying for up
 //   to 10 frames until the document is tall enough. A reload restores it too.
 // - Changes to only the search params or only the overlay state leave the scroll alone.
+// - Positions are saved per history entry, under its key plus its path and search. React Router
+//   gives every document's first entry the key "default", so with the key alone a page loaded by
+//   address or bookmark in the same tab would open at the previous page's position.
 
 const SCROLL_KEY = "jw.scroll.v1";
 const MAX_ENTRIES = 50;
 const MAX_FRAMES = 10;
 
 type Pending = { kind: "top"; hash: string } | { kind: "restore"; y: number; hash: string };
+
+/** The key a history entry's position is saved under. */
+function entryKey(location: Location): string {
+  return `${location.key}|${location.pathname}${location.search}`;
+}
 
 function loadPositions(): Map<string, number> {
   const raw = readKey(SCROLL_KEY, "session");
@@ -85,7 +93,7 @@ function scrollToHash(hash: string): void {
 }
 
 function initialPending(location: Location, positions: Map<string, number>): Pending | null {
-  const saved = positions.get(location.key);
+  const saved = positions.get(entryKey(location));
   if (saved !== undefined) return { kind: "restore", y: saved, hash: "" };
   return location.hash ? { kind: "top", hash: location.hash } : null;
 }
@@ -108,18 +116,19 @@ export function ScrollManager() {
 
   useLayoutEffect(() => {
     const before = previous.current;
-    if (before.key === location.key) return;
+    const left = entryKey(before);
+    if (left === entryKey(location)) return;
     previous.current = location;
     const map = positions.current;
     if (map) {
       // The page being left is still on screen (the new one waits for its exit), so this is its position.
-      map.delete(before.key);
-      map.set(before.key, window.scrollY);
+      map.delete(left);
+      map.set(left, window.scrollY);
       savePositions(map);
     }
     if (before.pathname === location.pathname) return;
     pending.current =
-      navType === "POP" ? { kind: "restore", y: map?.get(location.key) ?? 0, hash: location.hash } : { kind: "top", hash: location.hash };
+      navType === "POP" ? { kind: "restore", y: map?.get(entryKey(location)) ?? 0, hash: location.hash } : { kind: "top", hash: location.hash };
   }, [location, navType]);
 
   // A reload or a tab close keeps the position of the page on screen.
@@ -127,8 +136,9 @@ export function ScrollManager() {
     const onPageHide = () => {
       const map = positions.current;
       if (!map) return;
-      map.delete(previous.current.key);
-      map.set(previous.current.key, window.scrollY);
+      const key = entryKey(previous.current);
+      map.delete(key);
+      map.set(key, window.scrollY);
       savePositions(map);
     };
     window.addEventListener("pagehide", onPageHide);
