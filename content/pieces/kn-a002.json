@@ -1,8 +1,8 @@
 {
   "code": "KN-A002",
   "slug": "nakshi-vanki",
-  "name": "Nakshi Vanki",
-  "localNames": ["Vanki", "Bajuband"],
+  "name": "Engraved Vanki",
+  "localNames": ["Tholu bandhi"],
   "collection": "antique-nakshi",
   "type": "vanki",
   "styles": ["antique", "nakshi"],
@@ -17,7 +17,7 @@
   "rent": 699,
   "extraDayRent": 119,
   "deposit": 2000,
-  "description": "A V-shaped armlet with hand-chased nakshi work and a ruby at the point. The band opens, so it fits over most blouse sleeves.",
+  "description": "A V-shaped armlet with hand-chased engraving and a ruby at the point. The band opens, so it fits over most blouse sleeves.",
   "available": true,
   "addedOn": "2026-11-01",
   "demo": true

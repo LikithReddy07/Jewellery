@@ -4,9 +4,9 @@ import { TEMPLE_STEP_TILE } from "./paths";
 import { decorative, strokeFor, type MotifTone } from "./tone";
 
 /**
- * A zari-border rhythm (design 1.5): a 24px band of stepped triangles, an SVG pattern, between two
- * CSS hairlines. The hairlines are elements, because a gradient in objectBoundingBox units paints
- * nothing on a line with zero height.
+ * The rhythm of a woven saree border (design 1.5): a 24px band of stepped triangles, an SVG
+ * pattern, between two CSS hairlines. The hairlines are elements, because a gradient in
+ * objectBoundingBox units paints nothing on a line with zero height.
  */
 export function TempleBorder({ className, tone = "gold" }: { className?: string; tone?: MotifTone }) {
   const id = `kn-temple-${useId().replace(/:/g, "")}`;

@@ -1,7 +1,7 @@
 {
   "code": "KN-T005",
   "slug": "kundan-maang-tikka",
-  "name": "Kundan Maang Tikka",
+  "name": "Kundan Forehead Pendant",
   "collection": "kundan-jadau",
   "type": "maang-tikka",
   "styles": ["kundan-jadau"],
@@ -10,13 +10,13 @@
   "photos": [
     {
       "src": "photos/kundan-jadau/kundan-maang-tikka-1.webp",
-      "alt": "Illustration of a kundan maang tikka with white stones on a fine chain (placeholder)"
+      "alt": "Illustration of a kundan forehead pendant with white stones on a fine chain (placeholder)"
     }
   ],
   "rent": 349,
   "extraDayRent": 59,
   "deposit": 1000,
-  "description": "A round kundan tikka with white stones on a fine chain. It sits in the parting and stays put with one hairpin.",
+  "description": "A round kundan pendant with white stones on a fine chain. It sits in the parting and stays put with one hairpin.",
   "available": true,
   "addedOn": "2026-11-29",
   "demo": true

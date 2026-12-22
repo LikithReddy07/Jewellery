@@ -1,7 +1,7 @@
 {
   "code": "KN-S007",
   "slug": "jadau-rani-haar-set",
-  "name": "Jadau Rani Haar Set",
+  "name": "Jadau Long Necklace Set",
   "collection": "kundan-jadau",
   "type": "full-set",
   "styles": ["kundan-jadau"],
@@ -10,15 +10,15 @@
   "photos": [
     {
       "src": "photos/kundan-jadau/jadau-rani-haar-set-1.webp",
-      "alt": "Jadau choker and long rani haar of green beads and pearls, worn with a mint green saree",
+      "alt": "Jadau choker and long necklace of green beads and pearls, worn with a mint green saree",
       "credit": "Photo: Ardy Arjun on Unsplash (placeholder)"
     }
   ],
   "rent": 3999,
   "extraDayRent": 679,
   "deposit": 12000,
-  "includes": ["Rani haar", "Choker", "Earrings", "Maang tikka"],
-  "description": "A rani haar of green beads and seed pearls with two jadau pendants, plus a beaded choker, earrings and a maang tikka to match. Made for sangeet nights.",
+  "includes": ["Long necklace", "Choker", "Earrings", "Forehead pendant"],
+  "description": "A long necklace of green beads and seed pearls with two jadau pendants, plus a beaded choker, earrings and a forehead pendant to match. Made for sangeet nights.",
   "available": true,
   "addedOn": "2026-11-29",
   "demo": true

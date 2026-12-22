@@ -64,7 +64,7 @@ export interface ValidationResult {
 // The values content/site.json ships with. They must never reach a real person (design 11.3).
 export const WHATSAPP_PLACEHOLDER = "910000000000";
 export const INSTAGRAM_PLACEHOLDER = "kanaka.placeholder";
-export const STUDIO_ADDRESS_PLACEHOLDER = "Placeholder address, Kukatpally, Hyderabad";
+export const STUDIO_ADDRESS_PLACEHOLDER = "Placeholder address, Jayanagar 4th Block, Bengaluru 560011";
 export const STUDIO_MAPS_PLACEHOLDER = "https://maps.app.goo.gl/placeholder";
 
 const MAPS_HOSTS = new Set(["maps.app.goo.gl", "goo.gl", "google.com", "www.google.com", "maps.google.com", "www.google.co.in", "maps.apple.com"]);

@@ -1,8 +1,8 @@
 {
   "code": "KN-B004",
   "slug": "ruby-kemp-kadas",
-  "name": "Ruby Kemp Kadas, pair",
-  "localNames": ["Kadas", "Kadiyalu"],
+  "name": "Ruby Kemp Kadagas, pair",
+  "localNames": ["Kadaga"],
   "collection": "temple-kemp",
   "type": "bangles",
   "styles": ["kemp"],
@@ -11,14 +11,14 @@
   "photos": [
     {
       "src": "photos/temple-kemp/ruby-kemp-kadas-1.webp",
-      "alt": "Two gold kadas set all round with ruby-red stones, on a dark mirror",
+      "alt": "Two gold bangles set all round with ruby-red stones, on a dark mirror",
       "credit": "Photo: Akhilesh Sharma on Unsplash (placeholder)"
     }
   ],
   "rent": 599,
   "extraDayRent": 99,
   "deposit": 2000,
-  "description": "A pair of kadas set all the way round with ruby-red stones in raised gold cups. Wear them on their own, or with glass bangles in between.",
+  "description": "A pair of kadagas set all the way round with ruby-red stones in raised gold cups. Wear them on their own, or with glass bangles in between.",
   "available": true,
   "addedOn": "2026-10-11",
   "demo": true

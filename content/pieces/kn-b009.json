@@ -1,7 +1,7 @@
 {
   "code": "KN-B009",
   "slug": "starlight-ad-kadas",
-  "name": "Starlight AD Kadas, pair",
+  "name": "Starlight AD Bangles, pair",
   "collection": "reception-ad",
   "type": "bangles",
   "styles": ["ad-cz"],
@@ -10,14 +10,14 @@
   "photos": [
     {
       "src": "photos/reception-ad/starlight-ad-kadas-1.webp",
-      "alt": "Two gold-tone kadas set with white stones, one with a small drop charm, on black",
+      "alt": "Two gold-tone bangles set with white stones, one with a small drop charm, on black",
       "credit": "Photo: Khizar Rathore on Unsplash (placeholder)"
     }
   ],
   "rent": 799,
   "extraDayRent": 139,
   "deposit": 2500,
-  "description": "A pair of kadas covered in white AD stones, with a small drop charm on one. They catch the light every time you lift your hand.",
+  "description": "A pair of bangles covered in white AD stones, with a small drop charm on one. They catch the light every time you lift your hand.",
   "available": true,
   "addedOn": "2026-11-22",
   "demo": true

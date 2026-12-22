@@ -1,15 +1,15 @@
 {
   "slug": "muhurtham-temple-gold",
-  "name": "Muhurtham in temple gold",
+  "name": "Muhurtha in temple gold",
   "occasion": "muhurtham",
   "pieces": ["KN-S001", "KN-H012", "KN-B004", "KN-NT001"],
   "setRent": 7499,
   "cover": {
     "src": "photos/temple-kemp/ruby-kemp-kadas-1.webp",
-    "alt": "Two gold kadas set all round with ruby-red stones, on a dark mirror",
+    "alt": "Two gold bangles set all round with ruby-red stones, on a dark mirror",
     "credit": "Photo: Akhilesh Sharma on Unsplash (placeholder)"
   },
-  "story": "The kemp bridal set, a Lakshmi kasu haram, ruby kadas and a jadau nath: everything for the muhurtham in one booking.",
+  "story": "The kemp bridal set, a Lakshmi kasina sara, ruby kadagas and a jadau nose ring: everything for the muhurtha in one booking.",
   "order": 10,
   "demo": true
 }

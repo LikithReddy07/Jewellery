@@ -17,7 +17,7 @@ import { waUrl } from "./whatsapp.ts";
  * per-piece URL lines give way to one "See them all" link. 8,000 characters is a heuristic chosen
  * to stay well inside what browsers and WhatsApp handle in a URL, not a documented WhatsApp limit:
  * WhatsApp publishes none. Measuring the URL rather than the message matters because
- * encodeURIComponent turns ₹ or a Telugu letter into 9 characters, so two messages of the same
+ * encodeURIComponent turns ₹ or a Kannada letter into 9 characters, so two messages of the same
  * length can differ several times over once encoded.
  */
 export const MESSAGE_URL_LIMIT = 8000;

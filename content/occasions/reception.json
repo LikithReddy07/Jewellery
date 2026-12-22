@@ -1,10 +1,11 @@
 {
   "slug": "reception",
   "name": "Reception",
-  "blurb": "The evening after the muhurtham, under bright lights. White stones and pearl harams that sparkle from the last row.",
+  "localName": "Aarathakshathe",
+  "blurb": "The evening after the muhurtha, under bright lights. White stones and pearl haaras that sparkle from the last row.",
   "image": {
     "src": "photos/kasu-mango/ruby-pendant-pearl-haram-1.webp",
-    "alt": "Gold haram edged with pearl drops, with a white-stone pendant around a ruby, on red",
+    "alt": "Gold necklace edged with pearl drops, with a white-stone pendant around a ruby, on red",
     "credit": "Photo: NEXARO STUDIO on Unsplash (placeholder)"
   },
   "bookingPhrase": "my reception",

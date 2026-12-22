@@ -2,15 +2,15 @@
   "brand": {
     "name": "Kanaka",
     "tagline": "Heirloom looks, rented by the function.",
-    "description": "One-gram gold temple, kemp and kundan jewellery on rent in Hyderabad. Pick your pieces, choose your date and book on WhatsApp."
+    "description": "One-gram gold temple, kemp and kundan jewellery on rent in Bengaluru. Pick your pieces, choose your date and book on WhatsApp."
   },
   "contact": {
     "whatsapp": "910000000000",
     "instagram": "kanaka.placeholder"
   },
   "service": {
-    "city": "Hyderabad",
-    "areas": ["Kukatpally", "KPHB", "Miyapur", "Madhapur", "Gachibowli", "Ameerpet", "Secunderabad", "Dilsukhnagar"],
+    "city": "Bengaluru",
+    "areas": ["Jayanagar", "Basavanagudi", "JP Nagar", "Rajajinagar", "Malleswaram", "Yelahanka", "Indiranagar", "Koramangala", "Whitefield"],
     "hours": "10 am to 8 pm, Monday to Saturday",
     "delivery": true,
     "pickup": true
@@ -18,7 +18,7 @@
   "studio": {
     "enabled": false,
     "name": "Kanaka studio",
-    "address": "Placeholder address, Kukatpally, Hyderabad",
+    "address": "Placeholder address, Jayanagar 4th Block, Bengaluru 560011",
     "mapsUrl": "https://maps.app.goo.gl/placeholder",
     "hours": "By appointment",
     "note": "Try pieces on with your saree before you book."
@@ -35,10 +35,10 @@
     "stepGrams": 5,
     "defaultGrams": 120,
     "tiers": [
-      { "uptoGrams": 30, "rent": 799, "label": "About a choker and a pair of jhumkas" },
-      { "uptoGrams": 80, "rent": 2499, "label": "About a long haram, a necklace and jhumkas" },
+      { "uptoGrams": 30, "rent": 799, "label": "About a choker and a pair of jhumkis" },
+      { "uptoGrams": 80, "rent": 2499, "label": "About a long haara, a necklace and jhumkis" },
       { "uptoGrams": 150, "rent": 5999, "label": "About a full bridal set" },
-      { "uptoGrams": 300, "rent": 7499, "label": "A bridal set with vaddanam, vankis and more" }
+      { "uptoGrams": 300, "rent": 7499, "label": "A bridal set with daabu, vankis and more" }
     ]
   },
   "policies": [
@@ -107,7 +107,7 @@
     },
     {
       "group": "delivery",
-      "q": "Do you deliver outside Hyderabad?",
+      "q": "Do you deliver outside Bengaluru?",
       "a": ["Placeholder: yes, by courier. Choose home delivery, type your town, and we'll confirm the courier charge."]
     },
     {
@@ -123,26 +123,26 @@
   ],
   "reviews": [
     {
-      "quote": "Placeholder review. The kasu haram looked like amma's real one in every photo.",
-      "name": "Sravani",
+      "quote": "Placeholder review. The kasina sara looked like amma's real one in every photo.",
+      "name": "Spoorthi",
       "occasion": "half-saree",
-      "area": "Kukatpally"
+      "area": "Basavanagudi"
     },
     {
       "quote": "Placeholder review. Booked the dance set on WhatsApp in five minutes.",
-      "name": "Meera",
+      "name": "Meghana",
       "occasion": "arangetram",
-      "area": "Madhapur"
+      "area": "JP Nagar"
     },
     {
       "quote": "Placeholder review. Delivered the day before and picked up the day after. No stress.",
-      "name": "Lahari",
+      "name": "Kavya",
       "occasion": "muhurtham",
-      "area": "Miyapur"
+      "area": "Malleswaram"
     }
   ],
   "home": {
-    "eyebrow": "One-gram gold jewellery on rent · Hyderabad",
+    "eyebrow": "One-gram gold jewellery on rent · Bengaluru",
     "headline": ["Gold,", "for every", "function."],
     "sub": "Temple, kemp and kundan jewellery in one-gram gold, rented for three days from ₹299.",
     "heroPhoto": {
@@ -159,14 +159,14 @@
   },
   "seo": {
     "indexable": false,
-    "homeTitle": "Temple jewellery on rent in Hyderabad"
+    "homeTitle": "Temple jewellery on rent in Bengaluru"
   },
   "showDemoNotice": true,
   "todo": [
     "TODO(personalize): brand.name, brand.tagline and brand.description (the business name is still Kanaka)",
     "TODO(personalize): contact.whatsapp (the business number, digits only with 91)",
     "TODO(personalize): contact.instagram (the handle without @)",
-    "TODO(personalize): service.city, service.areas and service.hours",
+    "TODO(personalize): service.areas and service.hours",
     "TODO(personalize): studio (set enabled to true and fill in the address if there is a studio)",
     "TODO(personalize): booking.rentalDays and booking.advancePercent",
     "TODO(personalize): meter.goldRate22kPerGram and meter.goldRateDate (update before launch)",

@@ -145,6 +145,6 @@ export const COIN_DOTS: ReadonlyArray<readonly [number, number]> = Array.from({ 
 export const COIN_PETAL = "M24 20.6C21.6 18.4 21.7 14.6 24 12C26.3 14.6 26.4 18.4 24 20.6Z";
 export const COIN_HEART = 2.2;
 
-// TempleBorder tile (design 1.5): one stepped triangle of a zari border, 24×12, on half-pixel
-// coordinates so a 1px stroke stays crisp.
+// TempleBorder tile (design 1.5): one stepped triangle of a woven saree border, 24×12, on
+// half-pixel coordinates so a 1px stroke stays crisp.
 export const TEMPLE_STEP_TILE = "M0 11.5H2.5V9.5H5.5V7.5H8.5V5.5H10.5V3.5H13.5V5.5H15.5V7.5H18.5V9.5H21.5V11.5H24";

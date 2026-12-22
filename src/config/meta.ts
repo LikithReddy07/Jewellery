@@ -123,7 +123,7 @@ export function routeMeta(route: Route, catalog: Catalog): RouteMeta {
     case "occasions":
       return meta(
         `Shop by occasion · ${brand}`,
-        "Jewellery on rent for weddings, half-saree functions, arangetrams, festivals and more.",
+        "Jewellery on rent for weddings, half-saree functions, rangapraveshas, festivals and more.",
         hero,
         "home.jpg",
       );

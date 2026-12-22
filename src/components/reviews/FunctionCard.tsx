@@ -6,7 +6,7 @@ import { TempleBorder } from "../motifs/TempleBorder";
 
 // A review as a "function card" (design 1.10 Home §7), styled like the invitation for the event it
 // came from: an arch-top sandal card with an inner doorway line 10px in and a temple border across
-// its base. At the top, the event and the area in one small-caps line ("HALF-SAREE · KUKATPALLY"),
+// its base. At the top, the event and the area in one small-caps line ("HALF-SAREE · BASAVANAGUDI"),
 // a mango divider, the quote in display italic and the name under it. The card is its own
 // inline-size container, so its arch is a true semicircle at any height (radius 50cqi).
 

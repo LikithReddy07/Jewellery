@@ -1,13 +1,13 @@
 {
   "slug": "arangetram",
-  "name": "Arangetram & recitals",
+  "name": "Rangapravesha & recitals",
   "localName": "Classical dance",
   "blurb": "Years of practice, one evening on stage. Dance sets with every piece your guru asks for, secure through every adavu.",
   "image": {
     "src": "photos/temple-kemp/kemp-papidi-billa-1.webp",
-    "alt": "Illustration of a kemp papidi billa with a ruby pendant on a fine chain (placeholder)"
+    "alt": "Illustration of a kemp forehead pendant with a ruby drop on a fine chain (placeholder)"
   },
-  "bookingPhrase": "my arangetram",
+  "bookingPhrase": "my rangapravesha",
   "theme": "kumkum",
   "order": 80,
   "featured": false,
