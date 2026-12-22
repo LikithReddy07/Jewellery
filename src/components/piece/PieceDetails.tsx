@@ -101,7 +101,9 @@ export function PieceDetails({ piece, collection }: PieceDetailsProps) {
     <div ref={root} className="piece-details-col" data-sticky={sticky || undefined}>
       <div className="piece-primary">
         {collection && (
-          <PageLink to={`/${collection.path}`} className="t-label inline-flex min-h-[44px] items-center text-maroon-ink hover:underline">
+          // relative: the name's Bodoni glyphs overhang the h1's box by about 8px, and without it
+          // they would take the bottom of this 44px link's hit area (design 1.7 touch).
+          <PageLink to={`/${collection.path}`} className="t-label relative inline-flex min-h-[44px] items-center text-maroon-ink hover:underline">
             {collection.name}
           </PageLink>
         )}

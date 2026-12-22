@@ -1213,12 +1213,23 @@
     padding-bottom: calc(64px + var(--tabbar-h) + var(--bar-h));
   }
   .footer-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     font-size: 15px;
     font-weight: 500;
     color: #cdbfa9;
+  }
+  /* Short names ("FAQ", "Bag") get a hit area 44px wide, running right from the text (design 1.7
+     touch). Their rows are already 44px tall, so the hit area never reaches a neighbour. */
+  .footer-link::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: max(100%, 44px);
   }
   .footer-link:hover {
     color: #f7f1e6;
@@ -2725,12 +2736,20 @@
     padding-top: calc(8px + env(safe-area-inset-top));
   }
   .bag-drawer-handle {
+    position: relative;
     display: flex;
     justify-content: center;
     height: 24px;
     padding-top: 10px;
     touch-action: none;
     cursor: grab;
+  }
+  /* The row is 24px; the grab area runs 20px further down, over the top of the head, so it is
+     44px tall (design 1.7 touch). The close button comes later in the DOM, so it stays on top. */
+  .bag-drawer-handle::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -20px;
   }
   .bag-drawer-handle::before {
     content: "";
@@ -2808,8 +2827,18 @@
     opacity: 0.55;
   }
   .bag-item-name {
+    position: relative;
     display: block;
     text-wrap: balance;
+  }
+  /* A bag row's or a shared pick's name is one or two lines (20 or 39px), so its hit area grows to
+     45px around it (design 1.7 touch: 44px, plus room for the 1/64px layout rounding), into the
+     row's padding and over the code line under it, which isn't a target. */
+  .bag-item-name::before,
+  .shared-item-name::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc(50% - 22.5px)) 0;
   }
   @media (hover: hover) and (pointer: fine) {
     .bag-item-name:hover {
@@ -3199,10 +3228,11 @@
     padding: 0 0 0 28px;
     list-style: none;
   }
+  /* 44px rows (design 1.7 touch): stacked links can't borrow a hit area from each other. */
   .error-summary-list a {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 44px;
     font: 500 14px/1.4 var(--font-sans);
     color: #a3172c;
     text-decoration: underline;
@@ -3371,6 +3401,7 @@
     border-top: 1px solid rgb(243 222 154 / 0.14);
   }
   .shared-item-name {
+    position: relative;
     display: block;
   }
   .shared-add,
