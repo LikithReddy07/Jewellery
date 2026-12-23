@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://likithreddy07.github.io/jewellery",
+  "homepage": "https://likithreddy07.github.io/Jewellery",
   "scripts": {
     "dev": "vite --config configs/vite.config.ts",
     "devWithHost": "vite --config configs/vite.config.ts --host",
