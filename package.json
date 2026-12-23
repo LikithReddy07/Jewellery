@@ -6,6 +6,7 @@
   "homepage": "https://likithreddy07.github.io/jewellery",
   "scripts": {
     "dev": "vite --config configs/vite.config.ts",
+    "devWithHost": "vite --config configs/vite.config.ts --host",
     "build": "tsc -b && vite build --config configs/vite.config.ts",
     "localServer": "tsc -b && vite build --config configs/vite.config.ts && node ./local_server/server.cjs",
     "lint": "eslint -c configs/eslint.config.js .",
